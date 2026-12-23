@@ -3,6 +3,7 @@ import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import type { CalendarEvent } from '../domain/types';
 import { useTheme, useCategoryColor, useCategorySoft } from '../theme/useTheme';
+import { photoForEvent } from '../theme/mastheads';
 import { categoryLabel, font, radius, space, type } from '../theme/tokens';
 import { CategoryGlyph } from './Glyph';
 import { Chevron } from './Chevron';
@@ -169,12 +170,21 @@ export function EventRow({
           />
         </View>
       ) : isPuja ? (
-        <LinearGradient
-          colors={[colors.pujaGradStart, colors.pujaGradEnd]}
-          style={styles.medallion}
-        >
-          <CategoryGlyph category="puja" color="#FFFDF9" size={16} />
-        </LinearGradient>
+        (() => {
+          const pujaPhoto = photoForEvent(event);
+          return (
+            <View style={[styles.pujaPhotoWrap, { backgroundColor: pujaPhoto.tint }]}>
+              <Image
+                source={pujaPhoto.source}
+                style={styles.artwork}
+                contentFit="cover"
+                contentPosition={pujaPhoto.position}
+                transition={180}
+                cachePolicy="memory-disk"
+              />
+            </View>
+          );
+        })()
       ) : (
         <View style={[styles.medallion, { backgroundColor: soft }]}>
           {isMoon ? (
@@ -260,6 +270,14 @@ const styles = StyleSheet.create({
     height: 42,
     borderRadius: radius.sm + 2,
     overflow: 'hidden',
+  },
+  pujaPhotoWrap: {
+    width: 42,
+    height: 42,
+    borderRadius: radius.sm + 2,
+    overflow: 'hidden',
+    borderWidth: 1.25,
+    borderColor: 'rgba(218, 154, 48, 0.72)',
   },
   artwork: { width: '100%', height: '100%' },
   medallion: {

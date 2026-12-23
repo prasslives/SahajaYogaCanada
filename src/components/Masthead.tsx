@@ -5,7 +5,8 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Chevron } from './Chevron';
 import { ScreenColumn } from './ScreenShell';
-import { mastheadFor } from '../theme/mastheads';
+import { usePhotoLightbox } from './PhotoLightbox';
+import { mastheadFor, type Masthead as MastheadPhoto } from '../theme/mastheads';
 import { useTheme } from '../theme/useTheme';
 import { font, radius, space, type } from '../theme/tokens';
 
@@ -19,6 +20,7 @@ const ON_PHOTO_SOFT = 'rgba(255, 251, 244, 0.80)';
  */
 export function Masthead({
   date,
+  photo: photoOverride,
   eyebrow,
   title,
   meta,
@@ -32,6 +34,7 @@ export function Masthead({
   tall = false,
 }: {
   date: string;
+  photo?: MastheadPhoto;
   eyebrow: string;
   title: string;
   meta?: string;
@@ -46,7 +49,8 @@ export function Masthead({
 }) {
   const insets = useSafeAreaInsets();
   const { colors, shadow } = useTheme();
-  const photo = mastheadFor(date);
+  const { openPhoto } = usePhotoLightbox();
+  const photo = photoOverride ?? mastheadFor(date);
 
   return (
     <ScreenColumn
@@ -73,12 +77,12 @@ export function Masthead({
           cachePolicy="memory-disk"
         />
 
-        {/* Rich royal burgundy-to-saffron glass wash for high-contrast elegance */}
+        {/* Warm royal burgundy-to-saffron glass wash letting Shri Mataji's portrait glow */}
         <LinearGradient
           colors={[
-            'rgba(58, 18, 30, 0.82)',
-            'rgba(96, 34, 24, 0.62)',
-            'rgba(48, 16, 24, 0.88)',
+            'rgba(58, 18, 30, 0.72)',
+            'rgba(104, 38, 24, 0.44)',
+            'rgba(48, 16, 24, 0.80)',
           ]}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
@@ -102,19 +106,25 @@ export function Masthead({
             {action}
           </View>
 
-          {/* Compact main title row with circular photo medallion + stepper */}
+          {/* Compact main title row with tappable circular photo medallion + stepper */}
           <View style={styles.mainRow}>
-            {!leading ? (
-              <View style={styles.medallionRing}>
-                <Image
-                  source={photo.source}
-                  style={styles.medallionImg}
-                  contentFit="cover"
-                  contentPosition={photo.position}
-                  cachePolicy="memory-disk"
-                />
-              </View>
-            ) : null}
+            <Pressable
+              onPress={() => openPhoto(photo)}
+              accessibilityRole="button"
+              accessibilityLabel={`View photograph: ${photo.title}`}
+              style={({ pressed }) => [
+                styles.medallionRing,
+                pressed && { opacity: 0.82, transform: [{ scale: 0.96 }] },
+              ]}
+            >
+              <Image
+                source={photo.source}
+                style={styles.medallionImg}
+                contentFit="cover"
+                contentPosition={photo.position}
+                cachePolicy="memory-disk"
+              />
+            </Pressable>
 
             <Pressable
               onPress={onTitlePress}
@@ -234,11 +244,11 @@ const styles = StyleSheet.create({
     gap: space.md,
   },
   medallionRing: {
-    width: 42,
-    height: 42,
+    width: 46,
+    height: 46,
     borderRadius: radius.pill,
-    borderWidth: 1.5,
-    borderColor: 'rgba(251, 194, 82, 0.72)',
+    borderWidth: 1.8,
+    borderColor: 'rgba(251, 194, 82, 0.82)',
     overflow: 'hidden',
   },
   medallionImg: {

@@ -1,47 +1,328 @@
 import type { ImageContentPosition, ImageSource } from 'expo-image';
+import type { CalendarEvent } from '../domain/types';
 
 /**
- * The photographs that sit behind the month header, on a five image rotation.
- * `position` is tuned per photograph so the face is never the part that gets
- * cropped away when the band is short.
+ * Curated Shri Mataji photographs from divinecoolbreeze.com/photos (plus the
+ * original bundled classics). Every photo carries a hand-tuned `position` so
+ * Shri Mataji's face is always framed gracefully in headers, medallions, and
+ * Darshan cards.
  */
 export interface Masthead {
+  id: string;
   source: ImageSource | number;
   position: ImageContentPosition;
-  /** Sampled from the photograph, shown while the JPEG decodes. */
+  /** Sampled warm tone shown while the JPEG decodes. */
   tint: string;
+  title: string;
+  caption: string;
+  credit: string;
 }
 
-const MASTHEADS: Masthead[] = [
-  {
-    source: require('../../assets/masthead/arrival.jpg'),
-    position: { top: '0%', right: '18%' },
-    tint: '#8C4632',
+const CREDIT_DCB = 'divinecoolbreeze.com/photos';
+
+export const PHOTOS = {
+  wide: {
+    id: 'wide',
+    source: require('../../assets/photos/wide.jpg'),
+    position: { top: '16%', left: '54%' },
+    tint: '#7A4C22',
+    title: 'Golden Sunlight Portrait',
+    caption: 'Shri Mataji Nirmala Devi · Portraits Wide',
+    credit: CREDIT_DCB,
   },
-  {
-    source: require('../../assets/masthead/light.jpg'),
+  prime: {
+    id: 'prime',
+    source: require('../../assets/photos/prime.jpg'),
+    position: { top: '14%', left: '44%' },
+    tint: '#8C3B30',
+    title: 'Joyful Namaste',
+    caption: 'Shri Mataji Nirmala Devi · Prime Portraits',
+    credit: CREDIT_DCB,
+  },
+  red: {
+    id: 'red',
+    source: require('../../assets/photos/red.jpg'),
+    position: { top: '18%', left: '56%' },
+    tint: '#9E1E38',
+    title: 'Crimson Silk Portrait',
+    caption: 'Shri Mataji Nirmala Devi · Portraits in Red',
+    credit: CREDIT_DCB,
+  },
+  classic: {
+    id: 'classic',
+    source: require('../../assets/photos/classic.jpg'),
+    position: { top: '14%', left: '54%' },
+    tint: '#992A2A',
+    title: 'Blessing in Crimson & Gold',
+    caption: 'Shri Mataji Nirmala Devi · Classic Portraits',
+    credit: CREDIT_DCB,
+  },
+  sankranti: {
+    id: 'sankranti',
+    source: require('../../assets/photos/sankranti.jpg'),
+    position: { top: '16%', left: '42%' },
+    tint: '#7B212E',
+    title: 'Makar Sankranti',
+    caption: 'Makar Sankranti Talk, January 2008',
+    credit: CREDIT_DCB,
+  },
+  shivaratri: {
+    id: 'shivaratri',
+    source: require('../../assets/photos/shivaratri.jpg'),
+    position: { top: '20%', left: '50%' },
+    tint: '#5E4B56',
+    title: 'Shri Shivaratri Puja',
+    caption: 'Serene meditation · Shivaratri Puja gallery',
+    credit: CREDIT_DCB,
+  },
+  birthday: {
+    id: 'birthday',
+    source: require('../../assets/photos/birthday.jpg'),
+    position: { top: '22%', left: '50%' },
+    tint: '#A62B22',
+    title: 'Shri Mataji’s Birthday Puja',
+    caption: 'Birthday Puja, 21 March 2006',
+    credit: CREDIT_DCB,
+  },
+  easter: {
+    id: 'easter',
+    source: require('../../assets/photos/easter.jpg'),
+    position: { top: '18%', left: '46%' },
+    tint: '#9E3124',
+    title: 'Easter Puja',
+    caption: 'Shri Mataji in crimson & gold silk · Easter Puja',
+    credit: CREDIT_DCB,
+  },
+  sahasrara: {
+    id: 'sahasrara',
+    source: require('../../assets/photos/sahasrara.jpg'),
+    position: { top: '22%', left: '50%' },
+    tint: '#9B4819',
+    title: 'Sahasrara Day Puja',
+    caption: 'Sahasrara Puja, May 1994',
+    credit: CREDIT_DCB,
+  },
+  adishakti: {
+    id: 'adishakti',
+    source: require('../../assets/photos/adishakti.jpg'),
+    position: { top: '16%', left: '50%' },
+    tint: '#6C284B',
+    title: 'Shri Adi Shakti Puja',
+    caption: 'Shri Adi Shakti Puja, 1999',
+    credit: CREDIT_DCB,
+  },
+  guru: {
+    id: 'guru',
+    source: require('../../assets/photos/guru.jpg'),
+    position: { top: '22%', left: '50%' },
+    tint: '#8D4334',
+    title: 'Shri Adi Guru Puja',
+    caption: 'Guru Puja, Sussex UK, 1983',
+    credit: CREDIT_DCB,
+  },
+  krishna: {
+    id: 'krishna',
+    source: require('../../assets/photos/krishna.jpg'),
+    position: { top: '42%', left: '50%' },
+    tint: '#7A461C',
+    title: 'Shri Krishna Puja',
+    caption: 'Shri Krishna Puja gallery',
+    credit: CREDIT_DCB,
+  },
+  ganesha: {
+    id: 'ganesha',
+    source: require('../../assets/photos/ganesha.jpg'),
     position: { top: '18%', left: '50%' },
-    tint: '#6B3A08',
+    tint: '#7A352A',
+    title: 'Shri Ganesha Puja',
+    caption: 'Shri Ganesha Puja gallery',
+    credit: CREDIT_DCB,
   },
-  {
+  navaratri: {
+    id: 'navaratri',
+    source: require('../../assets/photos/navaratri.jpg'),
+    position: { top: '18%', left: '54%' },
+    tint: '#5C2C42',
+    title: 'Navaratri Puja',
+    caption: 'Hampstead, 1982 · Navaratri Puja gallery',
+    credit: CREDIT_DCB,
+  },
+  diwali: {
+    id: 'diwali',
+    source: require('../../assets/photos/diwali.jpg'),
+    position: { top: '14%', left: '38%' },
+    tint: '#2A5B5A',
+    title: 'Diwali Puja',
+    caption: 'Diwali Puja, November 1985',
+    credit: CREDIT_DCB,
+  },
+  christmas: {
+    id: 'christmas',
+    source: require('../../assets/photos/christmas.jpg'),
+    position: { top: '12%', left: '62%' },
+    tint: '#8E3622',
+    title: 'Christmas Puja',
+    caption: 'Brompton Square, Christmas 1981',
+    credit: CREDIT_DCB,
+  },
+  mahakali: {
+    id: 'mahakali',
+    source: require('../../assets/photos/mahakali.jpg'),
+    position: { top: '22%', left: '46%' },
+    tint: '#5E3828',
+    title: 'Shri Mahakali Puja',
+    caption: 'Shri Mahakali Puja gallery',
+    credit: CREDIT_DCB,
+  },
+  buddha: {
+    id: 'buddha',
+    source: require('../../assets/photos/buddha.jpg'),
+    position: { top: '16%', left: '48%' },
+    tint: '#784A1E',
+    title: 'Shri Buddha Purnima',
+    caption: 'Buddha Purnima, May 1983',
+    credit: CREDIT_DCB,
+  },
+  palms: {
+    id: 'palms',
     source: require('../../assets/masthead/palms.jpg'),
-    position: { top: '8%', left: '42%' },
-    tint: '#4C6B4A',
-  },
-  {
-    source: require('../../assets/masthead/portrait.jpg'),
     position: { top: '12%', left: '46%' },
-    tint: '#8E3A2E',
+    tint: '#3E6242',
+    title: 'Amidst the Palms',
+    caption: 'Shri Mataji Nirmala Devi',
+    credit: CREDIT_DCB,
   },
-  {
+  arrival: {
+    id: 'arrival',
+    source: require('../../assets/masthead/arrival.jpg'),
+    position: { top: '8%', right: '18%' },
+    tint: '#8C4632',
+    title: 'Warm Greeting',
+    caption: 'Shri Mataji Nirmala Devi',
+    credit: CREDIT_DCB,
+  },
+  rose: {
+    id: 'rose',
     source: require('../../assets/masthead/rose.jpg'),
-    position: { top: '8%', left: '50%' },
-    tint: '#93402C',
+    position: { top: '10%', left: '50%' },
+    tint: '#8B3828',
+    title: 'Rose Offering',
+    caption: 'Shri Mataji Nirmala Devi',
+    credit: CREDIT_DCB,
   },
+} satisfies Record<string, Masthead>;
+
+/** All 12 calendar months (Jan–Dec) have their own unique seasonal photograph. */
+const MONTHLY_MASTHEADS: Masthead[] = [
+  PHOTOS.wide,       // Jan — radiant golden sunlight for the new year
+  PHOTOS.shivaratri, // Feb — Maha Shivaratri
+  PHOTOS.birthday,   // Mar — Shri Mataji's Birthday Puja
+  PHOTOS.easter,     // Apr — Easter Puja
+  PHOTOS.sahasrara,  // May — Sahasrara Day Puja
+  PHOTOS.adishakti,  // Jun — Shri Adi Shakti Puja
+  PHOTOS.guru,       // Jul — Shri Adi Guru Puja
+  PHOTOS.krishna,    // Aug — Shri Krishna Puja
+  PHOTOS.ganesha,    // Sep — Shri Ganesha Puja
+  PHOTOS.navaratri,  // Oct — Navaratri Puja
+  PHOTOS.diwali,     // Nov — Diwali Puja
+  PHOTOS.christmas,  // Dec — Christmas Puja
 ];
 
-/** Stable per month, so paging back and forth never reshuffles the photographs. */
+/** Ordered collection for the interactive full-screen Darshan photo viewer. */
+export const GALLERY_PHOTOS: Masthead[] = [
+  PHOTOS.red,
+  PHOTOS.wide,
+  PHOTOS.prime,
+  PHOTOS.classic,
+  PHOTOS.birthday,
+  PHOTOS.easter,
+  PHOTOS.sahasrara,
+  PHOTOS.adishakti,
+  PHOTOS.guru,
+  PHOTOS.krishna,
+  PHOTOS.ganesha,
+  PHOTOS.navaratri,
+  PHOTOS.diwali,
+  PHOTOS.christmas,
+  PHOTOS.shivaratri,
+  PHOTOS.buddha,
+  PHOTOS.mahakali,
+  PHOTOS.sankranti,
+  PHOTOS.palms,
+  PHOTOS.arrival,
+  PHOTOS.rose,
+];
+
+/** Stable per month (Jan–Dec), so paging back and forth always shows that month's photo. */
 export function mastheadFor(isoDate: string): Masthead {
   const month = Number(isoDate.slice(5, 7)) - 1;
-  return MASTHEADS[month % MASTHEADS.length];
+  const idx = Number.isFinite(month) && month >= 0 ? month % MONTHLY_MASTHEADS.length : 0;
+  return MONTHLY_MASTHEADS[idx];
+}
+
+/** Distinct curated portrait for non-month top-level screens so each tab feels fresh. */
+export function photoForScreen(
+  screen: 'week' | 'agenda' | 'setup' | 'admin',
+  isoDate?: string,
+): Masthead {
+  switch (screen) {
+    case 'week':
+      return PHOTOS.red;
+    case 'agenda':
+      return PHOTOS.prime;
+    case 'setup':
+      return PHOTOS.classic;
+    case 'admin':
+      return PHOTOS.wide;
+    default:
+      return isoDate ? mastheadFor(isoDate) : PHOTOS.red;
+  }
+}
+
+/**
+ * Matches a Puja or major festival title to its authentic Divine Cool Breeze
+ * Puja gallery photograph. Returns null if no specific match exists.
+ */
+export function matchEventPhoto(title: string): Masthead | null {
+  const t = title.toLowerCase();
+  if (t.includes('birthday')) return PHOTOS.birthday;
+  if (t.includes('sahasrara')) return PHOTOS.sahasrara;
+  if (t.includes('adi shakti') || t.includes('adishakti')) return PHOTOS.adishakti;
+  if (t.includes('guru')) return PHOTOS.guru;
+  if (t.includes('krishna') || t.includes('janmashtami')) return PHOTOS.krishna;
+  if (t.includes('ganesh') || t.includes('ganesha')) return PHOTOS.ganesha;
+  if (t.includes('navaratri') || t.includes('navratri') || t.includes('durga') || t.includes('dussehra')) {
+    return PHOTOS.navaratri;
+  }
+  if (t.includes('mahakali') || t.includes('kali')) return PHOTOS.mahakali;
+  if (t.includes('diwali') || t.includes('deepavali') || t.includes('lakshmi') || t.includes('dhanteras')) {
+    return PHOTOS.diwali;
+  }
+  if (t.includes('christmas')) return PHOTOS.christmas;
+  if (t.includes('shivaratri') || t.includes('shiv')) return PHOTOS.shivaratri;
+  if (t.includes('easter') || t.includes('good friday') || t.includes('palm sunday')) return PHOTOS.easter;
+  if (t.includes('sankranti') || t.includes('pongal') || t.includes('lohri')) return PHOTOS.sankranti;
+  if (t.includes('buddha') || t.includes('bodhi') || t.includes('vesak')) return PHOTOS.buddha;
+  if (t.includes('holi')) return PHOTOS.classic;
+  if (t.includes('rama') || t.includes('hanuman')) return PHOTOS.red;
+  return null;
+}
+
+/** Returns the best photo for a single calendar event (matched Puja/festival or month fallback). */
+export function photoForEvent(event: CalendarEvent): Masthead {
+  return matchEventPhoto(event.title) ?? mastheadFor(event.eventDate);
+}
+
+/** Returns the best photo for a day's list of events (prioritizing Pujas, then festivals, then month). */
+export function photoForDay(events: CalendarEvent[], isoDate: string): Masthead {
+  const puja = events.find((e) => e.category === 'puja');
+  if (puja) {
+    const matched = matchEventPhoto(puja.title);
+    if (matched) return matched;
+  }
+  for (const e of events) {
+    const matched = matchEventPhoto(e.title);
+    if (matched) return matched;
+  }
+  return mastheadFor(isoDate);
 }

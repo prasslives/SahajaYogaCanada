@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useState } from 'react';
 import { View, Text, Pressable, ScrollView, StyleSheet } from 'react-native';
 import { useRouter } from 'expo-router';
+import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import {
   Masthead,
@@ -20,6 +21,7 @@ import { Chevron } from '../../src/components/Chevron';
 import { useCalendarData } from '../../src/data/events';
 import { useVisibleEvent } from '../../src/state/filters';
 import { useTheme } from '../../src/theme/useTheme';
+import { photoForEvent } from '../../src/theme/mastheads';
 import { font, layout, radius, space, type } from '../../src/theme/tokens';
 import {
   CALENDAR_MAX_DATE,
@@ -150,6 +152,15 @@ export default function MonthScreen() {
                 end={{ x: 1, y: 0 }}
                 style={styles.ticker}
               >
+                <View style={styles.tickerAvatarRing}>
+                  <Image
+                    source={photoForEvent(nextPuja).source}
+                    style={styles.tickerAvatar}
+                    contentFit="cover"
+                    contentPosition={photoForEvent(nextPuja).position}
+                    cachePolicy="memory-disk"
+                  />
+                </View>
                 <View style={styles.tickerBadge}>
                   <Text style={styles.tickerBadgeText}>
                     {relativeLabel(nextPuja.eventDate, today) || shortDate(nextPuja.eventDate)}
@@ -183,6 +194,20 @@ export default function MonthScreen() {
                     end={{ x: 1, y: 1 }}
                     style={styles.bentoCard}
                   >
+                    <Image
+                      source={photoForEvent(nextPuja).source}
+                      style={styles.bentoBackdropPhoto}
+                      contentFit="cover"
+                      contentPosition={photoForEvent(nextPuja).position}
+                      cachePolicy="memory-disk"
+                    />
+                    <LinearGradient
+                      colors={[colors.pujaGradStart, 'rgba(181, 24, 66, 0.86)', 'rgba(181, 24, 66, 0.35)']}
+                      start={{ x: 0, y: 0 }}
+                      end={{ x: 1, y: 0 }}
+                      style={StyleSheet.absoluteFill}
+                      pointerEvents="none"
+                    />
                     <View style={styles.bentoTop}>
                       <View style={styles.bentoBadge}>
                         <Text style={[type.micro, styles.bentoBadgeText]}>
@@ -326,8 +351,20 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: space.sm,
-    paddingVertical: 10,
-    paddingHorizontal: space.md,
+    paddingVertical: 8,
+    paddingHorizontal: space.md - 2,
+  },
+  tickerAvatarRing: {
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    overflow: 'hidden',
+    borderWidth: 1.4,
+    borderColor: 'rgba(255, 232, 186, 0.85)',
+  },
+  tickerAvatar: {
+    width: '100%',
+    height: '100%',
   },
   tickerBadge: {
     paddingHorizontal: 8,
@@ -368,6 +405,15 @@ const styles = StyleSheet.create({
     paddingVertical: space.md + 2,
     paddingHorizontal: space.lg,
     gap: 4,
+    overflow: 'hidden',
+  },
+  bentoBackdropPhoto: {
+    position: 'absolute',
+    right: 0,
+    top: 0,
+    bottom: 0,
+    width: '48%',
+    opacity: 0.72,
   },
   bentoTop: {
     flexDirection: 'row',

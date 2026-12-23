@@ -33,6 +33,7 @@ import {
 } from '../src/state/community-events';
 import { supabase } from '../src/lib/supabase';
 import { useTheme } from '../src/theme/useTheme';
+import { photoForScreen } from '../src/theme/mastheads';
 import { categoryColor, font, radius, space, type } from '../src/theme/tokens';
 import { todayIso } from '../src/lib/dates';
 
@@ -285,6 +286,7 @@ export default function AdminScreen() {
         <Masthead
           wide={isDesktop && auth.isAdmin}
           date={todayIso()}
+          photo={photoForScreen('admin', todayIso())}
           eyebrow="Ontario Council Portal"
           title="Admin"
           meta={

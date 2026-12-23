@@ -16,6 +16,7 @@ import { PreferencesProvider } from '../src/state/preferences';
 import { FilterProvider } from '../src/state/filters';
 import { AuthProvider } from '../src/state/auth';
 import { CommunityEventsProvider } from '../src/state/community-events';
+import { PhotoLightboxProvider } from '../src/components/PhotoLightbox';
 import { useTheme } from '../src/theme/useTheme';
 import { font } from '../src/theme/tokens';
 
@@ -67,7 +68,9 @@ export default function RootLayout() {
         <AuthProvider>
           <CommunityEventsProvider>
             <FilterProvider>
-              <RootNavigator />
+              <PhotoLightboxProvider>
+                <RootNavigator />
+              </PhotoLightboxProvider>
             </FilterProvider>
           </CommunityEventsProvider>
         </AuthProvider>

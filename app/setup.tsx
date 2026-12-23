@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { View, Text, Pressable, ScrollView, StyleSheet } from 'react-native';
 import { useRouter } from 'expo-router';
+import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
@@ -9,6 +10,7 @@ import {
   MastheadThemeToggle,
 } from '../src/components/Masthead';
 import { AppBackdrop, ScreenColumn } from '../src/components/ScreenShell';
+import { usePhotoLightbox } from '../src/components/PhotoLightbox';
 import { CategoryGlyph } from '../src/components/Glyph';
 import { Chevron } from '../src/components/Chevron';
 import {
@@ -23,6 +25,7 @@ import { useAuth } from '../src/state/auth';
 import { PANCHANG_LOCATIONS } from '../src/lib/panchang';
 import { useCalendarData } from '../src/data/events';
 import { useTheme, useCategoryColor, useCategorySoft } from '../src/theme/useTheme';
+import { GALLERY_PHOTOS, photoForScreen } from '../src/theme/mastheads';
 import { font, radius, space, type } from '../src/theme/tokens';
 import { addDays, todayIso } from '../src/lib/dates';
 
@@ -58,6 +61,7 @@ export default function SetupScreen() {
     setLocationId,
   } = usePreferences();
   const { events: allEvents, location } = useCalendarData();
+  const { openPhoto, openGallery } = usePhotoLightbox();
   const auth = useAuth();
   const { colors, shadow } = useTheme();
   const insets = useSafeAreaInsets();
@@ -107,6 +111,7 @@ export default function SetupScreen() {
       >
         <Masthead
           date={today}
+          photo={photoForScreen('setup', today)}
           eyebrow={configured ? 'Calendar Settings' : 'Welcome'}
           title="Personalise"
           meta={`${total} entries/yr · ${location.name} · ${enabled.size}/${FEEDS.length} feeds`}
@@ -259,6 +264,53 @@ export default function SetupScreen() {
               </View>
             );
           })}
+
+          {/* Compact Divine Cool Breeze Photo Gallery Strip */}
+          <View
+            style={[
+              styles.galleryCard,
+              shadow.subtle,
+              { backgroundColor: colors.card, borderColor: colors.rule },
+            ]}
+          >
+            <View style={styles.galleryHead}>
+              <Text style={[type.micro, { color: colors.accentInk, textTransform: 'uppercase' }]}>
+                Shri Mataji Photo Gallery
+              </Text>
+              <Pressable onPress={openGallery} hitSlop={8}>
+                <Text style={[type.caption, { color: colors.hot, fontFamily: font.bold }]}>
+                  Browse all {GALLERY_PHOTOS.length} ›
+                </Text>
+              </Pressable>
+            </View>
+            <ScrollView
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              contentContainerStyle={styles.galleryStrip}
+            >
+              {GALLERY_PHOTOS.slice(0, 12).map((photo) => (
+                <Pressable
+                  key={photo.id}
+                  onPress={() => openPhoto(photo)}
+                  accessibilityRole="button"
+                  accessibilityLabel={photo.title}
+                  style={({ pressed }) => [
+                    styles.galleryThumb,
+                    { backgroundColor: photo.tint },
+                    pressed && { opacity: 0.8, transform: [{ scale: 0.96 }] },
+                  ]}
+                >
+                  <Image
+                    source={photo.source}
+                    style={styles.galleryImg}
+                    contentFit="cover"
+                    contentPosition={photo.position}
+                    cachePolicy="memory-disk"
+                  />
+                </Pressable>
+              ))}
+            </ScrollView>
+          </View>
 
           {/* Compact Ontario Council Admin Portal button */}
           <Pressable
@@ -530,6 +582,32 @@ const styles = StyleSheet.create({
     fontFamily: font.bold,
     fontSize: 13,
     lineHeight: 17,
+  },
+  galleryCard: {
+    borderRadius: radius.lg,
+    borderWidth: 1,
+    padding: space.md,
+    gap: space.sm,
+  },
+  galleryHead: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  galleryStrip: {
+    gap: 8,
+  },
+  galleryThumb: {
+    width: 52,
+    height: 52,
+    borderRadius: radius.md,
+    overflow: 'hidden',
+    borderWidth: 1.2,
+    borderColor: 'rgba(218, 154, 48, 0.55)',
+  },
+  galleryImg: {
+    width: '100%',
+    height: '100%',
   },
   adminCard: {
     flexDirection: 'row',

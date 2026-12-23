@@ -16,6 +16,7 @@ import { AppBackdrop, ScreenColumn, useIsDesktop } from '../../src/components/Sc
 import { useCalendarData } from '../../src/data/events';
 import { useVisibleEvent } from '../../src/state/filters';
 import { useTheme, useCategoryColor, useCategorySoft } from '../../src/theme/useTheme';
+import { photoForScreen } from '../../src/theme/mastheads';
 import { font, layout, radius, space, type } from '../../src/theme/tokens';
 import {
   CALENDAR_MAX_DATE,
@@ -77,6 +78,7 @@ export default function WeekScreen() {
         <Masthead
           wide={isDesktop}
           date={weekStart}
+          photo={photoForScreen('week', weekStart)}
           eyebrow="This week"
           title={spanLabel}
           meta={`${format(weekEnd, 'yyyy')} · ${location.name}`}

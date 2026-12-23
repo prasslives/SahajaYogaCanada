@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react';
 import { View, Text, TextInput, Pressable, SectionList, ScrollView, StyleSheet } from 'react-native';
 import { useRouter } from 'expo-router';
+import { Image } from 'expo-image';
+import { LinearGradient } from 'expo-linear-gradient';
 import {
   Masthead,
   MastheadSettings,
@@ -10,9 +12,11 @@ import { CategoryFilter } from '../../src/components/CategoryFilter';
 import { EventRow } from '../../src/components/EventRow';
 import { SectionHead } from '../../src/components/SectionHead';
 import { AppBackdrop, ScreenColumn } from '../../src/components/ScreenShell';
+import { usePhotoLightbox } from '../../src/components/PhotoLightbox';
 import { useCalendarData } from '../../src/data/events';
 import { useVisibleEvent } from '../../src/state/filters';
 import { useTheme } from '../../src/theme/useTheme';
+import { mastheadFor, photoForScreen } from '../../src/theme/mastheads';
 import { font, layout, radius, space, type } from '../../src/theme/tokens';
 import {
   CALENDAR_YEARS,
@@ -39,6 +43,7 @@ export default function AgendaScreen() {
   const [yearFilter, setYearFilter] = useState<YearFilter>('upcoming');
   const { colors, shadow } = useTheme();
   const { events: allEvents, location } = useCalendarData();
+  const { openPhoto } = usePhotoLightbox();
   const visible = useVisibleEvent();
   const router = useRouter();
 
@@ -92,6 +97,7 @@ export default function AgendaScreen() {
           <>
             <Masthead
               date={today}
+              photo={photoForScreen('agenda', today)}
               eyebrow="Sahaja Yoga Canada"
               title="Agenda"
               meta={`${count} ${count === 1 ? 'observance' : 'observances'} · ${yearFilter === 'upcoming' ? 'next 12 months' : yearFilter} · ${location.name}`}
@@ -197,15 +203,59 @@ export default function AgendaScreen() {
         }
         renderSectionHeader={({ section }) => {
           const relative = relativeLabel(section.date, today);
+          const monthPhoto = section.monthLabel ? mastheadFor(section.date) : null;
           return (
             <ScreenColumn style={styles.sectionHeader}>
-              {section.monthLabel ? (
-                <View style={styles.monthDivider}>
-                  <Text style={[type.micro, styles.monthText, { color: colors.hot }]}>
-                    {section.monthLabel}
-                  </Text>
-                  <View style={[styles.monthRule, { backgroundColor: colors.ruleStrong }]} />
-                </View>
+              {section.monthLabel && monthPhoto ? (
+                <Pressable
+                  onPress={() => openPhoto(monthPhoto)}
+                  accessibilityRole="button"
+                  accessibilityLabel={`View ${section.monthLabel} photograph`}
+                  style={({ pressed }) => [
+                    styles.monthBanner,
+                    shadow.card,
+                    { backgroundColor: monthPhoto.tint },
+                    pressed && { opacity: 0.9, transform: [{ scale: 0.992 }] },
+                  ]}
+                >
+                  <Image
+                    source={monthPhoto.source}
+                    style={StyleSheet.absoluteFill}
+                    contentFit="cover"
+                    contentPosition={monthPhoto.position}
+                    transition={200}
+                    cachePolicy="memory-disk"
+                  />
+                  <LinearGradient
+                    colors={['rgba(54, 16, 28, 0.78)', 'rgba(92, 32, 24, 0.42)', 'rgba(42, 14, 22, 0.72)']}
+                    start={{ x: 0, y: 0 }}
+                    end={{ x: 1, y: 0 }}
+                    style={StyleSheet.absoluteFill}
+                    pointerEvents="none"
+                  />
+                  <View style={styles.monthBannerRow}>
+                    <View style={styles.monthThumbRing}>
+                      <Image
+                        source={monthPhoto.source}
+                        style={styles.monthThumb}
+                        contentFit="cover"
+                        contentPosition={monthPhoto.position}
+                        cachePolicy="memory-disk"
+                      />
+                    </View>
+                    <View style={{ flex: 1, minWidth: 0 }}>
+                      <Text style={styles.monthBannerTitle} numberOfLines={1}>
+                        {section.monthLabel}
+                      </Text>
+                      <Text style={styles.monthBannerSub} numberOfLines={1}>
+                        {monthPhoto.title}
+                      </Text>
+                    </View>
+                    <View style={styles.monthBannerPill}>
+                      <Text style={styles.monthBannerPillText}>View</Text>
+                    </View>
+                  </View>
+                </Pressable>
               ) : null}
               <SectionHead
                 title={format(section.date, 'EEEE, d MMMM')}
@@ -261,15 +311,56 @@ const styles = StyleSheet.create({
     paddingHorizontal: space.md,
     paddingTop: space.md,
   },
-  monthDivider: {
+  monthBanner: {
+    borderRadius: radius.lg,
+    overflow: 'hidden',
+    marginTop: 4,
+    marginBottom: space.sm + 4,
+    borderWidth: 1,
+    borderColor: 'rgba(251, 194, 82, 0.34)',
+  },
+  monthBannerRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: space.md,
-    marginTop: 4,
-    marginBottom: space.sm + 2,
+    gap: space.sm + 2,
+    paddingVertical: 8,
+    paddingHorizontal: space.md - 2,
   },
-  monthText: { textTransform: 'uppercase', letterSpacing: 1.4 },
-  monthRule: { flex: 1, height: 1 },
+  monthThumbRing: {
+    width: 34,
+    height: 34,
+    borderRadius: 17,
+    overflow: 'hidden',
+    borderWidth: 1.4,
+    borderColor: 'rgba(251, 194, 82, 0.8)',
+  },
+  monthThumb: { width: '100%', height: '100%' },
+  monthBannerTitle: {
+    color: '#FFFDF9',
+    fontFamily: font.extrabold,
+    fontSize: 15,
+    letterSpacing: -0.2,
+  },
+  monthBannerSub: {
+    color: 'rgba(255, 244, 228, 0.78)',
+    fontFamily: font.medium,
+    fontSize: 11,
+  },
+  monthBannerPill: {
+    paddingHorizontal: 9,
+    paddingVertical: 4,
+    borderRadius: radius.pill,
+    backgroundColor: 'rgba(255, 240, 218, 0.16)',
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: 'rgba(251, 194, 82, 0.4)',
+  },
+  monthBannerPillText: {
+    color: '#FFFDF9',
+    fontFamily: font.bold,
+    fontSize: 10,
+    letterSpacing: 0.6,
+    textTransform: 'uppercase',
+  },
   item: {
     paddingHorizontal: space.md,
     marginBottom: space.sm,
