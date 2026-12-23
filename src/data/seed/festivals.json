@@ -34,7 +34,7 @@
     "key": "holika-dahan",
     "name": "Holika Dahan",
     "tradition": "hindu",
-    "date": "2026-03-03",
+    "date": "2026-03-02",
     "note": "Bonfire on the eve of Holi. Timing within the night is set by Bhadra, so treat the evening as approximate.",
     "needsVerification": false
   },
@@ -42,7 +42,7 @@
     "key": "holi",
     "name": "Holi",
     "tradition": "hindu",
-    "date": "2026-03-04",
+    "date": "2026-03-03",
     "note": "Celebrated in Sahaja Yoga though it is not a puja day.",
     "needsVerification": false
   },
@@ -115,7 +115,7 @@
     "needsVerification": false,
     "dayNumber": 5,
     "totalDays": 8,
-    "dayLabel": "Night 5 of 8 · Maa Skandamata"
+    "dayLabel": "Night 5 of 8 · Maa Skandamata & Maa Katyayani"
   },
   {
     "key": "chaitra-navaratri",
@@ -126,7 +126,7 @@
     "needsVerification": false,
     "dayNumber": 6,
     "totalDays": 8,
-    "dayLabel": "Night 6 of 8 · Maa Katyayani"
+    "dayLabel": "Night 6 of 8 · Maa Kalaratri"
   },
   {
     "key": "chaitra-navaratri",
@@ -137,7 +137,7 @@
     "needsVerification": false,
     "dayNumber": 7,
     "totalDays": 8,
-    "dayLabel": "Night 7 of 8 · Maa Kalaratri"
+    "dayLabel": "Night 7 of 8 · Maa Mahagauri"
   },
   {
     "key": "chaitra-navaratri",
@@ -148,7 +148,7 @@
     "needsVerification": false,
     "dayNumber": 8,
     "totalDays": 8,
-    "dayLabel": "Night 8 of 8 · Maa Mahagauri"
+    "dayLabel": "Night 8 of 8 · Maa Siddhidatri"
   },
   {
     "key": "rama-navami",
@@ -162,7 +162,7 @@
     "key": "hanuman-jayanti",
     "name": "Hanuman Jayanti",
     "tradition": "hindu",
-    "date": "2026-04-02",
+    "date": "2026-04-01",
     "needsVerification": false
   },
   {
@@ -190,7 +190,7 @@
     "key": "vaisakhi",
     "name": "Vaisakhi / Mesha Sankranti",
     "tradition": "sikh",
-    "date": "2026-04-14",
+    "date": "2026-04-13",
     "note": "Sun enters Mesha (Aries).",
     "needsVerification": false
   },
@@ -236,14 +236,14 @@
     "key": "raksha-bandhan",
     "name": "Raksha Bandhan",
     "tradition": "hindu",
-    "date": "2026-08-28",
+    "date": "2026-08-27",
     "needsVerification": false
   },
   {
     "key": "janmashtami",
     "name": "Shri Krishna Janmashtami",
     "tradition": "hindu",
-    "date": "2026-09-04",
+    "date": "2026-09-03",
     "note": "Shri Krishna was born at nishita (midnight).",
     "needsVerification": false
   },
@@ -259,8 +259,8 @@
     "key": "sarva-pitru-amavasya",
     "name": "Sarva Pitru Amavasya",
     "tradition": "hindu",
-    "date": "2026-10-10",
-    "note": "Closing day of Pitru Paksha, on the eve of Sharad Navaratri.",
+    "date": "2026-10-09",
+    "note": "Closing day of Pitru Paksha, observed during the aparahna (afternoon) period.",
     "needsVerification": false
   },
   {
@@ -341,6 +341,13 @@
     "dayLabel": "Night 7 of 9 · Maa Kalaratri"
   },
   {
+    "key": "durga-ashtami",
+    "name": "Durga Ashtami",
+    "tradition": "hindu",
+    "date": "2026-10-18",
+    "needsVerification": false
+  },
+  {
     "key": "navaratri",
     "name": "Sharad Navaratri",
     "tradition": "hindu",
@@ -350,13 +357,6 @@
     "dayNumber": 8,
     "totalDays": 9,
     "dayLabel": "Night 8 of 9 · Maa Mahagauri"
-  },
-  {
-    "key": "durga-ashtami",
-    "name": "Durga Ashtami",
-    "tradition": "hindu",
-    "date": "2026-10-19",
-    "needsVerification": false
   },
   {
     "key": "maha-navami",
@@ -412,14 +412,14 @@
     "key": "govardhan-puja",
     "name": "Govardhan Puja",
     "tradition": "hindu",
-    "date": "2026-11-10",
+    "date": "2026-11-09",
     "needsVerification": false
   },
   {
     "key": "bhai-dooj",
     "name": "Bhai Dooj",
     "tradition": "hindu",
-    "date": "2026-11-11",
+    "date": "2026-11-10",
     "needsVerification": false
   },
   {
@@ -470,7 +470,7 @@
     "key": "guru-gobind-singh-jayanti",
     "name": "Guru Gobind Singh Jayanti",
     "tradition": "sikh",
-    "date": "2027-01-15",
+    "date": "2027-01-14",
     "note": "Birth anniversary of Shri Guru Gobind Singh Ji (Pausha Shukla Saptami).",
     "needsVerification": false
   },
@@ -478,7 +478,7 @@
     "key": "makar-sankranti",
     "name": "Makar Sankranti / Pongal",
     "tradition": "hindu",
-    "date": "2027-01-15",
+    "date": "2027-01-14",
     "note": "Sun enters Makara (Capricorn). Celebrated as Makar Sankranti, Pongal, and Uttarayan.",
     "needsVerification": false
   },
@@ -509,7 +509,7 @@
     "key": "holika-dahan",
     "name": "Holika Dahan",
     "tradition": "hindu",
-    "date": "2027-03-22",
+    "date": "2027-03-21",
     "note": "Bonfire on the eve of Holi. Timing within the night is set by Bhadra, so treat the evening as approximate.",
     "needsVerification": false
   },
@@ -517,7 +517,7 @@
     "key": "holi",
     "name": "Holi",
     "tradition": "hindu",
-    "date": "2027-03-23",
+    "date": "2027-03-22",
     "note": "Celebrated in Sahaja Yoga though it is not a puja day.",
     "needsVerification": false
   },
@@ -550,8 +550,8 @@
     "note": "Nine spring nights of Shri Durga, concluding with Shri Rama Navami.",
     "needsVerification": false,
     "dayNumber": 1,
-    "totalDays": 9,
-    "dayLabel": "Night 1 of 9 · Ghatasthapana · Maa Shailaputri"
+    "totalDays": 8,
+    "dayLabel": "Night 1 of 8 · Ghatasthapana · Maa Shailaputri"
   },
   {
     "key": "ugadi",
@@ -569,8 +569,8 @@
     "note": "Nine spring nights of Shri Durga, concluding with Shri Rama Navami.",
     "needsVerification": false,
     "dayNumber": 2,
-    "totalDays": 9,
-    "dayLabel": "Night 2 of 9 · Maa Brahmacharini"
+    "totalDays": 8,
+    "dayLabel": "Night 2 of 8 · Maa Brahmacharini"
   },
   {
     "key": "chaitra-navaratri",
@@ -580,8 +580,8 @@
     "note": "Nine spring nights of Shri Durga, concluding with Shri Rama Navami.",
     "needsVerification": false,
     "dayNumber": 3,
-    "totalDays": 9,
-    "dayLabel": "Night 3 of 9 · Maa Chandraghanta"
+    "totalDays": 8,
+    "dayLabel": "Night 3 of 8 · Maa Chandraghanta"
   },
   {
     "key": "chaitra-navaratri",
@@ -591,8 +591,8 @@
     "note": "Nine spring nights of Shri Durga, concluding with Shri Rama Navami.",
     "needsVerification": false,
     "dayNumber": 4,
-    "totalDays": 9,
-    "dayLabel": "Night 4 of 9 · Maa Kushmanda"
+    "totalDays": 8,
+    "dayLabel": "Night 4 of 8 · Maa Kushmanda"
   },
   {
     "key": "chaitra-navaratri",
@@ -602,8 +602,8 @@
     "note": "Nine spring nights of Shri Durga, concluding with Shri Rama Navami.",
     "needsVerification": false,
     "dayNumber": 5,
-    "totalDays": 9,
-    "dayLabel": "Night 5 of 9 · Maa Skandamata"
+    "totalDays": 8,
+    "dayLabel": "Night 5 of 8 · Maa Skandamata"
   },
   {
     "key": "chaitra-navaratri",
@@ -613,8 +613,8 @@
     "note": "Nine spring nights of Shri Durga, concluding with Shri Rama Navami.",
     "needsVerification": false,
     "dayNumber": 6,
-    "totalDays": 9,
-    "dayLabel": "Night 6 of 9 · Maa Katyayani"
+    "totalDays": 8,
+    "dayLabel": "Night 6 of 8 · Maa Katyayani"
   },
   {
     "key": "chaitra-navaratri",
@@ -624,8 +624,8 @@
     "note": "Nine spring nights of Shri Durga, concluding with Shri Rama Navami.",
     "needsVerification": false,
     "dayNumber": 7,
-    "totalDays": 9,
-    "dayLabel": "Night 7 of 9 · Maa Kalaratri"
+    "totalDays": 8,
+    "dayLabel": "Night 7 of 8 · Maa Kalaratri & Maa Mahagauri"
   },
   {
     "key": "chaitra-navaratri",
@@ -635,8 +635,16 @@
     "note": "Nine spring nights of Shri Durga, concluding with Shri Rama Navami.",
     "needsVerification": false,
     "dayNumber": 8,
-    "totalDays": 9,
-    "dayLabel": "Night 8 of 9 · Maa Mahagauri"
+    "totalDays": 8,
+    "dayLabel": "Night 8 of 8 · Maa Siddhidatri"
+  },
+  {
+    "key": "rama-navami",
+    "name": "Shri Rama Navami",
+    "tradition": "hindu",
+    "date": "2027-04-14",
+    "note": "Shri Rama was born at madhyahna (midday).",
+    "needsVerification": false
   },
   {
     "key": "vaisakhi",
@@ -644,25 +652,6 @@
     "tradition": "sikh",
     "date": "2027-04-14",
     "note": "Sun enters Mesha (Aries).",
-    "needsVerification": false
-  },
-  {
-    "key": "chaitra-navaratri",
-    "name": "Chaitra Navaratri",
-    "tradition": "hindu",
-    "date": "2027-04-15",
-    "note": "Nine spring nights of Shri Durga, concluding with Shri Rama Navami.",
-    "needsVerification": false,
-    "dayNumber": 9,
-    "totalDays": 9,
-    "dayLabel": "Night 9 of 9 · Maa Siddhidatri"
-  },
-  {
-    "key": "rama-navami",
-    "name": "Shri Rama Navami",
-    "tradition": "hindu",
-    "date": "2027-04-15",
-    "note": "Shri Rama was born at madhyahna (midday).",
     "needsVerification": false
   },
   {
@@ -714,7 +703,7 @@
     "key": "raksha-bandhan",
     "name": "Raksha Bandhan",
     "tradition": "hindu",
-    "date": "2027-08-17",
+    "date": "2027-08-16",
     "needsVerification": false
   },
   {
@@ -729,7 +718,7 @@
     "key": "ganesh-chaturthi",
     "name": "Shri Ganesha Chaturthi",
     "tradition": "hindu",
-    "date": "2027-09-04",
+    "date": "2027-09-03",
     "note": "Determined by the madhyahna (midday) period.",
     "needsVerification": false
   },
@@ -737,8 +726,8 @@
     "key": "sarva-pitru-amavasya",
     "name": "Sarva Pitru Amavasya",
     "tradition": "hindu",
-    "date": "2027-09-30",
-    "note": "Closing day of Pitru Paksha, on the eve of Sharad Navaratri.",
+    "date": "2027-09-29",
+    "note": "Closing day of Pitru Paksha, observed during the aparahna (afternoon) period.",
     "needsVerification": false
   },
   {
@@ -874,7 +863,7 @@
     "key": "dhanteras",
     "name": "Dhanteras",
     "tradition": "hindu",
-    "date": "2027-10-27",
+    "date": "2027-10-26",
     "note": "Opening day of Diwali celebrations, observed during pradosh (evening).",
     "needsVerification": false
   },
@@ -882,8 +871,15 @@
     "key": "diwali",
     "name": "Diwali / Lakshmi Puja",
     "tradition": "hindu",
-    "date": "2027-10-29",
+    "date": "2027-10-28",
     "note": "Lakshmi Puja falls in the pradosh (evening) period of Amavasya.",
+    "needsVerification": false
+  },
+  {
+    "key": "bhai-dooj",
+    "name": "Bhai Dooj",
+    "tradition": "hindu",
+    "date": "2027-10-30",
     "needsVerification": false
   },
   {
@@ -894,17 +890,10 @@
     "needsVerification": false
   },
   {
-    "key": "bhai-dooj",
-    "name": "Bhai Dooj",
-    "tradition": "hindu",
-    "date": "2027-10-31",
-    "needsVerification": false
-  },
-  {
     "key": "kartika-purnima",
     "name": "Kartika Purnima / Guru Nanak Jayanti",
     "tradition": "sikh",
-    "date": "2027-11-14",
+    "date": "2027-11-13",
     "needsVerification": false
   },
   {
@@ -940,7 +929,7 @@
     "key": "guru-gobind-singh-jayanti",
     "name": "Guru Gobind Singh Jayanti",
     "tradition": "sikh",
-    "date": "2028-01-04",
+    "date": "2028-01-03",
     "note": "Birth anniversary of Shri Guru Gobind Singh Ji (Pausha Shukla Saptami).",
     "needsVerification": false
   },
@@ -956,7 +945,7 @@
     "key": "makar-sankranti",
     "name": "Makar Sankranti / Pongal",
     "tradition": "hindu",
-    "date": "2028-01-15",
+    "date": "2028-01-14",
     "note": "Sun enters Makara (Capricorn). Celebrated as Makar Sankranti, Pongal, and Uttarayan.",
     "needsVerification": false
   },
@@ -971,7 +960,7 @@
     "key": "mahashivaratri",
     "name": "Mahashivaratri",
     "tradition": "hindu",
-    "date": "2028-02-23",
+    "date": "2028-02-22",
     "note": "Observed through the nishita (midnight) period.",
     "needsVerification": false
   },
@@ -1000,6 +989,17 @@
     "needsVerification": false
   },
   {
+    "key": "chaitra-navaratri",
+    "name": "Chaitra Navaratri",
+    "tradition": "hindu",
+    "date": "2028-03-26",
+    "note": "Nine spring nights of Shri Durga, concluding with Shri Rama Navami.",
+    "needsVerification": false,
+    "dayNumber": 1,
+    "totalDays": 9,
+    "dayLabel": "Night 1 of 9 · Ghatasthapana · Maa Shailaputri"
+  },
+  {
     "key": "ugadi",
     "name": "Ugadi / Gudi Padwa",
     "tradition": "hindu",
@@ -1014,9 +1014,9 @@
     "date": "2028-03-27",
     "note": "Nine spring nights of Shri Durga, concluding with Shri Rama Navami.",
     "needsVerification": false,
-    "dayNumber": 1,
-    "totalDays": 8,
-    "dayLabel": "Night 1 of 8 · Ghatasthapana · Maa Shailaputri"
+    "dayNumber": 2,
+    "totalDays": 9,
+    "dayLabel": "Night 2 of 9 · Maa Brahmacharini"
   },
   {
     "key": "chaitra-navaratri",
@@ -1025,9 +1025,9 @@
     "date": "2028-03-28",
     "note": "Nine spring nights of Shri Durga, concluding with Shri Rama Navami.",
     "needsVerification": false,
-    "dayNumber": 2,
-    "totalDays": 8,
-    "dayLabel": "Night 2 of 8 · Maa Brahmacharini"
+    "dayNumber": 3,
+    "totalDays": 9,
+    "dayLabel": "Night 3 of 9 · Maa Chandraghanta"
   },
   {
     "key": "chaitra-navaratri",
@@ -1036,9 +1036,9 @@
     "date": "2028-03-29",
     "note": "Nine spring nights of Shri Durga, concluding with Shri Rama Navami.",
     "needsVerification": false,
-    "dayNumber": 3,
-    "totalDays": 8,
-    "dayLabel": "Night 3 of 8 · Maa Chandraghanta"
+    "dayNumber": 4,
+    "totalDays": 9,
+    "dayLabel": "Night 4 of 9 · Maa Kushmanda"
   },
   {
     "key": "chaitra-navaratri",
@@ -1047,9 +1047,9 @@
     "date": "2028-03-30",
     "note": "Nine spring nights of Shri Durga, concluding with Shri Rama Navami.",
     "needsVerification": false,
-    "dayNumber": 4,
-    "totalDays": 8,
-    "dayLabel": "Night 4 of 8 · Maa Kushmanda"
+    "dayNumber": 5,
+    "totalDays": 9,
+    "dayLabel": "Night 5 of 9 · Maa Skandamata"
   },
   {
     "key": "chaitra-navaratri",
@@ -1058,9 +1058,9 @@
     "date": "2028-03-31",
     "note": "Nine spring nights of Shri Durga, concluding with Shri Rama Navami.",
     "needsVerification": false,
-    "dayNumber": 5,
-    "totalDays": 8,
-    "dayLabel": "Night 5 of 8 · Maa Skandamata"
+    "dayNumber": 6,
+    "totalDays": 9,
+    "dayLabel": "Night 6 of 9 · Maa Katyayani"
   },
   {
     "key": "chaitra-navaratri",
@@ -1069,9 +1069,9 @@
     "date": "2028-04-01",
     "note": "Nine spring nights of Shri Durga, concluding with Shri Rama Navami.",
     "needsVerification": false,
-    "dayNumber": 6,
-    "totalDays": 8,
-    "dayLabel": "Night 6 of 8 · Maa Katyayani"
+    "dayNumber": 7,
+    "totalDays": 9,
+    "dayLabel": "Night 7 of 9 · Maa Kalaratri"
   },
   {
     "key": "chaitra-navaratri",
@@ -1080,9 +1080,9 @@
     "date": "2028-04-02",
     "note": "Nine spring nights of Shri Durga, concluding with Shri Rama Navami.",
     "needsVerification": false,
-    "dayNumber": 7,
-    "totalDays": 8,
-    "dayLabel": "Night 7 of 8 · Maa Kalaratri"
+    "dayNumber": 8,
+    "totalDays": 9,
+    "dayLabel": "Night 8 of 9 · Maa Mahagauri"
   },
   {
     "key": "chaitra-navaratri",
@@ -1091,9 +1091,9 @@
     "date": "2028-04-03",
     "note": "Nine spring nights of Shri Durga, concluding with Shri Rama Navami.",
     "needsVerification": false,
-    "dayNumber": 8,
-    "totalDays": 8,
-    "dayLabel": "Night 8 of 8 · Maa Mahagauri"
+    "dayNumber": 9,
+    "totalDays": 9,
+    "dayLabel": "Night 9 of 9 · Maa Siddhidatri"
   },
   {
     "key": "rama-navami",
@@ -1107,7 +1107,15 @@
     "key": "hanuman-jayanti",
     "name": "Hanuman Jayanti",
     "tradition": "hindu",
-    "date": "2028-04-09",
+    "date": "2028-04-08",
+    "needsVerification": false
+  },
+  {
+    "key": "vaisakhi",
+    "name": "Vaisakhi / Mesha Sankranti",
+    "tradition": "sikh",
+    "date": "2028-04-13",
+    "note": "Sun enters Mesha (Aries).",
     "needsVerification": false
   },
   {
@@ -1115,14 +1123,6 @@
     "name": "Good Friday",
     "tradition": "christian",
     "date": "2028-04-14",
-    "needsVerification": false
-  },
-  {
-    "key": "vaisakhi",
-    "name": "Vaisakhi / Mesha Sankranti",
-    "tradition": "sikh",
-    "date": "2028-04-14",
-    "note": "Sun enters Mesha (Aries).",
     "needsVerification": false
   },
   {
@@ -1181,14 +1181,14 @@
     "key": "raksha-bandhan",
     "name": "Raksha Bandhan",
     "tradition": "hindu",
-    "date": "2028-08-05",
+    "date": "2028-08-04",
     "needsVerification": false
   },
   {
     "key": "janmashtami",
     "name": "Shri Krishna Janmashtami",
     "tradition": "hindu",
-    "date": "2028-08-13",
+    "date": "2028-08-12",
     "note": "Shri Krishna was born at nishita (midnight).",
     "needsVerification": false
   },
@@ -1205,7 +1205,7 @@
     "name": "Sarva Pitru Amavasya",
     "tradition": "hindu",
     "date": "2028-09-18",
-    "note": "Closing day of Pitru Paksha, on the eve of Sharad Navaratri.",
+    "note": "Closing day of Pitru Paksha, observed during the aparahna (afternoon) period.",
     "needsVerification": false
   },
   {
@@ -1217,7 +1217,7 @@
     "needsVerification": false,
     "dayNumber": 1,
     "totalDays": 8,
-    "dayLabel": "Night 1 of 8 · Ghatasthapana · Maa Shailaputri"
+    "dayLabel": "Night 1 of 8 · Ghatasthapana · Maa Shailaputri & Maa Brahmacharini"
   },
   {
     "key": "navaratri",
@@ -1228,7 +1228,7 @@
     "needsVerification": false,
     "dayNumber": 2,
     "totalDays": 8,
-    "dayLabel": "Night 2 of 8 · Maa Brahmacharini"
+    "dayLabel": "Night 2 of 8 · Maa Chandraghanta"
   },
   {
     "key": "navaratri",
@@ -1239,7 +1239,7 @@
     "needsVerification": false,
     "dayNumber": 3,
     "totalDays": 8,
-    "dayLabel": "Night 3 of 8 · Maa Chandraghanta"
+    "dayLabel": "Night 3 of 8 · Maa Kushmanda"
   },
   {
     "key": "navaratri",
@@ -1250,7 +1250,7 @@
     "needsVerification": false,
     "dayNumber": 4,
     "totalDays": 8,
-    "dayLabel": "Night 4 of 8 · Maa Kushmanda"
+    "dayLabel": "Night 4 of 8 · Maa Skandamata"
   },
   {
     "key": "navaratri",
@@ -1261,7 +1261,7 @@
     "needsVerification": false,
     "dayNumber": 5,
     "totalDays": 8,
-    "dayLabel": "Night 5 of 8 · Maa Skandamata"
+    "dayLabel": "Night 5 of 8 · Maa Katyayani"
   },
   {
     "key": "navaratri",
@@ -1272,7 +1272,14 @@
     "needsVerification": false,
     "dayNumber": 6,
     "totalDays": 8,
-    "dayLabel": "Night 6 of 8 · Maa Katyayani"
+    "dayLabel": "Night 6 of 8 · Maa Kalaratri"
+  },
+  {
+    "key": "durga-ashtami",
+    "name": "Durga Ashtami",
+    "tradition": "hindu",
+    "date": "2028-09-25",
+    "needsVerification": false
   },
   {
     "key": "navaratri",
@@ -1283,14 +1290,7 @@
     "needsVerification": false,
     "dayNumber": 7,
     "totalDays": 8,
-    "dayLabel": "Night 7 of 8 · Maa Kalaratri"
-  },
-  {
-    "key": "durga-ashtami",
-    "name": "Durga Ashtami",
-    "tradition": "hindu",
-    "date": "2028-09-26",
-    "needsVerification": false
+    "dayLabel": "Night 7 of 8 · Maa Mahagauri"
   },
   {
     "key": "maha-navami",
@@ -1308,7 +1308,7 @@
     "needsVerification": false,
     "dayNumber": 8,
     "totalDays": 8,
-    "dayLabel": "Night 8 of 8 · Maa Mahagauri"
+    "dayLabel": "Night 8 of 8 · Maa Siddhidatri"
   },
   {
     "key": "dussehra",
@@ -1360,7 +1360,7 @@
     "key": "kartika-purnima",
     "name": "Kartika Purnima / Guru Nanak Jayanti",
     "tradition": "sikh",
-    "date": "2028-11-02",
+    "date": "2028-11-01",
     "needsVerification": false
   },
   {
@@ -1382,7 +1382,7 @@
     "key": "guru-gobind-singh-jayanti",
     "name": "Guru Gobind Singh Jayanti",
     "tradition": "sikh",
-    "date": "2028-12-23",
+    "date": "2028-12-22",
     "note": "Birth anniversary of Shri Guru Gobind Singh Ji (Pausha Shukla Saptami).",
     "needsVerification": false
   },
@@ -1412,7 +1412,7 @@
     "key": "makar-sankranti",
     "name": "Makar Sankranti / Pongal",
     "tradition": "hindu",
-    "date": "2029-01-14",
+    "date": "2029-01-13",
     "note": "Sun enters Makara (Capricorn). Celebrated as Makar Sankranti, Pongal, and Uttarayan.",
     "needsVerification": false
   },
@@ -1477,6 +1477,14 @@
     "needsVerification": false
   },
   {
+    "key": "vaisakhi",
+    "name": "Vaisakhi / Mesha Sankranti",
+    "tradition": "sikh",
+    "date": "2029-04-13",
+    "note": "Sun enters Mesha (Aries).",
+    "needsVerification": false
+  },
+  {
     "key": "chaitra-navaratri",
     "name": "Chaitra Navaratri",
     "tradition": "hindu",
@@ -1493,14 +1501,6 @@
     "tradition": "hindu",
     "date": "2029-04-14",
     "note": "Hindu new year.",
-    "needsVerification": false
-  },
-  {
-    "key": "vaisakhi",
-    "name": "Vaisakhi / Mesha Sankranti",
-    "tradition": "sikh",
-    "date": "2029-04-14",
-    "note": "Sun enters Mesha (Aries).",
     "needsVerification": false
   },
   {
@@ -1618,7 +1618,7 @@
     "key": "akshaya-tritiya",
     "name": "Akshaya Tritiya",
     "tradition": "hindu",
-    "date": "2029-05-16",
+    "date": "2029-05-15",
     "needsVerification": false
   },
   {
@@ -1648,7 +1648,7 @@
     "key": "raksha-bandhan",
     "name": "Raksha Bandhan",
     "tradition": "hindu",
-    "date": "2029-08-24",
+    "date": "2029-08-23",
     "needsVerification": false
   },
   {
@@ -1672,7 +1672,7 @@
     "name": "Sarva Pitru Amavasya",
     "tradition": "hindu",
     "date": "2029-10-07",
-    "note": "Closing day of Pitru Paksha, on the eve of Sharad Navaratri.",
+    "note": "Closing day of Pitru Paksha, observed during the aparahna (afternoon) period.",
     "needsVerification": false
   },
   {
@@ -1695,7 +1695,7 @@
     "needsVerification": false,
     "dayNumber": 2,
     "totalDays": 8,
-    "dayLabel": "Night 2 of 8 · Maa Brahmacharini"
+    "dayLabel": "Night 2 of 8 · Maa Brahmacharini & Maa Chandraghanta"
   },
   {
     "key": "navaratri",
@@ -1706,7 +1706,7 @@
     "needsVerification": false,
     "dayNumber": 3,
     "totalDays": 8,
-    "dayLabel": "Night 3 of 8 · Maa Chandraghanta"
+    "dayLabel": "Night 3 of 8 · Maa Kushmanda"
   },
   {
     "key": "navaratri",
@@ -1717,7 +1717,7 @@
     "needsVerification": false,
     "dayNumber": 4,
     "totalDays": 8,
-    "dayLabel": "Night 4 of 8 · Maa Kushmanda"
+    "dayLabel": "Night 4 of 8 · Maa Skandamata"
   },
   {
     "key": "navaratri",
@@ -1728,7 +1728,7 @@
     "needsVerification": false,
     "dayNumber": 5,
     "totalDays": 8,
-    "dayLabel": "Night 5 of 8 · Maa Skandamata & Maa Katyayani"
+    "dayLabel": "Night 5 of 8 · Maa Katyayani"
   },
   {
     "key": "navaratri",
@@ -1797,7 +1797,7 @@
     "key": "dhanteras",
     "name": "Dhanteras",
     "tradition": "hindu",
-    "date": "2029-11-04",
+    "date": "2029-11-03",
     "note": "Opening day of Diwali celebrations, observed during pradosh (evening).",
     "needsVerification": false
   },
@@ -1827,7 +1827,7 @@
     "key": "kartika-purnima",
     "name": "Kartika Purnima / Guru Nanak Jayanti",
     "tradition": "sikh",
-    "date": "2029-11-21",
+    "date": "2029-11-20",
     "needsVerification": false
   },
   {
@@ -1895,7 +1895,7 @@
     "key": "vasant-panchami",
     "name": "Vasant Panchami",
     "tradition": "hindu",
-    "date": "2030-02-07",
+    "date": "2030-02-06",
     "needsVerification": false
   },
   {
@@ -1930,8 +1930,8 @@
     "note": "Nine spring nights of Shri Durga, concluding with Shri Rama Navami.",
     "needsVerification": false,
     "dayNumber": 1,
-    "totalDays": 10,
-    "dayLabel": "Night 1 of 10 · Ghatasthapana · Maa Shailaputri"
+    "totalDays": 9,
+    "dayLabel": "Night 1 of 9 · Ghatasthapana · Maa Shailaputri"
   },
   {
     "key": "ugadi",
@@ -1949,8 +1949,8 @@
     "note": "Nine spring nights of Shri Durga, concluding with Shri Rama Navami.",
     "needsVerification": false,
     "dayNumber": 2,
-    "totalDays": 10,
-    "dayLabel": "Night 2 of 10 · Maa Brahmacharini"
+    "totalDays": 9,
+    "dayLabel": "Night 2 of 9 · Maa Brahmacharini"
   },
   {
     "key": "chaitra-navaratri",
@@ -1960,8 +1960,8 @@
     "note": "Nine spring nights of Shri Durga, concluding with Shri Rama Navami.",
     "needsVerification": false,
     "dayNumber": 3,
-    "totalDays": 10,
-    "dayLabel": "Night 3 of 10 · Maa Brahmacharini"
+    "totalDays": 9,
+    "dayLabel": "Night 3 of 9 · Maa Chandraghanta"
   },
   {
     "key": "chaitra-navaratri",
@@ -1971,8 +1971,8 @@
     "note": "Nine spring nights of Shri Durga, concluding with Shri Rama Navami.",
     "needsVerification": false,
     "dayNumber": 4,
-    "totalDays": 10,
-    "dayLabel": "Night 4 of 10 · Maa Chandraghanta"
+    "totalDays": 9,
+    "dayLabel": "Night 4 of 9 · Maa Kushmanda"
   },
   {
     "key": "chaitra-navaratri",
@@ -1982,8 +1982,8 @@
     "note": "Nine spring nights of Shri Durga, concluding with Shri Rama Navami.",
     "needsVerification": false,
     "dayNumber": 5,
-    "totalDays": 10,
-    "dayLabel": "Night 5 of 10 · Maa Kushmanda"
+    "totalDays": 9,
+    "dayLabel": "Night 5 of 9 · Maa Skandamata"
   },
   {
     "key": "chaitra-navaratri",
@@ -1993,8 +1993,8 @@
     "note": "Nine spring nights of Shri Durga, concluding with Shri Rama Navami.",
     "needsVerification": false,
     "dayNumber": 6,
-    "totalDays": 10,
-    "dayLabel": "Night 6 of 10 · Maa Skandamata"
+    "totalDays": 9,
+    "dayLabel": "Night 6 of 9 · Maa Katyayani"
   },
   {
     "key": "chaitra-navaratri",
@@ -2004,8 +2004,8 @@
     "note": "Nine spring nights of Shri Durga, concluding with Shri Rama Navami.",
     "needsVerification": false,
     "dayNumber": 7,
-    "totalDays": 10,
-    "dayLabel": "Night 7 of 10 · Maa Katyayani"
+    "totalDays": 9,
+    "dayLabel": "Night 7 of 9 · Maa Kalaratri"
   },
   {
     "key": "chaitra-navaratri",
@@ -2015,8 +2015,8 @@
     "note": "Nine spring nights of Shri Durga, concluding with Shri Rama Navami.",
     "needsVerification": false,
     "dayNumber": 8,
-    "totalDays": 10,
-    "dayLabel": "Night 8 of 10 · Maa Kalaratri"
+    "totalDays": 9,
+    "dayLabel": "Night 8 of 9 · Maa Mahagauri"
   },
   {
     "key": "chaitra-navaratri",
@@ -2026,25 +2026,14 @@
     "note": "Nine spring nights of Shri Durga, concluding with Shri Rama Navami.",
     "needsVerification": false,
     "dayNumber": 9,
-    "totalDays": 10,
-    "dayLabel": "Night 9 of 10 · Maa Mahagauri"
-  },
-  {
-    "key": "chaitra-navaratri",
-    "name": "Chaitra Navaratri",
-    "tradition": "hindu",
-    "date": "2030-04-12",
-    "note": "Nine spring nights of Shri Durga, concluding with Shri Rama Navami.",
-    "needsVerification": false,
-    "dayNumber": 10,
-    "totalDays": 10,
-    "dayLabel": "Night 10 of 10 · Maa Siddhidatri"
+    "totalDays": 9,
+    "dayLabel": "Night 9 of 9 · Maa Siddhidatri"
   },
   {
     "key": "rama-navami",
     "name": "Shri Rama Navami",
     "tradition": "hindu",
-    "date": "2030-04-12",
+    "date": "2030-04-11",
     "note": "Shri Rama was born at madhyahna (midday).",
     "needsVerification": false
   },
@@ -2068,7 +2057,7 @@
     "key": "hanuman-jayanti",
     "name": "Hanuman Jayanti",
     "tradition": "hindu",
-    "date": "2030-04-18",
+    "date": "2030-04-17",
     "needsVerification": false
   },
   {
@@ -2119,7 +2108,7 @@
     "key": "guru-purnima",
     "name": "Guru Purnima",
     "tradition": "hindu",
-    "date": "2030-07-15",
+    "date": "2030-07-14",
     "needsVerification": false
   },
   {
@@ -2149,15 +2138,15 @@
     "key": "sarva-pitru-amavasya",
     "name": "Sarva Pitru Amavasya",
     "tradition": "hindu",
-    "date": "2030-09-27",
-    "note": "Closing day of Pitru Paksha, on the eve of Sharad Navaratri.",
+    "date": "2030-09-26",
+    "note": "Closing day of Pitru Paksha, observed during the aparahna (afternoon) period.",
     "needsVerification": false
   },
   {
     "key": "navaratri",
     "name": "Sharad Navaratri",
     "tradition": "hindu",
-    "date": "2030-09-28",
+    "date": "2030-09-27",
     "note": "All nine nights of Shri Durga.",
     "needsVerification": false,
     "dayNumber": 1,
@@ -2168,7 +2157,7 @@
     "key": "navaratri",
     "name": "Sharad Navaratri",
     "tradition": "hindu",
-    "date": "2030-09-29",
+    "date": "2030-09-28",
     "note": "All nine nights of Shri Durga.",
     "needsVerification": false,
     "dayNumber": 2,
@@ -2179,12 +2168,23 @@
     "key": "navaratri",
     "name": "Sharad Navaratri",
     "tradition": "hindu",
-    "date": "2030-09-30",
+    "date": "2030-09-29",
     "note": "All nine nights of Shri Durga.",
     "needsVerification": false,
     "dayNumber": 3,
     "totalDays": 8,
-    "dayLabel": "Night 3 of 8 · Maa Chandraghanta & Maa Kushmanda"
+    "dayLabel": "Night 3 of 8 · Maa Chandraghanta"
+  },
+  {
+    "key": "navaratri",
+    "name": "Sharad Navaratri",
+    "tradition": "hindu",
+    "date": "2030-09-30",
+    "note": "All nine nights of Shri Durga.",
+    "needsVerification": false,
+    "dayNumber": 4,
+    "totalDays": 8,
+    "dayLabel": "Night 4 of 8 · Maa Kushmanda"
   },
   {
     "key": "navaratri",
@@ -2193,9 +2193,9 @@
     "date": "2030-10-01",
     "note": "All nine nights of Shri Durga.",
     "needsVerification": false,
-    "dayNumber": 4,
+    "dayNumber": 5,
     "totalDays": 8,
-    "dayLabel": "Night 4 of 8 · Maa Skandamata"
+    "dayLabel": "Night 5 of 8 · Maa Skandamata"
   },
   {
     "key": "navaratri",
@@ -2204,9 +2204,9 @@
     "date": "2030-10-02",
     "note": "All nine nights of Shri Durga.",
     "needsVerification": false,
-    "dayNumber": 5,
+    "dayNumber": 6,
     "totalDays": 8,
-    "dayLabel": "Night 5 of 8 · Maa Katyayani"
+    "dayLabel": "Night 6 of 8 · Maa Katyayani"
   },
   {
     "key": "navaratri",
@@ -2215,9 +2215,9 @@
     "date": "2030-10-03",
     "note": "All nine nights of Shri Durga.",
     "needsVerification": false,
-    "dayNumber": 6,
+    "dayNumber": 7,
     "totalDays": 8,
-    "dayLabel": "Night 6 of 8 · Maa Kalaratri"
+    "dayLabel": "Night 7 of 8 · Maa Kalaratri"
   },
   {
     "key": "durga-ashtami",
@@ -2227,39 +2227,28 @@
     "needsVerification": false
   },
   {
-    "key": "navaratri",
-    "name": "Sharad Navaratri",
-    "tradition": "hindu",
-    "date": "2030-10-04",
-    "note": "All nine nights of Shri Durga.",
-    "needsVerification": false,
-    "dayNumber": 7,
-    "totalDays": 8,
-    "dayLabel": "Night 7 of 8 · Maa Mahagauri"
-  },
-  {
     "key": "maha-navami",
     "name": "Maha Navami",
     "tradition": "hindu",
-    "date": "2030-10-05",
+    "date": "2030-10-04",
     "needsVerification": false
   },
   {
     "key": "navaratri",
     "name": "Sharad Navaratri",
     "tradition": "hindu",
-    "date": "2030-10-05",
+    "date": "2030-10-04",
     "note": "All nine nights of Shri Durga.",
     "needsVerification": false,
     "dayNumber": 8,
     "totalDays": 8,
-    "dayLabel": "Night 8 of 8 · Maa Siddhidatri"
+    "dayLabel": "Night 8 of 8 · Maa Mahagauri"
   },
   {
     "key": "dussehra",
     "name": "Dussehra / Vijayadashami",
     "tradition": "hindu",
-    "date": "2030-10-06",
+    "date": "2030-10-05",
     "note": "Observed in the aparahna (afternoon) period.",
     "needsVerification": false
   },
@@ -2283,7 +2272,7 @@
     "key": "diwali",
     "name": "Diwali / Lakshmi Puja",
     "tradition": "hindu",
-    "date": "2030-10-26",
+    "date": "2030-10-25",
     "note": "Lakshmi Puja falls in the pradosh (evening) period of Amavasya.",
     "needsVerification": false
   },
@@ -2305,7 +2294,7 @@
     "key": "kartika-purnima",
     "name": "Kartika Purnima / Guru Nanak Jayanti",
     "tradition": "sikh",
-    "date": "2030-11-10",
+    "date": "2030-11-09",
     "needsVerification": false
   },
   {

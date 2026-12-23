@@ -12,12 +12,14 @@
  * lunar month, where we apply Lahiri.
  */
 import * as Astronomy from 'astronomy-engine';
-import { fromZonedTime } from 'date-fns-tz';
-import type { IsoDate, MoonDay, MoonDayKind, Paksha } from '../domain/types';
+import { formatInTimeZone, fromZonedTime } from 'date-fns-tz';
+import type { IsoDate, LocationId, MoonDay, MoonDayKind, Paksha } from '../domain/types';
 
 /** Where a panchang day is reckoned from. Sunrise at this place defines the day. */
 export interface PanchangLocation {
+  id: LocationId;
   name: string;
+  region: string;
   latitude: number;
   longitude: number;
   elevation: number;
@@ -25,21 +27,89 @@ export interface PanchangLocation {
 }
 
 export const TORONTO: PanchangLocation = {
+  id: 'toronto',
   name: 'Toronto',
+  region: 'Ontario · Eastern Time',
   latitude: 43.6532,
   longitude: -79.3832,
   elevation: 76,
   timeZone: 'America/Toronto',
 };
 
-/** Drik Panchang's default reckoning point, used for published festival lists. */
+export const VANCOUVER: PanchangLocation = {
+  id: 'vancouver',
+  name: 'Vancouver',
+  region: 'BC · Pacific Time',
+  latitude: 49.2827,
+  longitude: -123.1207,
+  elevation: 70,
+  timeZone: 'America/Vancouver',
+};
+
+export const CALGARY: PanchangLocation = {
+  id: 'calgary',
+  name: 'Calgary',
+  region: 'Alberta · Mountain Time',
+  latitude: 51.0447,
+  longitude: -114.0719,
+  elevation: 1045,
+  timeZone: 'America/Edmonton',
+};
+
+export const WINNIPEG: PanchangLocation = {
+  id: 'winnipeg',
+  name: 'Winnipeg',
+  region: 'Manitoba · Central Time',
+  latitude: 49.8951,
+  longitude: -97.1384,
+  elevation: 232,
+  timeZone: 'America/Winnipeg',
+};
+
+export const HALIFAX: PanchangLocation = {
+  id: 'halifax',
+  name: 'Halifax',
+  region: 'Nova Scotia · Atlantic Time',
+  latitude: 44.6488,
+  longitude: -63.5752,
+  elevation: 30,
+  timeZone: 'America/Halifax',
+};
+
+/** Drik Panchang's India reference location. */
 export const NEW_DELHI: PanchangLocation = {
+  id: 'new-delhi',
   name: 'New Delhi',
+  region: 'India · IST',
   latitude: 28.6139,
   longitude: 77.209,
   elevation: 216,
   timeZone: 'Asia/Kolkata',
 };
+
+export const DEFAULT_LOCATION_ID: LocationId = 'toronto';
+
+export const PANCHANG_LOCATIONS: PanchangLocation[] = [
+  TORONTO,
+  VANCOUVER,
+  CALGARY,
+  WINNIPEG,
+  HALIFAX,
+  NEW_DELHI,
+];
+
+const LOCATIONS_BY_ID = new Map<LocationId, PanchangLocation>(
+  PANCHANG_LOCATIONS.map((loc) => [loc.id, loc]),
+);
+
+export function locationById(id: LocationId): PanchangLocation {
+  return LOCATIONS_BY_ID.get(id) ?? TORONTO;
+}
+
+export function sanitiseLocationId(raw: unknown): LocationId | null {
+  if (typeof raw !== 'string') return null;
+  return LOCATIONS_BY_ID.has(raw as LocationId) ? (raw as LocationId) : null;
+}
 
 const observerFor = (loc: PanchangLocation) =>
   new Astronomy.Observer(loc.latitude, loc.longitude, loc.elevation);
@@ -184,41 +254,111 @@ function eachDate(from: IsoDate, to: IsoDate): IsoDate[] {
   return out;
 }
 
+const WANTED_TITHIS: readonly number[] = [7, 9, 15, 22, 24, 30];
+
+/** Exact UTC start and end instants of a tithi within a given lunation. */
+function tithiSpanInLunation(
+  lunation: Lunation,
+  tithi: number,
+): { start: Date; end: Date } | null {
+  const startAngle = (tithi - 1) * 12;
+  const searchFrom = new Date(lunation.start.getTime() - 3600000);
+  const start = Astronomy.SearchMoonPhase(startAngle, searchFrom, 34)?.date;
+  if (!start) return null;
+  const end = Astronomy.SearchMoonPhase(
+    (startAngle + 12) % 360,
+    new Date(start.getTime() + 3600000),
+    3,
+  )?.date;
+  if (!end) return null;
+  return { start, end };
+}
+
 /**
- * Every purnima, amavasya, saptami and navami between two dates, reckoned by
- * the tithi running at sunrise at `loc`.
+ * Every Purnima, Amavasya, Saptami and Navami between two dates, reckoned at
+ * `loc`.
  *
- * A tithi runs ~23.6-26 hours, so it can span two sunrises (adhika tithi) or
- * none (kshaya tithi). Adhika would otherwise emit the same moon day on two
- * consecutive dates -- e.g. Shukla Navami on both 19 and 20 Sep 2026 -- so we
- * keep only the first, which is the convention printed calendars follow. A
- * kshaya tithi simply produces no row, which is also correct.
+ * Iterates lunations directly instead of scanning only sunrises:
+ * - Adhika tithis (spanning two sunrises) emit once on their first sunrise.
+ * - Kshaya tithis (starting after one sunrise and ending before the next, such
+ *   as Magha Purnima in Feb 2027) are preserved on the local date holding their
+ *   midpoint and tagged `kshaya: true` so no full moon or new moon vanishes.
+ * - Purnima and Amavasya include exact UTC `startsAt` / `endsAt` instants so
+ *   the app can show full/new moon timings in the active timezone.
  */
 export function moonDaysBetween(
   loc: PanchangLocation,
   from: IsoDate,
   to: IsoDate,
 ): MoonDay[] {
+  const lunations = lunationsBetween(
+    new Date(`${from}T00:00:00Z`),
+    new Date(`${to}T23:59:59Z`),
+  );
+
+  const seen = new Set<string>();
   const out: MoonDay[] = [];
 
-  // Seed from the day before the range so a tithi that began just outside it
-  // is not re-emitted on the first day of the range.
-  const dayBefore = new Date(`${from}T12:00:00Z`);
-  dayBefore.setUTCDate(dayBefore.getUTCDate() - 1);
-  let previousTithi = tithiOnDate(loc, dayBefore.toISOString().slice(0, 10));
+  for (const lunation of lunations) {
+    for (const tithi of WANTED_TITHIS) {
+      const kind = WANTED[tithi];
+      if (!kind) continue;
 
-  for (const date of eachDate(from, to)) {
-    const tithi = tithiOnDate(loc, date);
-    if (tithi === null) continue;
+      const span = tithiSpanInLunation(lunation, tithi);
+      if (!span) continue;
 
-    const kind = WANTED[tithi];
-    // Same tithi as yesterday means it spanned two sunrises; already emitted.
-    if (kind && tithi !== previousTithi) {
-      out.push({ date, kind, paksha: pakshaOf(tithi), tithi });
+      // Candidate local dates touched by [start, end].
+      const candidates: IsoDate[] = [];
+      const cursor = new Date(span.start.getTime());
+      while (cursor <= span.end) {
+        const d = formatInTimeZone(cursor, loc.timeZone, 'yyyy-MM-dd');
+        if (!candidates.includes(d)) candidates.push(d);
+        cursor.setTime(cursor.getTime() + 6 * 3600000);
+      }
+      const endLocal = formatInTimeZone(span.end, loc.timeZone, 'yyyy-MM-dd');
+      if (!candidates.includes(endLocal)) candidates.push(endLocal);
+
+      // Prefer the first sunrise falling inside [start, end).
+      let resolved: IsoDate | null = null;
+      for (const d of candidates) {
+        const sunrise = sunriseOn(loc, d);
+        if (sunrise && sunrise >= span.start && sunrise < span.end) {
+          resolved = d;
+          break;
+        }
+      }
+
+      const kshaya = resolved === null;
+      if (!resolved) {
+        const midpoint = new Date((span.start.getTime() + span.end.getTime()) / 2);
+        resolved = formatInTimeZone(midpoint, loc.timeZone, 'yyyy-MM-dd');
+      }
+
+      if (resolved < from || resolved > to) continue;
+      const dedupeKey = `${resolved}:${tithi}`;
+      if (seen.has(dedupeKey)) continue;
+      seen.add(dedupeKey);
+
+      const isPhase = kind === 'purnima' || kind === 'amavasya';
+      out.push({
+        date: resolved,
+        kind,
+        paksha: pakshaOf(tithi),
+        tithi,
+        ...(isPhase
+          ? {
+              startsAt: span.start.toISOString(),
+              endsAt: span.end.toISOString(),
+            }
+          : {}),
+        ...(kshaya ? { kshaya: true } : {}),
+      });
     }
-    previousTithi = tithi;
   }
-  return out;
+
+  return out.sort((a, b) =>
+    a.date === b.date ? a.tithi - b.tithi : a.date.localeCompare(b.date),
+  );
 }
 
 // --- Panchang day table ---------------------------------------------------

@@ -20,7 +20,8 @@ import {
 } from '../src/domain/feeds';
 import type { FeedId } from '../src/domain/types';
 import { usePreferences, type ThemeChoice } from '../src/state/preferences';
-import { ALL_EVENTS } from '../src/data/events';
+import { PANCHANG_LOCATIONS } from '../src/lib/panchang';
+import { useCalendarData } from '../src/data/events';
 import { useTheme, useCategoryColor, useCategorySoft } from '../src/theme/useTheme';
 import { font, radius, space, type } from '../src/theme/tokens';
 import { addDays, todayIso } from '../src/lib/dates';
@@ -53,7 +54,10 @@ export default function SetupScreen() {
     markConfigured,
     themeChoice,
     setThemeChoice,
+    locationId,
+    setLocationId,
   } = usePreferences();
+  const { events: allEvents, location } = useCalendarData();
   const { colors, shadow } = useTheme();
   const insets = useSafeAreaInsets();
   const router = useRouter();
@@ -63,13 +67,13 @@ export default function SetupScreen() {
     const horizon = addDays(today, PREVIEW_DAYS);
     const map = new Map<FeedId, number>();
     let sum = 0;
-    for (const event of ALL_EVENTS) {
+    for (const event of allEvents) {
       if (event.eventDate < today || event.eventDate > horizon) continue;
       map.set(event.feed, (map.get(event.feed) ?? 0) + 1);
       if (enabled.has(event.feed)) sum += 1;
     }
     return { total: sum, countsByFeed: map };
-  }, [enabled, today]);
+  }, [allEvents, enabled, today]);
 
   const activePreset = useMemo(() => {
     for (const preset of PRESETS) {
@@ -111,6 +115,63 @@ export default function SetupScreen() {
         />
 
         <ScreenColumn style={styles.body}>
+          {/* Global Panchang Location & Timezone */}
+          <View
+            style={[
+              styles.summaryCard,
+              shadow.card,
+              { backgroundColor: colors.card, borderColor: colors.rule },
+            ]}
+          >
+            <View style={styles.locHead}>
+              <Text style={[type.micro, { color: colors.accentInk, textTransform: 'uppercase' }]}>
+                Calendar Location · {location.name}
+              </Text>
+              <Text style={[type.caption, { color: colors.inkSoft }]}>
+                Applies globally to all festivals, moon days, and Full/New Moon timings ({location.region}).
+              </Text>
+            </View>
+            <View style={styles.locGrid}>
+              {PANCHANG_LOCATIONS.map((loc) => {
+                const selected = loc.id === locationId;
+                return (
+                  <Pressable
+                    key={loc.id}
+                    onPress={() => setLocationId(loc.id)}
+                    accessibilityRole="button"
+                    accessibilityState={{ selected }}
+                    style={({ pressed }) => [
+                      styles.locChip,
+                      {
+                        backgroundColor: selected ? colors.ink : colors.paperSunken,
+                        borderColor: selected ? colors.ink : colors.rule,
+                      },
+                      pressed && { opacity: 0.8 },
+                    ]}
+                  >
+                    <Text
+                      style={[
+                        styles.locChipTitle,
+                        { color: selected ? colors.paper : colors.ink },
+                      ]}
+                    >
+                      {loc.name}
+                    </Text>
+                    <Text
+                      style={[
+                        styles.locChipSub,
+                        { color: selected ? 'rgba(255,255,255,0.72)' : colors.inkFaint },
+                      ]}
+                      numberOfLines={1}
+                    >
+                      {loc.region.split('·')[1]?.trim() ?? loc.region}
+                    </Text>
+                  </Pressable>
+                );
+              })}
+            </View>
+          </View>
+
           {/* Appearance selector */}
           <View
             style={[
@@ -379,6 +440,28 @@ const styles = StyleSheet.create({
   themeOptionText: {
     fontFamily: font.bold,
     fontSize: 12.5,
+  },
+  locHead: { gap: 3 },
+  locGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: space.sm,
+  },
+  locChip: {
+    paddingHorizontal: space.md,
+    paddingVertical: 8,
+    borderRadius: radius.md,
+    borderWidth: 1,
+    minWidth: 104,
+    gap: 1,
+  },
+  locChipTitle: {
+    fontFamily: font.bold,
+    fontSize: 13,
+  },
+  locChipSub: {
+    fontFamily: font.medium,
+    fontSize: 10.5,
   },
   tallyRow: {
     flexDirection: 'row',

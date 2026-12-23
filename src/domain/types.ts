@@ -83,6 +83,15 @@ export interface EventLink {
   pujaEventId: string;
 }
 
+/** Global Panchang reckoning location. */
+export type LocationId =
+  | 'toronto'
+  | 'vancouver'
+  | 'calgary'
+  | 'winnipeg'
+  | 'halifax'
+  | 'new-delhi';
+
 export type MoonDayKind = 'purnima' | 'amavasya' | 'saptami' | 'navami';
 export type Paksha = 'shukla' | 'krishna';
 
@@ -92,6 +101,12 @@ export interface MoonDay {
   paksha: Paksha;
   /** 1..30, where 1..15 is shukla and 16..30 is krishna. */
   tithi: number;
+  /** ISO UTC instant when this tithi begins (populated for Purnima & Amavasya). */
+  startsAt?: string;
+  /** ISO UTC instant when this tithi ends — exact Full Moon / New Moon instant. */
+  endsAt?: string;
+  /** True when the tithi began after sunrise and ended before next sunrise (kshaya). */
+  kshaya?: boolean;
 }
 
 export type EclipseKind = 'solar' | 'lunar';

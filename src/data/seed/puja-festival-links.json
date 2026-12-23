@@ -32,8 +32,8 @@
     "pujaDate": "2026-09-06",
     "festivalKey": "janmashtami",
     "festivalName": "Shri Krishna Janmashtami",
-    "festivalDate": "2026-09-04",
-    "dayGap": 2
+    "festivalDate": "2026-09-03",
+    "dayGap": 3
   },
   {
     "pujaUid": "6331-1789084800-1789343999@shrimatajifoundation.org",
@@ -113,8 +113,8 @@
     "pujaDate": "2027-09-04",
     "festivalKey": "ganesh-chaturthi",
     "festivalName": "Shri Ganesha Chaturthi",
-    "festivalDate": "2027-09-04",
-    "dayGap": 0
+    "festivalDate": "2027-09-03",
+    "dayGap": 1
   },
   {
     "pujaUid": "6334-1822348800-1822607999@shrimatajifoundation.org",
@@ -131,8 +131,8 @@
     "pujaDate": "2027-10-31",
     "festivalKey": "diwali",
     "festivalName": "Diwali / Lakshmi Puja",
-    "festivalDate": "2027-10-29",
-    "dayGap": 2
+    "festivalDate": "2027-10-28",
+    "dayGap": 3
   },
   {
     "pujaUid": "100248-1829606400-1829865599@shrimatajifoundation.org",

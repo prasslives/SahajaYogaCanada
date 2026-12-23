@@ -10,7 +10,7 @@ import {
 import { CategoryFilter } from '../../src/components/CategoryFilter';
 import { EventRow } from '../../src/components/EventRow';
 import { ScreenColumn, useIsDesktop } from '../../src/components/ScreenShell';
-import { eventsOn } from '../../src/data/events';
+import { useCalendarData } from '../../src/data/events';
 import { useVisibleEvent } from '../../src/state/filters';
 import { useTheme, useCategoryColor, useCategorySoft } from '../../src/theme/useTheme';
 import { font, layout, radius, space, type } from '../../src/theme/tokens';
@@ -29,6 +29,7 @@ export default function WeekScreen() {
   const today = todayIso();
   const [weekStart, setWeekStart] = useState<IsoDate>(startOfWeek(today));
   const { colors, shadow } = useTheme();
+  const { eventsOn, location } = useCalendarData();
   const colorFor = useCategoryColor();
   const softFor = useCategorySoft();
   const isDesktop = useIsDesktop();
@@ -37,7 +38,7 @@ export default function WeekScreen() {
 
   const visibleEventsOn = useCallback(
     (date: IsoDate) => eventsOn(date).filter(visible),
-    [visible],
+    [eventsOn, visible],
   );
 
   const days = Array.from({ length: 7 }, (_, index) => addDays(weekStart, index));
@@ -58,7 +59,7 @@ export default function WeekScreen() {
         date={weekStart}
         eyebrow="This week"
         title={spanLabel}
-        meta={format(weekEnd, 'yyyy')}
+        meta={`${format(weekEnd, 'yyyy')} · ${location.name}`}
         onPrev={() => {
           const prev = addDays(weekStart, -7);
           if (addDays(prev, 6) >= CALENDAR_MIN_DATE) setWeekStart(prev);

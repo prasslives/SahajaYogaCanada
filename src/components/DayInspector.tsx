@@ -2,7 +2,7 @@ import { View, Text, Pressable, StyleSheet } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { formatInTimeZone } from 'date-fns-tz';
 import type { CalendarEvent, IsoDate } from '../domain/types';
-import { ECLIPSES_BY_DATE, PUJA_LINKS } from '../data/events';
+import { useCalendarData } from '../data/events';
 import { EventRow } from './EventRow';
 import { EmptyState } from './EmptyState';
 import { Chevron } from './Chevron';
@@ -28,14 +28,20 @@ export function DayInspector({
   showHeader?: boolean;
 }) {
   const { colors, shadow } = useTheme();
-  const eclipse = ECLIPSES_BY_DATE.get(date);
+  const { eclipsesByDate, pujaLinks, moonPhasesByDate, location } = useCalendarData();
+  const eclipse = eclipsesByDate.get(date);
+  const moonPhases = (moonPhasesByDate.get(date) ?? []).filter((m) =>
+    events.some((e) => e.id === `moon:${m.kind}:${m.date}`),
+  );
   const relative = relativeLabel(date, todayIso());
-  const pairings = PUJA_LINKS.filter(
+  const pairings = pujaLinks.filter(
     (link) => link.pujaDate === date || link.festivalDate === date,
   );
 
-  const time = (iso?: string, zone = 'America/Toronto') =>
+  const time = (iso?: string, zone = location.timeZone) =>
     iso ? formatInTimeZone(new Date(iso), zone, 'h:mm a') : '—';
+  const dateTime = (iso?: string, zone = location.timeZone) =>
+    iso ? formatInTimeZone(new Date(iso), zone, 'EEE d MMM · h:mm a zzz') : '—';
 
   return (
     <View style={styles.wrap}>
@@ -115,6 +121,42 @@ export function DayInspector({
           })}
         </View>
       ) : null}
+
+      {moonPhases.map((phase) => (
+        <LinearGradient
+          key={`${phase.date}:${phase.kind}`}
+          colors={[colors.upNextGradStart, colors.upNextGradEnd]}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+          style={[styles.cosmicCard, shadow.card]}
+        >
+          <View style={styles.cosmicHead}>
+            <Text style={[type.micro, styles.cosmicEyebrow]}>
+              {phase.kind === 'purnima' ? 'Full Moon (Purnima)' : 'No Moon (Amavasya)'} · {location.name}
+            </Text>
+            {phase.kshaya ? (
+              <View style={styles.cosmicPill}>
+                <Text style={[type.micro, styles.cosmicPillText]}>Kshaya</Text>
+              </View>
+            ) : null}
+          </View>
+
+          <View style={styles.moonGrid}>
+            <View style={styles.moonCell}>
+              <Text style={styles.eclipseLabel}>Tithi Begins</Text>
+              <Text style={styles.moonTime}>{dateTime(phase.startsAt)}</Text>
+            </View>
+            <View style={styles.moonCell}>
+              <Text style={styles.eclipseLabel}>
+                {phase.kind === 'purnima' ? 'Exact Full Moon (Ends)' : 'Exact New Moon (Ends)'}
+              </Text>
+              <Text style={[styles.moonTime, { color: '#F7C96B' }]}>
+                {dateTime(phase.endsAt)}
+              </Text>
+            </View>
+          </View>
+        </LinearGradient>
+      ))}
 
       {eclipse ? (
         <LinearGradient
@@ -299,6 +341,23 @@ const styles = StyleSheet.create({
     fontFamily: font.extrabold,
     fontSize: 17,
     letterSpacing: -0.4,
+    color: '#FFF9F2',
+  },
+  moonGrid: {
+    flexDirection: 'row',
+    gap: space.md,
+  },
+  moonCell: {
+    flex: 1,
+    gap: 4,
+    backgroundColor: 'rgba(255, 255, 255, 0.09)',
+    borderRadius: radius.md,
+    padding: space.md,
+  },
+  moonTime: {
+    fontFamily: font.bold,
+    fontSize: 13.5,
+    lineHeight: 19,
     color: '#FFF9F2',
   },
   obscurationWrap: { gap: 6 },

@@ -270,7 +270,7 @@ const html = `<title>Panchang Seed Review</title>
     <div class="meta-line">
       <span>Generated <b>${generated}</b></span>
       <span>Range <b>2026&ndash;2030</b></span>
-      <span>Reckoned by <b>New Delhi sunrise</b></span>
+      <span>Reckoned by <b>${esc(meta.reckoning)}</b></span>
       <span>Authority <b>Drik Panchang</b></span>
     </div>
   </header>

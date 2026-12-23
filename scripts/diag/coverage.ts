@@ -1,8 +1,8 @@
-import { NEW_DELHI } from '../../src/lib/panchang';
+import { TORONTO } from '../../src/lib/panchang';
 import { festivalsBetween, FESTIVAL_RULES } from '../../src/lib/festivals';
 import { CALENDAR_MAX_DATE, CALENDAR_MIN_DATE, CALENDAR_YEARS } from '../../src/lib/dates';
 
-const all = festivalsBetween(NEW_DELHI, CALENDAR_MIN_DATE, CALENDAR_MAX_DATE);
+const all = festivalsBetween(TORONTO, CALENDAR_MIN_DATE, CALENDAR_MAX_DATE);
 console.log(`Total occurrences ${CALENDAR_MIN_DATE.slice(0, 4)}-${CALENDAR_MAX_DATE.slice(0, 4)}: ${all.length}\n`);
 
 const perKeyPerYear = new Map<string, Map<string, number>>();

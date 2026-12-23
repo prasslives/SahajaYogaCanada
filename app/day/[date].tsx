@@ -7,7 +7,7 @@ import {
 } from '../../src/components/Masthead';
 import { DayInspector } from '../../src/components/DayInspector';
 import { ScreenColumn } from '../../src/components/ScreenShell';
-import { eventsOn } from '../../src/data/events';
+import { useCalendarData } from '../../src/data/events';
 import { useTheme } from '../../src/theme/useTheme';
 import { space } from '../../src/theme/tokens';
 import {
@@ -22,6 +22,7 @@ import {
 export default function DayScreen() {
   const { date } = useLocalSearchParams<{ date: string }>();
   const { colors } = useTheme();
+  const { eventsOn, location } = useCalendarData();
   const router = useRouter();
 
   const events = eventsOn(date);
@@ -37,7 +38,7 @@ export default function DayScreen() {
         date={date}
         eyebrow={relative || format(date, 'EEEE')}
         title={format(date, 'd MMMM')}
-        meta={format(date, 'EEEE · yyyy')}
+        meta={`${format(date, 'EEEE · yyyy')} · ${location.name}`}
         leading={
           <MastheadBack
             onPress={() => {

@@ -1,9 +1,12 @@
 [
   {
-    "date": "2026-01-03",
+    "date": "2026-01-02",
     "kind": "purnima",
     "paksha": "shukla",
-    "tithi": 15
+    "tithi": 15,
+    "startsAt": "2026-01-02T13:24:29.415Z",
+    "endsAt": "2026-01-03T10:03:26.043Z",
+    "kshaya": true
   },
   {
     "date": "2026-01-09",
@@ -12,7 +15,7 @@
     "tithi": 22
   },
   {
-    "date": "2026-01-12",
+    "date": "2026-01-11",
     "kind": "navami",
     "paksha": "krishna",
     "tithi": 24
@@ -21,7 +24,9 @@
     "date": "2026-01-18",
     "kind": "amavasya",
     "paksha": "krishna",
-    "tithi": 30
+    "tithi": 30,
+    "startsAt": "2026-01-17T18:35:07.005Z",
+    "endsAt": "2026-01-18T19:52:39.367Z"
   },
   {
     "date": "2026-01-25",
@@ -39,7 +44,9 @@
     "date": "2026-02-01",
     "kind": "purnima",
     "paksha": "shukla",
-    "tithi": 15
+    "tithi": 15,
+    "startsAt": "2026-02-01T00:23:39.430Z",
+    "endsAt": "2026-02-01T22:09:49.657Z"
   },
   {
     "date": "2026-02-08",
@@ -48,19 +55,21 @@
     "tithi": 22
   },
   {
-    "date": "2026-02-11",
+    "date": "2026-02-10",
     "kind": "navami",
     "paksha": "krishna",
     "tithi": 24
   },
   {
-    "date": "2026-02-17",
+    "date": "2026-02-16",
     "kind": "amavasya",
     "paksha": "krishna",
-    "tithi": 30
+    "tithi": 30,
+    "startsAt": "2026-02-16T12:05:12.948Z",
+    "endsAt": "2026-02-17T12:01:47.328Z"
   },
   {
-    "date": "2026-02-24",
+    "date": "2026-02-23",
     "kind": "saptami",
     "paksha": "shukla",
     "tithi": 7
@@ -72,10 +81,13 @@
     "tithi": 9
   },
   {
-    "date": "2026-03-03",
+    "date": "2026-03-02",
     "kind": "purnima",
     "paksha": "shukla",
-    "tithi": 15
+    "tithi": 15,
+    "startsAt": "2026-03-02T12:26:46.063Z",
+    "endsAt": "2026-03-03T11:38:32.022Z",
+    "kshaya": true
   },
   {
     "date": "2026-03-10",
@@ -90,28 +102,32 @@
     "tithi": 24
   },
   {
-    "date": "2026-03-19",
+    "date": "2026-03-18",
     "kind": "amavasya",
     "paksha": "krishna",
-    "tithi": 30
+    "tithi": 30,
+    "startsAt": "2026-03-18T02:56:31.295Z",
+    "endsAt": "2026-03-19T01:24:05.931Z"
   },
   {
-    "date": "2026-03-25",
+    "date": "2026-03-24",
     "kind": "saptami",
     "paksha": "shukla",
     "tithi": 7
   },
   {
-    "date": "2026-03-27",
+    "date": "2026-03-26",
     "kind": "navami",
     "paksha": "shukla",
     "tithi": 9
   },
   {
-    "date": "2026-04-02",
+    "date": "2026-04-01",
     "kind": "purnima",
     "paksha": "shukla",
-    "tithi": 15
+    "tithi": 15,
+    "startsAt": "2026-04-01T01:37:22.094Z",
+    "endsAt": "2026-04-02T02:12:36.809Z"
   },
   {
     "date": "2026-04-09",
@@ -129,7 +145,9 @@
     "date": "2026-04-17",
     "kind": "amavasya",
     "paksha": "krishna",
-    "tithi": 30
+    "tithi": 30,
+    "startsAt": "2026-04-16T14:42:26.063Z",
+    "endsAt": "2026-04-17T11:52:21.628Z"
   },
   {
     "date": "2026-04-23",
@@ -147,16 +165,18 @@
     "date": "2026-05-01",
     "kind": "purnima",
     "paksha": "shukla",
-    "tithi": 15
+    "tithi": 15,
+    "startsAt": "2026-04-30T15:43:42.255Z",
+    "endsAt": "2026-05-01T17:23:47.564Z"
   },
   {
-    "date": "2026-05-09",
+    "date": "2026-05-08",
     "kind": "saptami",
     "paksha": "krishna",
     "tithi": 22
   },
   {
-    "date": "2026-05-11",
+    "date": "2026-05-10",
     "kind": "navami",
     "paksha": "krishna",
     "tithi": 24
@@ -165,7 +185,15 @@
     "date": "2026-05-16",
     "kind": "amavasya",
     "paksha": "krishna",
-    "tithi": 30
+    "tithi": 30,
+    "startsAt": "2026-05-15T23:42:06.020Z",
+    "endsAt": "2026-05-16T20:01:32.344Z"
+  },
+  {
+    "date": "2026-05-22",
+    "kind": "saptami",
+    "paksha": "shukla",
+    "tithi": 7
   },
   {
     "date": "2026-05-24",
@@ -174,10 +202,12 @@
     "tithi": 9
   },
   {
-    "date": "2026-05-31",
+    "date": "2026-05-30",
     "kind": "purnima",
     "paksha": "shukla",
-    "tithi": 15
+    "tithi": 15,
+    "startsAt": "2026-05-30T06:29:02.685Z",
+    "endsAt": "2026-05-31T08:45:48.291Z"
   },
   {
     "date": "2026-06-07",
@@ -192,10 +222,12 @@
     "tithi": 24
   },
   {
-    "date": "2026-06-15",
+    "date": "2026-06-14",
     "kind": "amavasya",
     "paksha": "krishna",
-    "tithi": 30
+    "tithi": 30,
+    "startsAt": "2026-06-14T06:50:41.392Z",
+    "endsAt": "2026-06-15T02:54:39.007Z"
   },
   {
     "date": "2026-06-21",
@@ -213,25 +245,30 @@
     "date": "2026-06-29",
     "kind": "purnima",
     "paksha": "shukla",
-    "tithi": 15
+    "tithi": 15,
+    "startsAt": "2026-06-28T21:37:30.136Z",
+    "endsAt": "2026-06-29T23:57:17.744Z"
   },
   {
-    "date": "2026-07-07",
+    "date": "2026-07-06",
     "kind": "saptami",
     "paksha": "krishna",
     "tithi": 22
   },
   {
-    "date": "2026-07-09",
+    "date": "2026-07-08",
     "kind": "navami",
     "paksha": "krishna",
     "tithi": 24
   },
   {
-    "date": "2026-07-14",
+    "date": "2026-07-13",
     "kind": "amavasya",
     "paksha": "krishna",
-    "tithi": 30
+    "tithi": 30,
+    "startsAt": "2026-07-13T13:20:26.768Z",
+    "endsAt": "2026-07-14T09:44:04.307Z",
+    "kshaya": true
   },
   {
     "date": "2026-07-20",
@@ -249,7 +286,9 @@
     "date": "2026-07-29",
     "kind": "purnima",
     "paksha": "shukla",
-    "tithi": 15
+    "tithi": 15,
+    "startsAt": "2026-07-28T12:50:03.381Z",
+    "endsAt": "2026-07-29T14:36:19.011Z"
   },
   {
     "date": "2026-08-05",
@@ -267,7 +306,9 @@
     "date": "2026-08-12",
     "kind": "amavasya",
     "paksha": "krishna",
-    "tithi": 30
+    "tithi": 30,
+    "startsAt": "2026-08-11T20:24:10.132Z",
+    "endsAt": "2026-08-12T17:37:11.343Z"
   },
   {
     "date": "2026-08-19",
@@ -282,10 +323,12 @@
     "tithi": 9
   },
   {
-    "date": "2026-08-28",
+    "date": "2026-08-27",
     "kind": "purnima",
     "paksha": "shukla",
-    "tithi": 15
+    "tithi": 15,
+    "startsAt": "2026-08-27T03:39:54.245Z",
+    "endsAt": "2026-08-28T04:19:06.085Z"
   },
   {
     "date": "2026-09-03",
@@ -300,19 +343,21 @@
     "tithi": 24
   },
   {
-    "date": "2026-09-11",
+    "date": "2026-09-10",
     "kind": "amavasya",
     "paksha": "krishna",
-    "tithi": 30
+    "tithi": 30,
+    "startsAt": "2026-09-10T05:04:16.239Z",
+    "endsAt": "2026-09-11T03:27:28.467Z"
   },
   {
-    "date": "2026-09-18",
+    "date": "2026-09-17",
     "kind": "saptami",
     "paksha": "shukla",
     "tithi": 7
   },
   {
-    "date": "2026-09-20",
+    "date": "2026-09-19",
     "kind": "navami",
     "paksha": "shukla",
     "tithi": 9
@@ -321,10 +366,12 @@
     "date": "2026-09-26",
     "kind": "purnima",
     "paksha": "shukla",
-    "tithi": 15
+    "tithi": 15,
+    "startsAt": "2026-09-25T17:37:49.358Z",
+    "endsAt": "2026-09-26T16:49:32.233Z"
   },
   {
-    "date": "2026-10-03",
+    "date": "2026-10-02",
     "kind": "saptami",
     "paksha": "krishna",
     "tithi": 22
@@ -339,7 +386,9 @@
     "date": "2026-10-10",
     "kind": "amavasya",
     "paksha": "krishna",
-    "tithi": 30
+    "tithi": 30,
+    "startsAt": "2026-10-09T16:06:48.259Z",
+    "endsAt": "2026-10-10T15:50:36.724Z"
   },
   {
     "date": "2026-10-17",
@@ -348,34 +397,38 @@
     "tithi": 7
   },
   {
-    "date": "2026-10-20",
+    "date": "2026-10-19",
     "kind": "navami",
     "paksha": "shukla",
     "tithi": 9
   },
   {
-    "date": "2026-10-26",
+    "date": "2026-10-25",
     "kind": "purnima",
     "paksha": "shukla",
-    "tithi": 15
+    "tithi": 15,
+    "startsAt": "2026-10-25T06:27:04.872Z",
+    "endsAt": "2026-10-26T04:12:15.538Z"
   },
   {
-    "date": "2026-11-01",
+    "date": "2026-10-31",
     "kind": "saptami",
     "paksha": "krishna",
     "tithi": 22
   },
   {
-    "date": "2026-11-03",
+    "date": "2026-11-02",
     "kind": "navami",
     "paksha": "krishna",
     "tithi": 24
   },
   {
-    "date": "2026-11-09",
+    "date": "2026-11-08",
     "kind": "amavasya",
     "paksha": "krishna",
-    "tithi": 30
+    "tithi": 30,
+    "startsAt": "2026-11-08T05:58:57.242Z",
+    "endsAt": "2026-11-09T07:02:42.392Z"
   },
   {
     "date": "2026-11-16",
@@ -393,7 +446,9 @@
     "date": "2026-11-24",
     "kind": "purnima",
     "paksha": "shukla",
-    "tithi": 15
+    "tithi": 15,
+    "startsAt": "2026-11-23T18:13:25.699Z",
+    "endsAt": "2026-11-24T14:54:04.191Z"
   },
   {
     "date": "2026-11-30",
@@ -411,7 +466,9 @@
     "date": "2026-12-08",
     "kind": "amavasya",
     "paksha": "krishna",
-    "tithi": 30
+    "tithi": 30,
+    "startsAt": "2026-12-07T22:43:41.681Z",
+    "endsAt": "2026-12-09T00:52:31.284Z"
   },
   {
     "date": "2026-12-16",
@@ -426,13 +483,21 @@
     "tithi": 9
   },
   {
-    "date": "2026-12-30",
+    "date": "2026-12-23",
+    "kind": "purnima",
+    "paksha": "shukla",
+    "tithi": 15,
+    "startsAt": "2026-12-23T05:18:05.497Z",
+    "endsAt": "2026-12-24T01:28:45.040Z"
+  },
+  {
+    "date": "2026-12-29",
     "kind": "saptami",
     "paksha": "krishna",
     "tithi": 22
   },
   {
-    "date": "2027-01-01",
+    "date": "2026-12-31",
     "kind": "navami",
     "paksha": "krishna",
     "tithi": 24
@@ -441,25 +506,30 @@
     "date": "2027-01-07",
     "kind": "amavasya",
     "paksha": "krishna",
-    "tithi": 30
+    "tithi": 30,
+    "startsAt": "2027-01-06T17:45:17.797Z",
+    "endsAt": "2027-01-07T20:25:05.910Z"
   },
   {
-    "date": "2027-01-15",
+    "date": "2027-01-14",
     "kind": "saptami",
     "paksha": "shukla",
     "tithi": 7
   },
   {
-    "date": "2027-01-17",
+    "date": "2027-01-16",
     "kind": "navami",
     "paksha": "shukla",
     "tithi": 9
   },
   {
-    "date": "2027-01-22",
+    "date": "2027-01-21",
     "kind": "purnima",
     "paksha": "shukla",
-    "tithi": 15
+    "tithi": 15,
+    "startsAt": "2027-01-21T16:00:56.662Z",
+    "endsAt": "2027-01-22T12:17:50.281Z",
+    "kshaya": true
   },
   {
     "date": "2027-01-28",
@@ -477,7 +547,9 @@
     "date": "2027-02-06",
     "kind": "amavasya",
     "paksha": "krishna",
-    "tithi": 30
+    "tithi": 30,
+    "startsAt": "2027-02-05T13:36:27.243Z",
+    "endsAt": "2027-02-06T15:56:47.415Z"
   },
   {
     "date": "2027-02-13",
@@ -492,6 +564,14 @@
     "tithi": 9
   },
   {
+    "date": "2027-02-20",
+    "kind": "purnima",
+    "paksha": "shukla",
+    "tithi": 15,
+    "startsAt": "2027-02-20T02:30:50.039Z",
+    "endsAt": "2027-02-20T23:24:07.298Z"
+  },
+  {
     "date": "2027-02-27",
     "kind": "saptami",
     "paksha": "krishna",
@@ -504,31 +584,36 @@
     "tithi": 24
   },
   {
-    "date": "2027-03-08",
+    "date": "2027-03-07",
     "kind": "amavasya",
     "paksha": "krishna",
-    "tithi": 30
+    "tithi": 30,
+    "startsAt": "2027-03-07T08:17:29.210Z",
+    "endsAt": "2027-03-08T09:30:07.391Z"
   },
   {
-    "date": "2027-03-15",
+    "date": "2027-03-14",
     "kind": "saptami",
     "paksha": "shukla",
     "tithi": 7
   },
   {
-    "date": "2027-03-17",
+    "date": "2027-03-16",
     "kind": "navami",
     "paksha": "shukla",
     "tithi": 9
   },
   {
-    "date": "2027-03-22",
+    "date": "2027-03-21",
     "kind": "purnima",
     "paksha": "shukla",
-    "tithi": 15
+    "tithi": 15,
+    "startsAt": "2027-03-21T12:52:32.277Z",
+    "endsAt": "2027-03-22T10:44:19.393Z",
+    "kshaya": true
   },
   {
-    "date": "2027-03-29",
+    "date": "2027-03-28",
     "kind": "saptami",
     "paksha": "krishna",
     "tithi": 22
@@ -543,7 +628,9 @@
     "date": "2027-04-06",
     "kind": "amavasya",
     "paksha": "krishna",
-    "tithi": 30
+    "tithi": 30,
+    "startsAt": "2027-04-06T00:11:31.757Z",
+    "endsAt": "2027-04-06T23:51:45.366Z"
   },
   {
     "date": "2027-04-13",
@@ -552,7 +639,7 @@
     "tithi": 7
   },
   {
-    "date": "2027-04-15",
+    "date": "2027-04-14",
     "kind": "navami",
     "paksha": "shukla",
     "tithi": 9
@@ -561,16 +648,18 @@
     "date": "2027-04-20",
     "kind": "purnima",
     "paksha": "shukla",
-    "tithi": 15
+    "tithi": 15,
+    "startsAt": "2027-04-19T23:22:24.549Z",
+    "endsAt": "2027-04-20T22:27:44.813Z"
   },
   {
-    "date": "2027-04-28",
+    "date": "2027-04-27",
     "kind": "saptami",
     "paksha": "krishna",
     "tithi": 22
   },
   {
-    "date": "2027-04-30",
+    "date": "2027-04-29",
     "kind": "navami",
     "paksha": "krishna",
     "tithi": 24
@@ -579,7 +668,9 @@
     "date": "2027-05-06",
     "kind": "amavasya",
     "paksha": "krishna",
-    "tithi": 30
+    "tithi": 30,
+    "startsAt": "2027-05-05T12:47:38.004Z",
+    "endsAt": "2027-05-06T10:59:10.533Z"
   },
   {
     "date": "2027-05-12",
@@ -597,7 +688,9 @@
     "date": "2027-05-20",
     "kind": "purnima",
     "paksha": "shukla",
-    "tithi": 15
+    "tithi": 15,
+    "startsAt": "2027-05-19T10:33:59.499Z",
+    "endsAt": "2027-05-20T10:59:39.474Z"
   },
   {
     "date": "2027-05-27",
@@ -606,7 +699,7 @@
     "tithi": 22
   },
   {
-    "date": "2027-05-30",
+    "date": "2027-05-29",
     "kind": "navami",
     "paksha": "krishna",
     "tithi": 24
@@ -615,7 +708,15 @@
     "date": "2027-06-04",
     "kind": "amavasya",
     "paksha": "krishna",
-    "tithi": 30
+    "tithi": 30,
+    "startsAt": "2027-06-03T22:36:08.195Z",
+    "endsAt": "2027-06-04T19:40:51.143Z"
+  },
+  {
+    "date": "2027-06-10",
+    "kind": "saptami",
+    "paksha": "shukla",
+    "tithi": 7
   },
   {
     "date": "2027-06-12",
@@ -627,7 +728,9 @@
     "date": "2027-06-18",
     "kind": "purnima",
     "paksha": "shukla",
-    "tithi": 15
+    "tithi": 15,
+    "startsAt": "2027-06-17T23:05:51.828Z",
+    "endsAt": "2027-06-19T00:45:01.303Z"
   },
   {
     "date": "2027-06-26",
@@ -642,19 +745,21 @@
     "tithi": 24
   },
   {
-    "date": "2027-07-04",
+    "date": "2027-07-03",
     "kind": "amavasya",
     "paksha": "krishna",
-    "tithi": 30
+    "tithi": 30,
+    "startsAt": "2027-07-03T06:36:38.294Z",
+    "endsAt": "2027-07-04T03:02:32.965Z"
   },
   {
-    "date": "2027-07-10",
+    "date": "2027-07-09",
     "kind": "saptami",
     "paksha": "shukla",
     "tithi": 7
   },
   {
-    "date": "2027-07-12",
+    "date": "2027-07-11",
     "kind": "navami",
     "paksha": "shukla",
     "tithi": 9
@@ -663,25 +768,30 @@
     "date": "2027-07-18",
     "kind": "purnima",
     "paksha": "shukla",
-    "tithi": 15
+    "tithi": 15,
+    "startsAt": "2027-07-17T13:19:17.741Z",
+    "endsAt": "2027-07-18T15:45:36.038Z"
   },
   {
-    "date": "2027-07-26",
+    "date": "2027-07-25",
     "kind": "saptami",
     "paksha": "krishna",
     "tithi": 22
   },
   {
-    "date": "2027-07-28",
+    "date": "2027-07-27",
     "kind": "navami",
     "paksha": "krishna",
     "tithi": 24
   },
   {
-    "date": "2027-08-02",
+    "date": "2027-08-01",
     "kind": "amavasya",
     "paksha": "krishna",
-    "tithi": 30
+    "tithi": 30,
+    "startsAt": "2027-08-01T13:51:01.306Z",
+    "endsAt": "2027-08-02T10:05:42.274Z",
+    "kshaya": true
   },
   {
     "date": "2027-08-08",
@@ -696,10 +806,12 @@
     "tithi": 9
   },
   {
-    "date": "2027-08-17",
+    "date": "2027-08-16",
     "kind": "purnima",
     "paksha": "shukla",
-    "tithi": 15
+    "tithi": 15,
+    "startsAt": "2027-08-16T04:59:52.163Z",
+    "endsAt": "2027-08-17T07:29:19.949Z"
   },
   {
     "date": "2027-08-24",
@@ -717,16 +829,18 @@
     "date": "2027-08-31",
     "kind": "amavasya",
     "paksha": "krishna",
-    "tithi": 30
+    "tithi": 30,
+    "startsAt": "2027-08-30T21:12:12.970Z",
+    "endsAt": "2027-08-31T17:41:40.859Z"
   },
   {
-    "date": "2027-09-07",
+    "date": "2027-09-06",
     "kind": "saptami",
     "paksha": "shukla",
     "tithi": 7
   },
   {
-    "date": "2027-09-09",
+    "date": "2027-09-08",
     "kind": "navami",
     "paksha": "shukla",
     "tithi": 9
@@ -735,7 +849,9 @@
     "date": "2027-09-15",
     "kind": "purnima",
     "paksha": "shukla",
-    "tithi": 15
+    "tithi": 15,
+    "startsAt": "2027-09-14T21:19:13.708Z",
+    "endsAt": "2027-09-15T23:04:09.408Z"
   },
   {
     "date": "2027-09-22",
@@ -750,10 +866,12 @@
     "tithi": 24
   },
   {
-    "date": "2027-09-30",
+    "date": "2027-09-29",
     "kind": "amavasya",
     "paksha": "krishna",
-    "tithi": 30
+    "tithi": 30,
+    "startsAt": "2027-09-29T05:26:08.758Z",
+    "endsAt": "2027-09-30T02:36:34.580Z"
   },
   {
     "date": "2027-10-06",
@@ -762,7 +880,7 @@
     "tithi": 7
   },
   {
-    "date": "2027-10-09",
+    "date": "2027-10-08",
     "kind": "navami",
     "paksha": "shukla",
     "tithi": 9
@@ -771,16 +889,18 @@
     "date": "2027-10-15",
     "kind": "purnima",
     "paksha": "shukla",
-    "tithi": 15
+    "tithi": 15,
+    "startsAt": "2027-10-14T13:20:19.515Z",
+    "endsAt": "2027-10-15T13:47:34.041Z"
   },
   {
-    "date": "2027-10-22",
+    "date": "2027-10-21",
     "kind": "saptami",
     "paksha": "krishna",
     "tithi": 22
   },
   {
-    "date": "2027-10-24",
+    "date": "2027-10-23",
     "kind": "navami",
     "paksha": "krishna",
     "tithi": 24
@@ -789,7 +909,9 @@
     "date": "2027-10-29",
     "kind": "amavasya",
     "paksha": "krishna",
-    "tithi": 30
+    "tithi": 30,
+    "startsAt": "2027-10-28T15:19:05.226Z",
+    "endsAt": "2027-10-29T13:37:04.567Z"
   },
   {
     "date": "2027-11-05",
@@ -804,10 +926,12 @@
     "tithi": 9
   },
   {
-    "date": "2027-11-14",
+    "date": "2027-11-13",
     "kind": "purnima",
     "paksha": "shukla",
-    "tithi": 15
+    "tithi": 15,
+    "startsAt": "2027-11-13T04:26:17.532Z",
+    "endsAt": "2027-11-14T03:26:25.672Z"
   },
   {
     "date": "2027-11-20",
@@ -816,16 +940,18 @@
     "tithi": 22
   },
   {
-    "date": "2027-11-22",
+    "date": "2027-11-21",
     "kind": "navami",
     "paksha": "krishna",
     "tithi": 24
   },
   {
-    "date": "2027-11-28",
+    "date": "2027-11-27",
     "kind": "amavasya",
     "paksha": "krishna",
-    "tithi": 30
+    "tithi": 30,
+    "startsAt": "2027-11-27T03:38:07.863Z",
+    "endsAt": "2027-11-28T03:24:59.323Z"
   },
   {
     "date": "2027-12-05",
@@ -843,7 +969,9 @@
     "date": "2027-12-13",
     "kind": "purnima",
     "paksha": "shukla",
-    "tithi": 15
+    "tithi": 15,
+    "startsAt": "2027-12-12T18:26:05.113Z",
+    "endsAt": "2027-12-13T16:09:18.503Z"
   },
   {
     "date": "2027-12-19",
@@ -861,10 +989,12 @@
     "date": "2027-12-27",
     "kind": "amavasya",
     "paksha": "krishna",
-    "tithi": 30
+    "tithi": 30,
+    "startsAt": "2027-12-26T18:53:48.882Z",
+    "endsAt": "2027-12-27T20:12:56.268Z"
   },
   {
-    "date": "2028-01-04",
+    "date": "2028-01-03",
     "kind": "saptami",
     "paksha": "shukla",
     "tithi": 7
@@ -876,19 +1006,21 @@
     "tithi": 9
   },
   {
-    "date": "2028-01-12",
+    "date": "2028-01-11",
     "kind": "purnima",
     "paksha": "shukla",
-    "tithi": 15
+    "tithi": 15,
+    "startsAt": "2028-01-11T07:16:33.258Z",
+    "endsAt": "2028-01-12T04:03:35.250Z"
   },
   {
-    "date": "2028-01-18",
+    "date": "2028-01-17",
     "kind": "saptami",
     "paksha": "krishna",
     "tithi": 22
   },
   {
-    "date": "2028-01-20",
+    "date": "2028-01-19",
     "kind": "navami",
     "paksha": "krishna",
     "tithi": 24
@@ -897,16 +1029,18 @@
     "date": "2028-01-26",
     "kind": "amavasya",
     "paksha": "krishna",
-    "tithi": 30
+    "tithi": 30,
+    "startsAt": "2028-01-25T12:48:03.003Z",
+    "endsAt": "2028-01-26T15:13:09.905Z"
   },
   {
-    "date": "2028-02-03",
+    "date": "2028-02-02",
     "kind": "saptami",
     "paksha": "shukla",
     "tithi": 7
   },
   {
-    "date": "2028-02-05",
+    "date": "2028-02-04",
     "kind": "navami",
     "paksha": "shukla",
     "tithi": 9
@@ -915,7 +1049,9 @@
     "date": "2028-02-10",
     "kind": "purnima",
     "paksha": "shukla",
-    "tithi": 15
+    "tithi": 15,
+    "startsAt": "2028-02-09T18:47:56.635Z",
+    "endsAt": "2028-02-10T15:04:13.909Z"
   },
   {
     "date": "2028-02-16",
@@ -930,10 +1066,12 @@
     "tithi": 24
   },
   {
-    "date": "2028-02-25",
+    "date": "2028-02-24",
     "kind": "amavasya",
     "paksha": "krishna",
-    "tithi": 30
+    "tithi": 30,
+    "startsAt": "2028-02-24T07:57:40.575Z",
+    "endsAt": "2028-02-25T10:38:03.838Z"
   },
   {
     "date": "2028-03-03",
@@ -948,13 +1086,15 @@
     "tithi": 9
   },
   {
-    "date": "2028-03-11",
+    "date": "2028-03-10",
     "kind": "purnima",
     "paksha": "shukla",
-    "tithi": 15
+    "tithi": 15,
+    "startsAt": "2028-03-10T04:51:52.060Z",
+    "endsAt": "2028-03-11T01:06:30.808Z"
   },
   {
-    "date": "2028-03-17",
+    "date": "2028-03-16",
     "kind": "saptami",
     "paksha": "krishna",
     "tithi": 22
@@ -966,37 +1106,42 @@
     "tithi": 24
   },
   {
-    "date": "2028-03-26",
+    "date": "2028-03-25",
     "kind": "amavasya",
     "paksha": "krishna",
-    "tithi": 30
+    "tithi": 30,
+    "startsAt": "2028-03-25T02:27:49.571Z",
+    "endsAt": "2028-03-26T04:31:58.183Z"
   },
   {
-    "date": "2028-04-02",
+    "date": "2028-04-01",
     "kind": "saptami",
     "paksha": "shukla",
     "tithi": 7
   },
   {
-    "date": "2028-04-04",
+    "date": "2028-04-03",
     "kind": "navami",
     "paksha": "shukla",
     "tithi": 9
   },
   {
-    "date": "2028-04-09",
+    "date": "2028-04-08",
     "kind": "purnima",
     "paksha": "shukla",
-    "tithi": 15
+    "tithi": 15,
+    "startsAt": "2028-04-08T13:42:07.048Z",
+    "endsAt": "2028-04-09T10:27:05.370Z",
+    "kshaya": true
   },
   {
-    "date": "2028-04-16",
+    "date": "2028-04-15",
     "kind": "saptami",
     "paksha": "krishna",
     "tithi": 22
   },
   {
-    "date": "2028-04-18",
+    "date": "2028-04-17",
     "kind": "navami",
     "paksha": "krishna",
     "tithi": 24
@@ -1005,7 +1150,9 @@
     "date": "2028-04-24",
     "kind": "amavasya",
     "paksha": "krishna",
-    "tithi": 30
+    "tithi": 30,
+    "startsAt": "2028-04-23T18:51:58.197Z",
+    "endsAt": "2028-04-24T19:47:31.131Z"
   },
   {
     "date": "2028-05-01",
@@ -1023,7 +1170,9 @@
     "date": "2028-05-08",
     "kind": "purnima",
     "paksha": "shukla",
-    "tithi": 15
+    "tithi": 15,
+    "startsAt": "2028-05-07T22:03:35.393Z",
+    "endsAt": "2028-05-08T19:49:27.382Z"
   },
   {
     "date": "2028-05-15",
@@ -1038,10 +1187,12 @@
     "tithi": 24
   },
   {
-    "date": "2028-05-24",
+    "date": "2028-05-23",
     "kind": "amavasya",
     "paksha": "krishna",
-    "tithi": 30
+    "tithi": 30,
+    "startsAt": "2028-05-23T08:40:54.678Z",
+    "endsAt": "2028-05-24T08:16:51.263Z"
   },
   {
     "date": "2028-05-30",
@@ -1056,10 +1207,12 @@
     "tithi": 9
   },
   {
-    "date": "2028-06-07",
+    "date": "2028-06-06",
     "kind": "purnima",
     "paksha": "shukla",
-    "tithi": 15
+    "tithi": 15,
+    "startsAt": "2028-06-06T07:00:44.631Z",
+    "endsAt": "2028-06-07T06:09:21.941Z"
   },
   {
     "date": "2028-06-14",
@@ -1077,10 +1230,12 @@
     "date": "2028-06-22",
     "kind": "amavasya",
     "paksha": "krishna",
-    "tithi": 30
+    "tithi": 30,
+    "startsAt": "2028-06-21T20:08:58.391Z",
+    "endsAt": "2028-06-22T18:28:05.407Z"
   },
   {
-    "date": "2028-06-29",
+    "date": "2028-06-28",
     "kind": "saptami",
     "paksha": "shukla",
     "tithi": 7
@@ -1095,43 +1250,49 @@
     "date": "2028-07-06",
     "kind": "purnima",
     "paksha": "shukla",
-    "tithi": 15
+    "tithi": 15,
+    "startsAt": "2028-07-05T17:34:58.375Z",
+    "endsAt": "2028-07-06T18:11:24.613Z"
   },
   {
-    "date": "2028-07-14",
+    "date": "2028-07-13",
     "kind": "saptami",
     "paksha": "krishna",
     "tithi": 22
   },
   {
-    "date": "2028-07-16",
+    "date": "2028-07-15",
     "kind": "navami",
     "paksha": "krishna",
     "tithi": 24
   },
   {
-    "date": "2028-07-22",
+    "date": "2028-07-21",
     "kind": "amavasya",
     "paksha": "krishna",
-    "tithi": 30
+    "tithi": 30,
+    "startsAt": "2028-07-21T05:48:50.436Z",
+    "endsAt": "2028-07-22T03:02:12.962Z"
   },
   {
-    "date": "2028-07-28",
+    "date": "2028-07-27",
     "kind": "saptami",
     "paksha": "shukla",
     "tithi": 7
   },
   {
-    "date": "2028-07-30",
+    "date": "2028-07-29",
     "kind": "navami",
     "paksha": "shukla",
     "tithi": 9
   },
   {
-    "date": "2028-08-05",
+    "date": "2028-08-04",
     "kind": "purnima",
     "paksha": "shukla",
-    "tithi": 15
+    "tithi": 15,
+    "startsAt": "2028-08-04T06:22:33.113Z",
+    "endsAt": "2028-08-05T08:10:25.424Z"
   },
   {
     "date": "2028-08-12",
@@ -1149,7 +1310,9 @@
     "date": "2028-08-20",
     "kind": "amavasya",
     "paksha": "krishna",
-    "tithi": 30
+    "tithi": 30,
+    "startsAt": "2028-08-19T14:18:02.526Z",
+    "endsAt": "2028-08-20T10:44:18.950Z"
   },
   {
     "date": "2028-08-26",
@@ -1167,7 +1330,9 @@
     "date": "2028-09-03",
     "kind": "purnima",
     "paksha": "shukla",
-    "tithi": 15
+    "tithi": 15,
+    "startsAt": "2028-09-02T21:23:13.397Z",
+    "endsAt": "2028-09-03T23:48:12.853Z"
   },
   {
     "date": "2028-09-11",
@@ -1185,16 +1350,18 @@
     "date": "2028-09-18",
     "kind": "amavasya",
     "paksha": "krishna",
-    "tithi": 30
+    "tithi": 30,
+    "startsAt": "2028-09-17T22:17:48.987Z",
+    "endsAt": "2028-09-18T18:24:12.490Z"
   },
   {
-    "date": "2028-09-25",
+    "date": "2028-09-24",
     "kind": "saptami",
     "paksha": "shukla",
     "tithi": 7
   },
   {
-    "date": "2028-09-27",
+    "date": "2028-09-26",
     "kind": "navami",
     "paksha": "shukla",
     "tithi": 9
@@ -1203,7 +1370,9 @@
     "date": "2028-10-03",
     "kind": "purnima",
     "paksha": "shukla",
-    "tithi": 15
+    "tithi": 15,
+    "startsAt": "2028-10-02T14:04:57.864Z",
+    "endsAt": "2028-10-03T16:25:38.555Z"
   },
   {
     "date": "2028-10-10",
@@ -1218,10 +1387,12 @@
     "tithi": 24
   },
   {
-    "date": "2028-10-18",
+    "date": "2028-10-17",
     "kind": "amavasya",
     "paksha": "krishna",
-    "tithi": 30
+    "tithi": 30,
+    "startsAt": "2028-10-17T06:35:58.166Z",
+    "endsAt": "2028-10-18T02:57:16.332Z"
   },
   {
     "date": "2028-10-24",
@@ -1236,19 +1407,21 @@
     "tithi": 9
   },
   {
-    "date": "2028-11-02",
+    "date": "2028-11-01",
     "kind": "purnima",
     "paksha": "shukla",
-    "tithi": 15
+    "tithi": 15,
+    "startsAt": "2028-11-01T07:39:07.418Z",
+    "endsAt": "2028-11-02T09:17:57.674Z"
   },
   {
-    "date": "2028-11-09",
+    "date": "2028-11-08",
     "kind": "saptami",
     "paksha": "krishna",
     "tithi": 22
   },
   {
-    "date": "2028-11-11",
+    "date": "2028-11-10",
     "kind": "navami",
     "paksha": "krishna",
     "tithi": 24
@@ -1257,10 +1430,12 @@
     "date": "2028-11-16",
     "kind": "amavasya",
     "paksha": "krishna",
-    "tithi": 30
+    "tithi": 30,
+    "startsAt": "2028-11-15T16:05:08.567Z",
+    "endsAt": "2028-11-16T13:18:29.111Z"
   },
   {
-    "date": "2028-11-23",
+    "date": "2028-11-22",
     "kind": "saptami",
     "paksha": "shukla",
     "tithi": 7
@@ -1275,7 +1450,9 @@
     "date": "2028-12-01",
     "kind": "purnima",
     "paksha": "shukla",
-    "tithi": 15
+    "tithi": 15,
+    "startsAt": "2028-12-01T01:11:40.712Z",
+    "endsAt": "2028-12-02T01:40:45.472Z"
   },
   {
     "date": "2028-12-08",
@@ -1290,19 +1467,21 @@
     "tithi": 24
   },
   {
-    "date": "2028-12-16",
+    "date": "2028-12-15",
     "kind": "amavasya",
     "paksha": "krishna",
-    "tithi": 30
+    "tithi": 30,
+    "startsAt": "2028-12-15T03:31:50.891Z",
+    "endsAt": "2028-12-16T02:06:48.928Z"
   },
   {
-    "date": "2028-12-23",
+    "date": "2028-12-22",
     "kind": "saptami",
     "paksha": "shukla",
     "tithi": 7
   },
   {
-    "date": "2028-12-25",
+    "date": "2028-12-24",
     "kind": "navami",
     "paksha": "shukla",
     "tithi": 9
@@ -1311,10 +1490,12 @@
     "date": "2028-12-31",
     "kind": "purnima",
     "paksha": "shukla",
-    "tithi": 15
+    "tithi": 15,
+    "startsAt": "2028-12-30T17:45:07.585Z",
+    "endsAt": "2028-12-31T16:48:59.675Z"
   },
   {
-    "date": "2029-01-07",
+    "date": "2029-01-06",
     "kind": "saptami",
     "paksha": "krishna",
     "tithi": 22
@@ -1329,43 +1510,50 @@
     "date": "2029-01-14",
     "kind": "amavasya",
     "paksha": "krishna",
-    "tithi": 30
+    "tithi": 30,
+    "startsAt": "2029-01-13T17:17:46.982Z",
+    "endsAt": "2029-01-14T17:25:04.414Z"
   },
   {
-    "date": "2029-01-22",
+    "date": "2029-01-21",
     "kind": "saptami",
     "paksha": "shukla",
     "tithi": 7
   },
   {
-    "date": "2029-01-24",
+    "date": "2029-01-23",
     "kind": "navami",
     "paksha": "shukla",
     "tithi": 9
   },
   {
-    "date": "2029-01-30",
+    "date": "2029-01-29",
     "kind": "purnima",
     "paksha": "shukla",
-    "tithi": 15
+    "tithi": 15,
+    "startsAt": "2029-01-29T08:24:24.232Z",
+    "endsAt": "2029-01-30T06:04:04.988Z"
   },
   {
-    "date": "2029-02-05",
+    "date": "2029-02-04",
     "kind": "saptami",
     "paksha": "krishna",
-    "tithi": 22
+    "tithi": 22,
+    "kshaya": true
   },
   {
-    "date": "2029-02-07",
+    "date": "2029-02-06",
     "kind": "navami",
     "paksha": "krishna",
     "tithi": 24
   },
   {
-    "date": "2029-02-13",
+    "date": "2029-02-12",
     "kind": "amavasya",
     "paksha": "krishna",
-    "tithi": 30
+    "tithi": 30,
+    "startsAt": "2029-02-12T09:05:27.114Z",
+    "endsAt": "2029-02-13T10:32:07.641Z"
   },
   {
     "date": "2029-02-20",
@@ -1374,7 +1562,7 @@
     "tithi": 7
   },
   {
-    "date": "2029-02-23",
+    "date": "2029-02-22",
     "kind": "navami",
     "paksha": "shukla",
     "tithi": 9
@@ -1383,7 +1571,9 @@
     "date": "2029-02-28",
     "kind": "purnima",
     "paksha": "shukla",
-    "tithi": 15
+    "tithi": 15,
+    "startsAt": "2029-02-27T20:35:37.646Z",
+    "endsAt": "2029-02-28T17:10:41.546Z"
   },
   {
     "date": "2029-03-06",
@@ -1398,10 +1588,12 @@
     "tithi": 24
   },
   {
-    "date": "2029-03-15",
+    "date": "2029-03-14",
     "kind": "amavasya",
     "paksha": "krishna",
-    "tithi": 30
+    "tithi": 30,
+    "startsAt": "2029-03-14T02:04:10.675Z",
+    "endsAt": "2029-03-15T04:19:53.395Z"
   },
   {
     "date": "2029-03-22",
@@ -1416,19 +1608,21 @@
     "tithi": 9
   },
   {
-    "date": "2029-03-30",
+    "date": "2029-03-29",
     "kind": "purnima",
     "paksha": "shukla",
-    "tithi": 15
+    "tithi": 15,
+    "startsAt": "2029-03-29T06:22:52.670Z",
+    "endsAt": "2029-03-30T02:26:51.604Z"
   },
   {
-    "date": "2029-04-05",
+    "date": "2029-04-04",
     "kind": "saptami",
     "paksha": "krishna",
     "tithi": 22
   },
   {
-    "date": "2029-04-07",
+    "date": "2029-04-06",
     "kind": "navami",
     "paksha": "krishna",
     "tithi": 24
@@ -1437,16 +1631,18 @@
     "date": "2029-04-13",
     "kind": "amavasya",
     "paksha": "krishna",
-    "tithi": 30
+    "tithi": 30,
+    "startsAt": "2029-04-12T19:13:23.446Z",
+    "endsAt": "2029-04-13T21:40:49.335Z"
   },
   {
-    "date": "2029-04-21",
+    "date": "2029-04-20",
     "kind": "saptami",
     "paksha": "shukla",
     "tithi": 7
   },
   {
-    "date": "2029-04-23",
+    "date": "2029-04-22",
     "kind": "navami",
     "paksha": "shukla",
     "tithi": 9
@@ -1455,7 +1651,9 @@
     "date": "2029-04-28",
     "kind": "purnima",
     "paksha": "shukla",
-    "tithi": 15
+    "tithi": 15,
+    "startsAt": "2029-04-27T14:26:17.621Z",
+    "endsAt": "2029-04-28T10:37:18.225Z"
   },
   {
     "date": "2029-05-04",
@@ -1473,7 +1671,9 @@
     "date": "2029-05-13",
     "kind": "amavasya",
     "paksha": "krishna",
-    "tithi": 30
+    "tithi": 30,
+    "startsAt": "2029-05-12T11:41:06.917Z",
+    "endsAt": "2029-05-13T13:42:45.386Z"
   },
   {
     "date": "2029-05-20",
@@ -1491,7 +1691,9 @@
     "date": "2029-05-27",
     "kind": "purnima",
     "paksha": "shukla",
-    "tithi": 15
+    "tithi": 15,
+    "startsAt": "2029-05-26T21:45:59.136Z",
+    "endsAt": "2029-05-27T18:38:01.011Z"
   },
   {
     "date": "2029-06-03",
@@ -1506,10 +1708,18 @@
     "tithi": 24
   },
   {
-    "date": "2029-06-12",
+    "date": "2029-06-11",
     "kind": "amavasya",
     "paksha": "krishna",
-    "tithi": 30
+    "tithi": 30,
+    "startsAt": "2029-06-11T02:48:20.453Z",
+    "endsAt": "2029-06-12T03:51:06.526Z"
+  },
+  {
+    "date": "2029-06-18",
+    "kind": "saptami",
+    "paksha": "shukla",
+    "tithi": 7
   },
   {
     "date": "2029-06-20",
@@ -1518,19 +1728,21 @@
     "tithi": 9
   },
   {
-    "date": "2029-06-26",
+    "date": "2029-06-25",
     "kind": "purnima",
     "paksha": "shukla",
-    "tithi": 15
+    "tithi": 15,
+    "startsAt": "2029-06-25T05:25:33.626Z",
+    "endsAt": "2029-06-26T03:22:52.166Z"
   },
   {
-    "date": "2029-07-03",
+    "date": "2029-07-02",
     "kind": "saptami",
     "paksha": "krishna",
     "tithi": 22
   },
   {
-    "date": "2029-07-05",
+    "date": "2029-07-04",
     "kind": "navami",
     "paksha": "krishna",
     "tithi": 24
@@ -1539,19 +1751,29 @@
     "date": "2029-07-11",
     "kind": "amavasya",
     "paksha": "krishna",
-    "tithi": 30
+    "tithi": 30,
+    "startsAt": "2029-07-10T16:10:06.769Z",
+    "endsAt": "2029-07-11T15:51:38.114Z"
   },
   {
-    "date": "2029-07-18",
+    "date": "2029-07-17",
     "kind": "saptami",
     "paksha": "shukla",
     "tithi": 7
   },
   {
+    "date": "2029-07-19",
+    "kind": "navami",
+    "paksha": "shukla",
+    "tithi": 9
+  },
+  {
     "date": "2029-07-25",
     "kind": "purnima",
     "paksha": "shukla",
-    "tithi": 15
+    "tithi": 15,
+    "startsAt": "2029-07-24T14:21:30.947Z",
+    "endsAt": "2029-07-25T13:36:20.875Z"
   },
   {
     "date": "2029-08-01",
@@ -1560,34 +1782,38 @@
     "tithi": 22
   },
   {
-    "date": "2029-08-04",
+    "date": "2029-08-03",
     "kind": "navami",
     "paksha": "krishna",
     "tithi": 24
   },
   {
-    "date": "2029-08-10",
+    "date": "2029-08-09",
     "kind": "amavasya",
     "paksha": "krishna",
-    "tithi": 30
+    "tithi": 30,
+    "startsAt": "2029-08-09T03:41:22.837Z",
+    "endsAt": "2029-08-10T01:56:20.601Z"
   },
   {
-    "date": "2029-08-16",
+    "date": "2029-08-15",
     "kind": "saptami",
     "paksha": "shukla",
     "tithi": 7
   },
   {
-    "date": "2029-08-18",
+    "date": "2029-08-17",
     "kind": "navami",
     "paksha": "shukla",
     "tithi": 9
   },
   {
-    "date": "2029-08-24",
+    "date": "2029-08-23",
     "kind": "purnima",
     "paksha": "shukla",
-    "tithi": 15
+    "tithi": 15,
+    "startsAt": "2029-08-23T01:18:49.628Z",
+    "endsAt": "2029-08-24T01:51:52.268Z"
   },
   {
     "date": "2029-08-31",
@@ -1602,10 +1828,13 @@
     "tithi": 24
   },
   {
-    "date": "2029-09-08",
+    "date": "2029-09-07",
     "kind": "amavasya",
     "paksha": "krishna",
-    "tithi": 30
+    "tithi": 30,
+    "startsAt": "2029-09-07T13:42:49.430Z",
+    "endsAt": "2029-09-08T10:44:53.514Z",
+    "kshaya": true
   },
   {
     "date": "2029-09-14",
@@ -1623,16 +1852,18 @@
     "date": "2029-09-22",
     "kind": "purnima",
     "paksha": "shukla",
-    "tithi": 15
+    "tithi": 15,
+    "startsAt": "2029-09-21T14:49:02.538Z",
+    "endsAt": "2029-09-22T16:29:59.007Z"
   },
   {
-    "date": "2029-09-30",
+    "date": "2029-09-29",
     "kind": "saptami",
     "paksha": "krishna",
     "tithi": 22
   },
   {
-    "date": "2029-10-02",
+    "date": "2029-10-01",
     "kind": "navami",
     "paksha": "krishna",
     "tithi": 24
@@ -1641,7 +1872,9 @@
     "date": "2029-10-07",
     "kind": "amavasya",
     "paksha": "krishna",
-    "tithi": 30
+    "tithi": 30,
+    "startsAt": "2029-10-06T22:57:22.981Z",
+    "endsAt": "2029-10-07T19:15:03.475Z"
   },
   {
     "date": "2029-10-13",
@@ -1656,10 +1889,12 @@
     "tithi": 9
   },
   {
-    "date": "2029-10-22",
+    "date": "2029-10-21",
     "kind": "purnima",
     "paksha": "shukla",
-    "tithi": 15
+    "tithi": 15,
+    "startsAt": "2029-10-21T07:02:56.378Z",
+    "endsAt": "2029-10-22T09:28:16.872Z"
   },
   {
     "date": "2029-10-29",
@@ -1674,10 +1909,12 @@
     "tithi": 24
   },
   {
-    "date": "2029-11-06",
+    "date": "2029-11-05",
     "kind": "amavasya",
     "paksha": "krishna",
-    "tithi": 30
+    "tithi": 30,
+    "startsAt": "2029-11-05T08:15:38.405Z",
+    "endsAt": "2029-11-06T04:24:36.398Z"
   },
   {
     "date": "2029-11-12",
@@ -1692,19 +1929,22 @@
     "tithi": 9
   },
   {
-    "date": "2029-11-21",
+    "date": "2029-11-20",
     "kind": "purnima",
     "paksha": "shukla",
-    "tithi": 15
+    "tithi": 15,
+    "startsAt": "2029-11-20T01:33:20.296Z",
+    "endsAt": "2029-11-21T04:03:39.129Z"
   },
   {
-    "date": "2029-11-28",
+    "date": "2029-11-27",
     "kind": "saptami",
     "paksha": "krishna",
-    "tithi": 22
+    "tithi": 22,
+    "kshaya": true
   },
   {
-    "date": "2029-11-30",
+    "date": "2029-11-29",
     "kind": "navami",
     "paksha": "krishna",
     "tithi": 24
@@ -1713,16 +1953,18 @@
     "date": "2029-12-05",
     "kind": "amavasya",
     "paksha": "krishna",
-    "tithi": 30
+    "tithi": 30,
+    "startsAt": "2029-12-04T18:17:32.746Z",
+    "endsAt": "2029-12-05T14:52:35.435Z"
   },
   {
-    "date": "2029-12-12",
+    "date": "2029-12-11",
     "kind": "saptami",
     "paksha": "shukla",
     "tithi": 7
   },
   {
-    "date": "2029-12-14",
+    "date": "2029-12-13",
     "kind": "navami",
     "paksha": "shukla",
     "tithi": 9
@@ -1731,7 +1973,9 @@
     "date": "2029-12-20",
     "kind": "purnima",
     "paksha": "shukla",
-    "tithi": 15
+    "tithi": 15,
+    "startsAt": "2029-12-19T21:01:10.482Z",
+    "endsAt": "2029-12-20T22:47:07.108Z"
   },
   {
     "date": "2029-12-27",
@@ -1746,10 +1990,12 @@
     "tithi": 24
   },
   {
-    "date": "2030-01-04",
+    "date": "2030-01-03",
     "kind": "amavasya",
     "paksha": "krishna",
-    "tithi": 30
+    "tithi": 30,
+    "startsAt": "2030-01-03T05:21:07.555Z",
+    "endsAt": "2030-01-04T02:50:03.334Z"
   },
   {
     "date": "2030-01-10",
@@ -1758,7 +2004,7 @@
     "tithi": 7
   },
   {
-    "date": "2030-01-13",
+    "date": "2030-01-12",
     "kind": "navami",
     "paksha": "shukla",
     "tithi": 9
@@ -1767,16 +2013,18 @@
     "date": "2030-01-19",
     "kind": "purnima",
     "paksha": "shukla",
-    "tithi": 15
+    "tithi": 15,
+    "startsAt": "2030-01-18T15:33:22.634Z",
+    "endsAt": "2030-01-19T15:54:55.641Z"
   },
   {
-    "date": "2030-01-26",
+    "date": "2030-01-25",
     "kind": "saptami",
     "paksha": "krishna",
     "tithi": 22
   },
   {
-    "date": "2030-01-28",
+    "date": "2030-01-27",
     "kind": "navami",
     "paksha": "krishna",
     "tithi": 24
@@ -1785,7 +2033,9 @@
     "date": "2030-02-02",
     "kind": "amavasya",
     "paksha": "krishna",
-    "tithi": 30
+    "tithi": 30,
+    "startsAt": "2030-02-01T17:26:38.959Z",
+    "endsAt": "2030-02-02T16:08:04.913Z"
   },
   {
     "date": "2030-02-09",
@@ -1800,10 +2050,12 @@
     "tithi": 9
   },
   {
-    "date": "2030-02-18",
+    "date": "2030-02-17",
     "kind": "purnima",
     "paksha": "shukla",
-    "tithi": 15
+    "tithi": 15,
+    "startsAt": "2030-02-17T07:35:36.488Z",
+    "endsAt": "2030-02-18T06:20:21.113Z"
   },
   {
     "date": "2030-02-24",
@@ -1812,16 +2064,19 @@
     "tithi": 22
   },
   {
-    "date": "2030-02-26",
+    "date": "2030-02-25",
     "kind": "navami",
     "paksha": "krishna",
-    "tithi": 24
+    "tithi": 24,
+    "kshaya": true
   },
   {
-    "date": "2030-03-04",
+    "date": "2030-03-03",
     "kind": "amavasya",
     "paksha": "krishna",
-    "tithi": 30
+    "tithi": 30,
+    "startsAt": "2030-03-03T06:32:15.824Z",
+    "endsAt": "2030-03-04T06:35:17.321Z"
   },
   {
     "date": "2030-03-11",
@@ -1839,7 +2094,9 @@
     "date": "2030-03-19",
     "kind": "purnima",
     "paksha": "shukla",
-    "tithi": 15
+    "tithi": 15,
+    "startsAt": "2030-03-18T20:33:39.569Z",
+    "endsAt": "2030-03-19T17:57:01.027Z"
   },
   {
     "date": "2030-03-25",
@@ -1857,7 +2114,9 @@
     "date": "2030-04-02",
     "kind": "amavasya",
     "paksha": "krishna",
-    "tithi": 30
+    "tithi": 30,
+    "startsAt": "2030-04-01T20:41:54.157Z",
+    "endsAt": "2030-04-02T22:03:11.573Z"
   },
   {
     "date": "2030-04-10",
@@ -1872,19 +2131,21 @@
     "tithi": 9
   },
   {
-    "date": "2030-04-18",
+    "date": "2030-04-17",
     "kind": "purnima",
     "paksha": "shukla",
-    "tithi": 15
+    "tithi": 15,
+    "startsAt": "2030-04-17T06:48:36.023Z",
+    "endsAt": "2030-04-18T03:20:30.180Z"
   },
   {
-    "date": "2030-04-24",
+    "date": "2030-04-23",
     "kind": "saptami",
     "paksha": "krishna",
     "tithi": 22
   },
   {
-    "date": "2030-04-26",
+    "date": "2030-04-25",
     "kind": "navami",
     "paksha": "krishna",
     "tithi": 24
@@ -1893,16 +2154,18 @@
     "date": "2030-05-02",
     "kind": "amavasya",
     "paksha": "krishna",
-    "tithi": 30
+    "tithi": 30,
+    "startsAt": "2030-05-01T11:54:29.738Z",
+    "endsAt": "2030-05-02T14:12:51.587Z"
   },
   {
-    "date": "2030-05-10",
+    "date": "2030-05-09",
     "kind": "saptami",
     "paksha": "shukla",
     "tithi": 7
   },
   {
-    "date": "2030-05-12",
+    "date": "2030-05-11",
     "kind": "navami",
     "paksha": "shukla",
     "tithi": 9
@@ -1911,7 +2174,9 @@
     "date": "2030-05-17",
     "kind": "purnima",
     "paksha": "shukla",
-    "tithi": 15
+    "tithi": 15,
+    "startsAt": "2030-05-16T15:07:16.771Z",
+    "endsAt": "2030-05-17T11:19:35.510Z"
   },
   {
     "date": "2030-05-23",
@@ -1926,10 +2191,12 @@
     "tithi": 24
   },
   {
-    "date": "2030-06-01",
+    "date": "2030-05-31",
     "kind": "amavasya",
     "paksha": "krishna",
-    "tithi": 30
+    "tithi": 30,
+    "startsAt": "2030-05-31T03:46:32.052Z",
+    "endsAt": "2030-06-01T06:22:00.842Z"
   },
   {
     "date": "2030-06-08",
@@ -1947,16 +2214,18 @@
     "date": "2030-06-15",
     "kind": "purnima",
     "paksha": "shukla",
-    "tithi": 15
+    "tithi": 15,
+    "startsAt": "2030-06-14T22:20:34.373Z",
+    "endsAt": "2030-06-15T18:41:27.269Z"
   },
   {
-    "date": "2030-06-22",
+    "date": "2030-06-21",
     "kind": "saptami",
     "paksha": "krishna",
     "tithi": 22
   },
   {
-    "date": "2030-06-24",
+    "date": "2030-06-23",
     "kind": "navami",
     "paksha": "krishna",
     "tithi": 24
@@ -1965,7 +2234,15 @@
     "date": "2030-06-30",
     "kind": "amavasya",
     "paksha": "krishna",
-    "tithi": 30
+    "tithi": 30,
+    "startsAt": "2030-06-29T19:30:22.548Z",
+    "endsAt": "2030-06-30T21:35:03.841Z"
+  },
+  {
+    "date": "2030-07-07",
+    "kind": "saptami",
+    "paksha": "shukla",
+    "tithi": 7
   },
   {
     "date": "2030-07-09",
@@ -1974,10 +2251,12 @@
     "tithi": 9
   },
   {
-    "date": "2030-07-15",
+    "date": "2030-07-14",
     "kind": "purnima",
     "paksha": "shukla",
-    "tithi": 15
+    "tithi": 15,
+    "startsAt": "2030-07-14T05:18:21.896Z",
+    "endsAt": "2030-07-15T02:12:26.716Z"
   },
   {
     "date": "2030-07-21",
@@ -1995,16 +2274,18 @@
     "date": "2030-07-30",
     "kind": "amavasya",
     "paksha": "krishna",
-    "tithi": 30
+    "tithi": 30,
+    "startsAt": "2030-07-29T10:15:54.045Z",
+    "endsAt": "2030-07-30T11:11:33.215Z"
   },
   {
-    "date": "2030-08-06",
+    "date": "2030-08-05",
     "kind": "saptami",
     "paksha": "shukla",
     "tithi": 7
   },
   {
-    "date": "2030-08-08",
+    "date": "2030-08-07",
     "kind": "navami",
     "paksha": "shukla",
     "tithi": 9
@@ -2013,10 +2294,12 @@
     "date": "2030-08-13",
     "kind": "purnima",
     "paksha": "shukla",
-    "tithi": 15
+    "tithi": 15,
+    "startsAt": "2030-08-12T12:54:32.770Z",
+    "endsAt": "2030-08-13T10:44:54.214Z"
   },
   {
-    "date": "2030-08-20",
+    "date": "2030-08-19",
     "kind": "saptami",
     "paksha": "krishna",
     "tithi": 22
@@ -2031,7 +2314,9 @@
     "date": "2030-08-28",
     "kind": "amavasya",
     "paksha": "krishna",
-    "tithi": 30
+    "tithi": 30,
+    "startsAt": "2030-08-27T23:37:55.620Z",
+    "endsAt": "2030-08-28T23:07:52.736Z"
   },
   {
     "date": "2030-09-04",
@@ -2040,7 +2325,7 @@
     "tithi": 7
   },
   {
-    "date": "2030-09-06",
+    "date": "2030-09-05",
     "kind": "navami",
     "paksha": "shukla",
     "tithi": 9
@@ -2049,25 +2334,30 @@
     "date": "2030-09-11",
     "kind": "purnima",
     "paksha": "shukla",
-    "tithi": 15
+    "tithi": 15,
+    "startsAt": "2030-09-10T22:11:01.822Z",
+    "endsAt": "2030-09-11T21:18:28.879Z"
   },
   {
-    "date": "2030-09-19",
+    "date": "2030-09-18",
     "kind": "saptami",
     "paksha": "krishna",
     "tithi": 22
   },
   {
-    "date": "2030-09-21",
+    "date": "2030-09-20",
     "kind": "navami",
     "paksha": "krishna",
     "tithi": 24
   },
   {
-    "date": "2030-09-27",
+    "date": "2030-09-26",
     "kind": "amavasya",
     "paksha": "krishna",
-    "tithi": 30
+    "tithi": 30,
+    "startsAt": "2030-09-26T11:46:18.599Z",
+    "endsAt": "2030-09-27T09:55:09.045Z",
+    "kshaya": true
   },
   {
     "date": "2030-10-03",
@@ -2082,10 +2372,12 @@
     "tithi": 9
   },
   {
-    "date": "2030-10-11",
+    "date": "2030-10-10",
     "kind": "purnima",
     "paksha": "shukla",
-    "tithi": 15
+    "tithi": 15,
+    "startsAt": "2030-10-10T10:10:48.668Z",
+    "endsAt": "2030-10-11T10:47:25.227Z"
   },
   {
     "date": "2030-10-18",
@@ -2094,7 +2386,7 @@
     "tithi": 22
   },
   {
-    "date": "2030-10-21",
+    "date": "2030-10-20",
     "kind": "navami",
     "paksha": "krishna",
     "tithi": 24
@@ -2103,7 +2395,15 @@
     "date": "2030-10-26",
     "kind": "amavasya",
     "paksha": "krishna",
-    "tithi": 30
+    "tithi": 30,
+    "startsAt": "2030-10-25T23:11:37.235Z",
+    "endsAt": "2030-10-26T20:17:26.387Z"
+  },
+  {
+    "date": "2030-11-01",
+    "kind": "saptami",
+    "paksha": "shukla",
+    "tithi": 7
   },
   {
     "date": "2030-11-03",
@@ -2112,10 +2412,12 @@
     "tithi": 9
   },
   {
-    "date": "2030-11-10",
+    "date": "2030-11-09",
     "kind": "purnima",
     "paksha": "shukla",
-    "tithi": 15
+    "tithi": 15,
+    "startsAt": "2030-11-09T01:33:43.572Z",
+    "endsAt": "2030-11-10T03:30:56.196Z"
   },
   {
     "date": "2030-11-17",
@@ -2130,19 +2432,22 @@
     "tithi": 24
   },
   {
-    "date": "2030-11-25",
+    "date": "2030-11-24",
     "kind": "amavasya",
     "paksha": "krishna",
-    "tithi": 30
+    "tithi": 30,
+    "startsAt": "2030-11-24T10:20:00.108Z",
+    "endsAt": "2030-11-25T06:46:57.337Z"
   },
   {
-    "date": "2030-12-01",
+    "date": "2030-11-30",
     "kind": "saptami",
     "paksha": "shukla",
-    "tithi": 7
+    "tithi": 7,
+    "kshaya": true
   },
   {
-    "date": "2030-12-03",
+    "date": "2030-12-02",
     "kind": "navami",
     "paksha": "shukla",
     "tithi": 9
@@ -2151,16 +2456,18 @@
     "date": "2030-12-09",
     "kind": "purnima",
     "paksha": "shukla",
-    "tithi": 15
+    "tithi": 15,
+    "startsAt": "2030-12-08T20:00:41.221Z",
+    "endsAt": "2030-12-09T22:41:06.011Z"
   },
   {
-    "date": "2030-12-17",
+    "date": "2030-12-16",
     "kind": "saptami",
     "paksha": "krishna",
     "tithi": 22
   },
   {
-    "date": "2030-12-19",
+    "date": "2030-12-18",
     "kind": "navami",
     "paksha": "krishna",
     "tithi": 24
@@ -2169,7 +2476,9 @@
     "date": "2030-12-24",
     "kind": "amavasya",
     "paksha": "krishna",
-    "tithi": 30
+    "tithi": 30,
+    "startsAt": "2030-12-23T21:17:36.693Z",
+    "endsAt": "2030-12-24T17:32:41.689Z"
   },
   {
     "date": "2030-12-30",

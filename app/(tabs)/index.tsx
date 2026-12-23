@@ -16,7 +16,7 @@ import { EmptyState } from '../../src/components/EmptyState';
 import { DayInspector } from '../../src/components/DayInspector';
 import { ScreenColumn, useIsDesktop } from '../../src/components/ScreenShell';
 import { CategoryGlyph } from '../../src/components/Glyph';
-import { ALL_EVENTS, eventsOn } from '../../src/data/events';
+import { useCalendarData } from '../../src/data/events';
 import { useVisibleEvent } from '../../src/state/filters';
 import { useTheme } from '../../src/theme/useTheme';
 import { font, layout, radius, space, type } from '../../src/theme/tokens';
@@ -40,32 +40,33 @@ export default function MonthScreen() {
   const [month, setMonth] = useState<IsoDate>(startOfMonth(today));
   const [selected, setSelected] = useState<IsoDate>(today);
   const { colors, shadow } = useTheme();
+  const { events: allEvents, eventsOn, location } = useCalendarData();
   const isDesktop = useIsDesktop();
   const visible = useVisibleEvent();
   const router = useRouter();
 
   const visibleEventsOn = useCallback(
     (date: IsoDate) => eventsOn(date).filter(visible),
-    [visible],
+    [eventsOn, visible],
   );
 
   const selectedEvents = useMemo(() => visibleEventsOn(selected), [visibleEventsOn, selected]);
   const relative = relativeLabel(selected, today);
 
   const { nextPuja, nextOther } = useMemo(() => {
-    const upcoming = ALL_EVENTS.filter((e) => e.eventDate >= today && visible(e));
+    const upcoming = allEvents.filter((e) => e.eventDate >= today && visible(e));
     const puja = upcoming.find((e) => e.category === 'puja') ?? null;
     const other =
       upcoming.find((e) => e.category !== 'puja' && e.eventDate >= today) ??
       upcoming.find((e) => e.id !== puja?.id) ??
       null;
     return { nextPuja: puja, nextOther: other };
-  }, [today, visible]);
+  }, [allEvents, today, visible]);
 
   const monthCount = useMemo(() => {
     const prefix = month.slice(0, 7);
-    return ALL_EVENTS.filter((e) => e.eventDate.startsWith(prefix) && visible(e)).length;
-  }, [month, visible]);
+    return allEvents.filter((e) => e.eventDate.startsWith(prefix) && visible(e)).length;
+  }, [allEvents, month, visible]);
 
   const jumpToMonth = (nextMonth: IsoDate) => {
     const clamped = startOfMonth(clampToCalendarRange(nextMonth));
@@ -100,7 +101,7 @@ export default function MonthScreen() {
         date={month}
         eyebrow="Sahaja Yoga Canada"
         title={format(month, 'MMMM')}
-        meta={`${format(month, 'yyyy')} · ${monthCount} ${monthCount === 1 ? 'observance' : 'observances'}`}
+        meta={`${format(month, 'yyyy')} · ${monthCount} ${monthCount === 1 ? 'observance' : 'observances'} · ${location.name}`}
         onPrev={() => step(-1)}
         onNext={() => step(1)}
         height={isDesktop ? 210 : 200}

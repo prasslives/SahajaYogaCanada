@@ -24,7 +24,7 @@ import {
   type PanchangLocation,
 } from './panchang';
 import type { IsoDate } from '../domain/types';
-import { toZonedTime, formatInTimeZone } from 'date-fns-tz';
+import { formatInTimeZone } from 'date-fns-tz';
 import * as Astronomy from 'astronomy-engine';
 
 export type Tradition = 'hindu' | 'christian' | 'buddhist' | 'islamic' | 'sikh';
@@ -106,8 +106,8 @@ export const FESTIVAL_RULES: Rule[] = [
     note: 'Shri Krishna was born at nishita (midnight).' },
   { kind: 'lunar', month: 'Bhadrapada', tithi: 4, window: 'madhyahna', key: 'ganesh-chaturthi', name: 'Shri Ganesha Chaturthi', tradition: 'hindu',
     note: 'Determined by the madhyahna (midday) period.' },
-  { kind: 'lunar', month: 'Bhadrapada', tithi: 30, key: 'sarva-pitru-amavasya', name: 'Sarva Pitru Amavasya', tradition: 'hindu',
-    note: 'Closing day of Pitru Paksha, on the eve of Sharad Navaratri.' },
+  { kind: 'lunar', month: 'Bhadrapada', tithi: 30, window: 'aparahna', key: 'sarva-pitru-amavasya', name: 'Sarva Pitru Amavasya', tradition: 'hindu',
+    note: 'Closing day of Pitru Paksha, observed during the aparahna (afternoon) period.' },
   // Ends on Maha Navami, so the closing tithi is reckoned by the same aparahna
   // window that fixes Maha Navami itself -- otherwise the span runs a day long
   // and overlaps Dussehra.
@@ -245,7 +245,7 @@ function solarIngressDate(
         else hi = mid;
       }
       // Express the crossing in the reckoning location's local date.
-      return toZonedTime(hi, loc.timeZone).toISOString().slice(0, 10);
+      return formatInTimeZone(hi, loc.timeZone, 'yyyy-MM-dd');
     }
     previous = current;
     previousValue = currentValue;

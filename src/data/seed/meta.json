@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-23T18:14:56.844Z",
+  "generatedAt": "2026-12-23T18:58:45.757Z",
   "range": {
     "from": "2026-01-01",
     "to": "2030-12-31"
   },
-  "reckoning": "New Delhi sunrise (matches Drik Panchang)",
+  "reckoning": "Toronto sunrise (America/Toronto)",
   "cabellaYearsPublished": [
     2026,
     2027
@@ -12,8 +12,8 @@
   "counts": {
     "pujas": 25,
     "localPujas": 8,
-    "festivals": 271,
-    "moonDays": 363,
+    "festivals": 270,
+    "moonDays": 371,
     "eclipses": 14,
     "links": 16
   }

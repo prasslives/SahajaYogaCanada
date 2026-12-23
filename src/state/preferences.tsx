@@ -3,11 +3,13 @@ import {
 } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { DEFAULT_FEED_IDS, sanitiseFeedIds } from '../domain/feeds';
-import type { FeedId } from '../domain/types';
+import { DEFAULT_LOCATION_ID, sanitiseLocationId } from '../lib/panchang';
+import type { FeedId, LocationId } from '../domain/types';
 
 const FEEDS_KEY = 'syc.feeds.v1';
 const CONFIGURED_KEY = 'syc.configured.v1';
 const THEME_KEY = 'syc.theme.v1';
+const LOCATION_KEY = 'syc.location.v1';
 
 export type ThemeChoice = 'system' | 'light' | 'dark';
 
@@ -18,6 +20,9 @@ export interface PreferencesState {
   configured: boolean;
   themeChoice: ThemeChoice;
   setThemeChoice: (choice: ThemeChoice) => void;
+  /** Global Panchang reckoning location for festivals, moon days, and timings. */
+  locationId: LocationId;
+  setLocationId: (location: LocationId) => void;
   enabled: Set<FeedId>;
   isOn: (feed: FeedId) => boolean;
   toggle: (feed: FeedId) => void;
@@ -32,17 +37,20 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
   const [configured, setConfigured] = useState(false);
   const [themeChoice, setThemeChoiceState] = useState<ThemeChoice>('system');
+  const [locationId, setLocationIdState] = useState<LocationId>(DEFAULT_LOCATION_ID);
   const [enabled, setEnabledState] = useState<Set<FeedId>>(new Set(DEFAULT_FEED_IDS));
 
   useEffect(() => {
     let cancelled = false;
     (async () => {
       try {
-        const [[, storedFeeds], [, storedConfigured], [, storedTheme]] = await AsyncStorage.multiGet([
-          FEEDS_KEY,
-          CONFIGURED_KEY,
-          THEME_KEY,
-        ]);
+        const [[, storedFeeds], [, storedConfigured], [, storedTheme], [, storedLocation]] =
+          await AsyncStorage.multiGet([
+            FEEDS_KEY,
+            CONFIGURED_KEY,
+            THEME_KEY,
+            LOCATION_KEY,
+          ]);
         if (cancelled) return;
         const parsed = storedFeeds ? sanitiseFeedIds(JSON.parse(storedFeeds)) : null;
         if (parsed) setEnabledState(new Set(parsed));
@@ -50,6 +58,8 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
         if (storedTheme === 'light' || storedTheme === 'dark' || storedTheme === 'system') {
           setThemeChoiceState(storedTheme);
         }
+        const parsedLocation = sanitiseLocationId(storedLocation);
+        if (parsedLocation) setLocationIdState(parsedLocation);
       } catch {
         // A corrupt or unreadable store just means first-run defaults.
       } finally {
@@ -87,12 +97,19 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
     AsyncStorage.setItem(THEME_KEY, choice).catch(() => {});
   }, []);
 
+  const setLocationId = useCallback((next: LocationId) => {
+    setLocationIdState(next);
+    AsyncStorage.setItem(LOCATION_KEY, next).catch(() => {});
+  }, []);
+
   const value = useMemo<PreferencesState>(
     () => ({
       ready,
       configured,
       themeChoice,
       setThemeChoice,
+      locationId,
+      setLocationId,
       enabled,
       isOn: (feed) => enabled.has(feed),
       toggle,
@@ -100,7 +117,7 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
       restoreDefaults: () => setEnabledState(new Set(DEFAULT_FEED_IDS)),
       markConfigured,
     }),
-    [ready, configured, themeChoice, setThemeChoice, enabled, toggle, markConfigured],
+    [ready, configured, themeChoice, setThemeChoice, locationId, setLocationId, enabled, toggle, markConfigured],
   );
 
   return <PreferencesContext.Provider value={value}>{children}</PreferencesContext.Provider>;

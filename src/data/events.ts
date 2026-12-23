@@ -1,12 +1,32 @@
 /**
- * Turns the generated seed files into one calendar feed.
+ * Builds the calendar feed for the user's chosen global Panchang location.
  *
- * Until Supabase is wired up the app reads these bundled JSON files directly,
- * which means it already works entirely offline. When the backend lands, this
- * module becomes the fallback the cache falls back to rather than the only
- * source.
+ * The default location (Toronto) loads straight from the pre-generated seed
+ * JSON files with zero compute latency. Switching the global location setting
+ * in Personalise recalculates festivals, moon days, lunar timings, and local
+ * pujas on demand and caches the result per location.
  */
-import type { CalendarEvent, EventCategory, FeedId, IsoDate } from '../domain/types';
+import { useMemo } from 'react';
+import { formatInTimeZone } from 'date-fns-tz';
+import type {
+  CalendarEvent,
+  Eclipse,
+  EventCategory,
+  FeedId,
+  IsoDate,
+  LocationId,
+  MoonDay,
+} from '../domain/types';
+import {
+  DEFAULT_LOCATION_ID,
+  locationById,
+  moonDaysBetween,
+  type PanchangLocation,
+} from '../lib/panchang';
+import { festivalsBetween, type FestivalOccurrence } from '../lib/festivals';
+import { localPujasBetween, type LocalPuja } from '../lib/sahaja-pujas';
+import { CALENDAR_MAX_DATE, CALENDAR_MIN_DATE } from '../lib/dates';
+import { usePreferences } from '../state/preferences';
 
 import pujasSeed from './seed/pujas.json';
 import localPujasSeed from './seed/local-pujas.json';
@@ -15,9 +35,27 @@ import moonDaysSeed from './seed/moon-days.json';
 import eclipsesSeed from './seed/eclipses.json';
 import linksSeed from './seed/puja-festival-links.json';
 
+export interface PujaFestivalLink {
+  pujaUid: string;
+  pujaTitle: string;
+  pujaDate: IsoDate;
+  festivalKey: string;
+  festivalName: string;
+  festivalDate: IsoDate;
+  dayGap: number;
+}
+
+export interface CalendarDataset {
+  location: PanchangLocation;
+  events: CalendarEvent[];
+  eventsOn: (date: IsoDate) => CalendarEvent[];
+  eclipsesByDate: Map<IsoDate, Eclipse>;
+  moonPhasesByDate: Map<IsoDate, MoonDay[]>;
+  pujaLinks: PujaFestivalLink[];
+}
+
 const titleCase = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
-/** Traditions in the seed map one-to-one onto the festival feeds. */
 const TRADITION_FEED: Record<string, FeedId> = {
   hindu: 'festivals-hindu',
   christian: 'festivals-christian',
@@ -33,7 +71,79 @@ const MOON_LABEL: Record<string, string> = {
   navami: 'Navami',
 };
 
-function buildEvents(): CalendarEvent[] {
+const PUJA_TO_FESTIVAL: Record<string, string> = {
+  'Mahashivaratri Puja': 'mahashivaratri',
+  'Easter Puja': 'easter',
+  'Shri Adi Guru Puja': 'guru-purnima',
+  'Shri Krishna Puja': 'janmashtami',
+  'Shri Ganesha Puja': 'ganesh-chaturthi',
+  'Navaratri': 'navaratri',
+  'Diwali': 'diwali',
+  'Christmas Puja': 'christmas',
+};
+
+function categoryRank(category: EventCategory): number {
+  const order: EventCategory[] = [
+    'puja',
+    'religious_festival',
+    'public_program',
+    'seminar',
+    'workshop',
+    'other',
+    'astronomical',
+  ];
+  return order.indexOf(category);
+}
+
+/** Human-readable Full Moon / No Moon tithi window in the active city's timezone. */
+export function formatMoonTimingNote(moonDay: MoonDay, loc: PanchangLocation): string | undefined {
+  const parts: string[] = [];
+  if (
+    (moonDay.kind === 'purnima' || moonDay.kind === 'amavasya') &&
+    moonDay.startsAt &&
+    moonDay.endsAt
+  ) {
+    const startStr = formatInTimeZone(
+      new Date(moonDay.startsAt),
+      loc.timeZone,
+      'EEE d MMM, h:mm a zzz',
+    );
+    const endStr = formatInTimeZone(
+      new Date(moonDay.endsAt),
+      loc.timeZone,
+      'EEE d MMM, h:mm a zzz',
+    );
+    const label = moonDay.kind === 'purnima' ? 'Full Moon (Purnima)' : 'No Moon (Amavasya)';
+    const peakWord = moonDay.kind === 'purnima' ? 'exact Full Moon' : 'exact New Moon';
+    parts.push(
+      `${label} tithi begins ${startStr} and ends ${endStr} (${peakWord}, ${loc.name} time).`,
+    );
+  }
+  if (moonDay.kshaya) {
+    parts.push(
+      `Kshaya tithi — begins after sunrise and completes before the next sunrise in ${loc.name}.`,
+    );
+  }
+  return parts.length > 0 ? parts.join(' ') : undefined;
+}
+
+function formatMoonSubtitle(moonDay: MoonDay, loc: PanchangLocation): string {
+  const paksha = `${titleCase(moonDay.paksha)} paksha`;
+  if ((moonDay.kind === 'purnima' || moonDay.kind === 'amavasya') && moonDay.endsAt) {
+    const peak = formatInTimeZone(new Date(moonDay.endsAt), loc.timeZone, 'h:mm a zzz');
+    const peakTag = moonDay.kind === 'purnima' ? `Peak ${peak}` : `New moon ${peak}`;
+    return `${paksha} · ${peakTag}`;
+  }
+  return moonDay.kshaya ? `${paksha} · Kshaya` : paksha;
+}
+
+function buildDataset(
+  location: PanchangLocation,
+  festivals: FestivalOccurrence[],
+  localPujas: LocalPuja[],
+  moonDays: MoonDay[],
+  links: PujaFestivalLink[],
+): CalendarDataset {
   const events: CalendarEvent[] = [];
 
   for (const puja of pujasSeed) {
@@ -55,7 +165,7 @@ function buildEvents(): CalendarEvent[] {
     });
   }
 
-  for (const puja of localPujasSeed) {
+  for (const puja of localPujas) {
     events.push({
       id: `local:${puja.key}:${puja.date}`,
       category: 'puja',
@@ -69,17 +179,19 @@ function buildEvents(): CalendarEvent[] {
     });
   }
 
-  for (const festival of festivalsSeed) {
+  for (const festival of festivals) {
     const isMultiDay = typeof festival.totalDays === 'number' && festival.totalDays > 1;
-    const dayLabel = 'dayLabel' in festival && typeof festival.dayLabel === 'string'
-      ? festival.dayLabel
-      : undefined;
+    const dayLabel =
+      'dayLabel' in festival && typeof festival.dayLabel === 'string'
+        ? festival.dayLabel
+        : undefined;
     events.push({
       id: `festival:${festival.key}:${festival.date}`,
       category: 'religious_festival',
       feed: TRADITION_FEED[festival.tradition] ?? 'festivals-hindu',
       title: festival.name,
-      subtitle: dayLabel ?? (isMultiDay ? `Day ${festival.dayNumber} of ${festival.totalDays}` : undefined),
+      subtitle:
+        dayLabel ?? (isMultiDay ? `Day ${festival.dayNumber} of ${festival.totalDays}` : undefined),
       description: festival.note,
       eventDate: festival.date,
       allDay: true,
@@ -88,18 +200,22 @@ function buildEvents(): CalendarEvent[] {
     });
   }
 
-  for (const moonDay of moonDaysSeed) {
+  const moonPhasesByDate = new Map<IsoDate, MoonDay[]>();
+  for (const moonDay of moonDays) {
+    const isPhase = moonDay.kind === 'purnima' || moonDay.kind === 'amavasya';
+    if (isPhase) {
+      const list = moonPhasesByDate.get(moonDay.date);
+      if (list) list.push(moonDay);
+      else moonPhasesByDate.set(moonDay.date, [moonDay]);
+    }
+
     events.push({
       id: `moon:${moonDay.kind}:${moonDay.date}`,
       category: 'astronomical',
-      // Purnima and Amavasya are what most people mean by "moon days"; the
-      // saptami/navami pair is four times as many rows and rides its own feed.
-      feed:
-        moonDay.kind === 'purnima' || moonDay.kind === 'amavasya'
-          ? 'moon-phases'
-          : 'moon-tithis',
+      feed: isPhase ? 'moon-phases' : 'moon-tithis',
       title: MOON_LABEL[moonDay.kind] ?? titleCase(moonDay.kind),
-      subtitle: `${titleCase(moonDay.paksha)} paksha`,
+      subtitle: formatMoonSubtitle(moonDay, location),
+      description: formatMoonTimingNote(moonDay, location),
       eventDate: moonDay.date,
       allDay: true,
       source: 'computed',
@@ -107,7 +223,7 @@ function buildEvents(): CalendarEvent[] {
     });
   }
 
-  for (const eclipse of eclipsesSeed) {
+  for (const eclipse of eclipsesSeed as Eclipse[]) {
     events.push({
       id: `eclipse:${eclipse.date}:${eclipse.kind}`,
       category: 'astronomical',
@@ -122,48 +238,95 @@ function buildEvents(): CalendarEvent[] {
     });
   }
 
-  return events.sort((a, b) =>
+  events.sort((a, b) =>
     a.eventDate === b.eventDate
       ? categoryRank(a.category) - categoryRank(b.category)
       : a.eventDate.localeCompare(b.eventDate),
   );
+
+  const byDate = new Map<IsoDate, CalendarEvent[]>();
+  for (const event of events) {
+    const list = byDate.get(event.eventDate);
+    if (list) list.push(event);
+    else byDate.set(event.eventDate, [event]);
+  }
+
+  return {
+    location,
+    events,
+    eventsOn: (date: IsoDate) => byDate.get(date) ?? [],
+    eclipsesByDate: new Map((eclipsesSeed as Eclipse[]).map((e) => [e.date, e])),
+    moonPhasesByDate,
+    pujaLinks: links,
+  };
 }
 
-/** Pujas first, then festivals, then the sky, then local events. */
-function categoryRank(category: EventCategory): number {
-  const order: EventCategory[] = [
-    'puja', 'religious_festival', 'public_program', 'seminar', 'workshop', 'other', 'astronomical',
-  ];
-  return order.indexOf(category);
+const datasetCache = new Map<LocationId, CalendarDataset>();
+
+export function getCalendarData(locationId: LocationId = DEFAULT_LOCATION_ID): CalendarDataset {
+  const cached = datasetCache.get(locationId);
+  if (cached) return cached;
+
+  const loc = locationById(locationId);
+  let dataset: CalendarDataset;
+
+  if (locationId === DEFAULT_LOCATION_ID) {
+    dataset = buildDataset(
+      loc,
+      festivalsSeed as FestivalOccurrence[],
+      localPujasSeed as LocalPuja[],
+      moonDaysSeed as MoonDay[],
+      linksSeed as PujaFestivalLink[],
+    );
+  } else {
+    const festivals = festivalsBetween(loc, CALENDAR_MIN_DATE, CALENDAR_MAX_DATE);
+    const moonDays = moonDaysBetween(loc, CALENDAR_MIN_DATE, CALENDAR_MAX_DATE);
+    const cabellaKeys = new Set(
+      pujasSeed.map((p) => `${p.pujaDate}:${p.title.toLowerCase().trim()}`),
+    );
+    const localPujas = localPujasBetween(
+      festivals,
+      CALENDAR_MIN_DATE,
+      CALENDAR_MAX_DATE,
+    ).filter((lp) => !cabellaKeys.has(`${lp.date}:${lp.name.toLowerCase().trim()}`));
+
+    const links: PujaFestivalLink[] = pujasSeed
+      .map((puja) => {
+        const key = PUJA_TO_FESTIVAL[puja.title];
+        if (!key) return null;
+        const year = puja.pujaDate.slice(0, 4);
+        const festival = festivals.find((f) => f.key === key && f.date.startsWith(year));
+        if (!festival) return null;
+        return {
+          pujaUid: puja.uid,
+          pujaTitle: puja.title,
+          pujaDate: puja.pujaDate,
+          festivalKey: festival.key,
+          festivalName: festival.name,
+          festivalDate: festival.date,
+          dayGap: Math.round(
+            (new Date(puja.pujaDate).getTime() - new Date(festival.date).getTime()) / 86400000,
+          ),
+        };
+      })
+      .filter((l): l is PujaFestivalLink => l !== null);
+
+    dataset = buildDataset(loc, festivals, localPujas, moonDays, links);
+  }
+
+  datasetCache.set(locationId, dataset);
+  return dataset;
 }
 
-export const ALL_EVENTS: CalendarEvent[] = buildEvents();
-
-/** Eclipse timings, keyed by date, for the day detail screen. */
-export const ECLIPSES_BY_DATE = new Map(eclipsesSeed.map((e) => [e.date, e]));
-
-/**
- * Festival <-> puja pairings, so a day showing Janmashtami can point forward to
- * Shri Krishna Puja two days later, and the puja can point back.
- */
-export const PUJA_LINKS = linksSeed;
-
-const byDate = new Map<IsoDate, CalendarEvent[]>();
-for (const event of ALL_EVENTS) {
-  const list = byDate.get(event.eventDate);
-  if (list) list.push(event);
-  else byDate.set(event.eventDate, [event]);
+/** Reactive calendar dataset bound to the user's global location setting. */
+export function useCalendarData(): CalendarDataset {
+  const { locationId } = usePreferences();
+  return useMemo(() => getCalendarData(locationId), [locationId]);
 }
 
-export function eventsOn(date: IsoDate): CalendarEvent[] {
-  return byDate.get(date) ?? [];
-}
-
-export function eventsBetween(from: IsoDate, to: IsoDate): CalendarEvent[] {
-  return ALL_EVENTS.filter((e) => e.eventDate >= from && e.eventDate <= to);
-}
-
-/** The next `count` events from `date` onward, for the agenda view. */
-export function upcomingFrom(date: IsoDate, count: number): CalendarEvent[] {
-  return ALL_EVENTS.filter((e) => e.eventDate >= date).slice(0, count);
-}
+// Legacy default exports for scripts/diagnostics
+const defaultDataset = getCalendarData(DEFAULT_LOCATION_ID);
+export const ALL_EVENTS = defaultDataset.events;
+export const ECLIPSES_BY_DATE = defaultDataset.eclipsesByDate;
+export const PUJA_LINKS = defaultDataset.pujaLinks;
+export const eventsOn = defaultDataset.eventsOn;

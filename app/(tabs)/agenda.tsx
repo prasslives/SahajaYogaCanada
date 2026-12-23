@@ -10,7 +10,7 @@ import { CategoryFilter } from '../../src/components/CategoryFilter';
 import { EventRow } from '../../src/components/EventRow';
 import { SectionHead } from '../../src/components/SectionHead';
 import { ScreenColumn } from '../../src/components/ScreenShell';
-import { ALL_EVENTS } from '../../src/data/events';
+import { useCalendarData } from '../../src/data/events';
 import { useVisibleEvent } from '../../src/state/filters';
 import { useTheme } from '../../src/theme/useTheme';
 import { font, layout, radius, space, type } from '../../src/theme/tokens';
@@ -38,6 +38,7 @@ export default function AgendaScreen() {
   const [query, setQuery] = useState('');
   const [yearFilter, setYearFilter] = useState<YearFilter>('upcoming');
   const { colors, shadow } = useTheme();
+  const { events: allEvents, location } = useCalendarData();
   const visible = useVisibleEvent();
   const router = useRouter();
 
@@ -45,7 +46,7 @@ export default function AgendaScreen() {
     const horizon = addDays(today, HORIZON_DAYS);
     const q = query.trim().toLowerCase();
 
-    const filtered = ALL_EVENTS.filter((e) => {
+    const filtered = allEvents.filter((e) => {
       if (!visible(e)) return false;
       if (yearFilter === 'upcoming') {
         if (e.eventDate < today || e.eventDate > horizon) return false;
@@ -77,7 +78,7 @@ export default function AgendaScreen() {
     }
 
     return { sections: out, count: filtered.length };
-  }, [today, visible, query, yearFilter]);
+  }, [allEvents, today, visible, query, yearFilter]);
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.paper }}>
@@ -93,7 +94,7 @@ export default function AgendaScreen() {
               date={today}
               eyebrow="Sahaja Yoga Canada"
               title="Agenda"
-              meta={`${count} ${count === 1 ? 'observance' : 'observances'} · ${yearFilter === 'upcoming' ? 'next 12 months' : yearFilter}`}
+              meta={`${count} ${count === 1 ? 'observance' : 'observances'} · ${yearFilter === 'upcoming' ? 'next 12 months' : yearFilter} · ${location.name}`}
               action={
                 <View style={styles.actions}>
                   <MastheadThemeToggle />

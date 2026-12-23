@@ -7,7 +7,7 @@
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { NEW_DELHI, moonDaysBetween } from '../../src/lib/panchang';
+import { TORONTO, moonDaysBetween } from '../../src/lib/panchang';
 import { festivalsBetween, type FestivalOccurrence } from '../../src/lib/festivals';
 import { eclipsesBetween } from '../../src/lib/eclipses';
 import { parseCabellaFeed, cabellaFeedUrl, type CabellaPuja } from '../../src/lib/cabella';
@@ -91,11 +91,11 @@ async function main() {
   const yearsPublished = [...new Set(pujas.map((p) => Number(p.pujaDate.slice(0, 4))))].sort();
 
   console.log('\nComputing festivals...');
-  const festivals = festivalsBetween(NEW_DELHI, FROM, TO);
+  const festivals = festivalsBetween(TORONTO, FROM, TO);
   console.log(`  ${festivals.length} occurrences`);
 
   console.log('Computing moon days...');
-  const moonDays = moonDaysBetween(NEW_DELHI, FROM, TO);
+  const moonDays = moonDaysBetween(TORONTO, FROM, TO);
   console.log(`  ${moonDays.length} moon days`);
 
   console.log('Computing local pujas (not published by Cabella)...');
@@ -150,7 +150,7 @@ async function main() {
   write('meta.json', {
     generatedAt: new Date().toISOString(),
     range: { from: FROM, to: TO },
-    reckoning: `${NEW_DELHI.name} sunrise (matches Drik Panchang)`,
+    reckoning: `${TORONTO.name} sunrise (${TORONTO.timeZone})`,
     cabellaYearsPublished: yearsPublished,
     counts: {
       pujas: pujas.length,

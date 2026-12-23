@@ -39,7 +39,7 @@ export const FEED_GROUPS: FeedGroup[] = [
   {
     id: 'sky',
     title: 'The sky',
-    caption: 'Moon days and eclipses, reckoned at New Delhi sunrise.',
+    caption: "Moon days and eclipses, reckoned at your chosen city's sunrise.",
   },
 ];
 
