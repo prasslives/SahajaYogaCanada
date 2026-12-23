@@ -7,9 +7,17 @@ import { DEFAULT_LOCATION_ID, sanitiseLocationId } from '../lib/panchang';
 import type { FeedId, LocationId } from '../domain/types';
 
 const FEEDS_KEY = 'syc.feeds.v1';
+const ONTARIO_MIGRATED_KEY = 'syc.feeds.ontario.v1';
 const CONFIGURED_KEY = 'syc.configured.v1';
 const THEME_KEY = 'syc.theme.v1';
 const LOCATION_KEY = 'syc.location.v1';
+
+const ONTARIO_DEFAULTS: FeedId[] = [
+  'ontario-public',
+  'ontario-seminars',
+  'ontario-workshops',
+  'ontario-other',
+];
 
 export type ThemeChoice = 'system' | 'light' | 'dark';
 
@@ -44,16 +52,32 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
     let cancelled = false;
     (async () => {
       try {
-        const [[, storedFeeds], [, storedConfigured], [, storedTheme], [, storedLocation]] =
-          await AsyncStorage.multiGet([
-            FEEDS_KEY,
-            CONFIGURED_KEY,
-            THEME_KEY,
-            LOCATION_KEY,
-          ]);
+        const [
+          [, storedFeeds],
+          [, storedConfigured],
+          [, storedTheme],
+          [, storedLocation],
+          [, ontarioMigrated],
+        ] = await AsyncStorage.multiGet([
+          FEEDS_KEY,
+          CONFIGURED_KEY,
+          THEME_KEY,
+          LOCATION_KEY,
+          ONTARIO_MIGRATED_KEY,
+        ]);
         if (cancelled) return;
         const parsed = storedFeeds ? sanitiseFeedIds(JSON.parse(storedFeeds)) : null;
-        if (parsed) setEnabledState(new Set(parsed));
+        if (parsed) {
+          const next = new Set<FeedId>(parsed);
+          // Auto-enable newly added Ontario local event feeds once for existing users.
+          if (ontarioMigrated !== 'true') {
+            for (const id of ONTARIO_DEFAULTS) next.add(id);
+            AsyncStorage.setItem(ONTARIO_MIGRATED_KEY, 'true').catch(() => {});
+          }
+          setEnabledState(next);
+        } else {
+          AsyncStorage.setItem(ONTARIO_MIGRATED_KEY, 'true').catch(() => {});
+        }
         if (storedConfigured === 'true') setConfigured(true);
         if (storedTheme === 'light' || storedTheme === 'dark' || storedTheme === 'system') {
           setThemeChoiceState(storedTheme);

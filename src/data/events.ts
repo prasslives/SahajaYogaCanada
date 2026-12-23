@@ -28,6 +28,7 @@ import { eclipsesForLocation } from '../lib/eclipses';
 import { localPujasBetween, type LocalPuja } from '../lib/sahaja-pujas';
 import { CALENDAR_MAX_DATE, CALENDAR_MIN_DATE } from '../lib/dates';
 import { usePreferences } from '../state/preferences';
+import { useCommunityEvents } from '../state/community-events';
 
 import pujasSeed from './seed/pujas.json';
 import localPujasSeed from './seed/local-pujas.json';
@@ -322,10 +323,32 @@ export function getCalendarData(locationId: LocationId = DEFAULT_LOCATION_ID): C
   return dataset;
 }
 
-/** Reactive calendar dataset bound to the user's global location setting. */
+/** Reactive calendar dataset bound to the user's global location + live Supabase events. */
 export function useCalendarData(): CalendarDataset {
   const { locationId } = usePreferences();
-  return useMemo(() => getCalendarData(locationId), [locationId]);
+  const { calendarEvents: liveEvents } = useCommunityEvents();
+
+  return useMemo(() => {
+    const base = getCalendarData(locationId);
+    if (liveEvents.length === 0) return base;
+
+    const merged = [...base.events, ...liveEvents].sort((a, b) =>
+      a.eventDate === b.eventDate
+        ? categoryRank(a.category) - categoryRank(b.category)
+        : a.eventDate.localeCompare(b.eventDate),
+    );
+    const byDate = new Map<IsoDate, CalendarEvent[]>();
+    for (const event of merged) {
+      const list = byDate.get(event.eventDate);
+      if (list) list.push(event);
+      else byDate.set(event.eventDate, [event]);
+    }
+    return {
+      ...base,
+      events: merged,
+      eventsOn: (date: IsoDate) => byDate.get(date) ?? [],
+    };
+  }, [locationId, liveEvents]);
 }
 
 // Legacy default exports for scripts/diagnostics

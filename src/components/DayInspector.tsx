@@ -1,4 +1,5 @@
 import { View, Text, Pressable, StyleSheet } from 'react-native';
+import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { formatInTimeZone } from 'date-fns-tz';
 import type { CalendarEvent, IsoDate } from '../domain/types';
@@ -226,7 +227,16 @@ export function DayInspector({
         )}
       </View>
 
-      {events.some((e) => e.description) ? (
+      {events.some(
+        (e) =>
+          e.description ||
+          e.venueName ||
+          e.address ||
+          e.contactName ||
+          e.contactPhone ||
+          e.contactEmail ||
+          (e.source === 'manual' && e.imageUrl),
+      ) ? (
         <View
           style={[
             styles.notesCard,
@@ -235,10 +245,19 @@ export function DayInspector({
           ]}
         >
           <Text style={[type.micro, styles.panelHead, { color: colors.inkFaint }]}>
-            Notes & Significance
+            Details & Significance
           </Text>
           {events
-            .filter((e) => e.description)
+            .filter(
+              (e) =>
+                e.description ||
+                e.venueName ||
+                e.address ||
+                e.contactName ||
+                e.contactPhone ||
+                e.contactEmail ||
+                (e.source === 'manual' && e.imageUrl),
+            )
             .map((event, idx) => (
               <View
                 key={event.id}
@@ -254,7 +273,30 @@ export function DayInspector({
                 <View style={[styles.noteRule, { backgroundColor: colors.accent }]} />
                 <View style={styles.noteBody}>
                   <Text style={[type.bodyStrong, { color: colors.ink }]}>{event.title}</Text>
-                  <Text style={[type.body, { color: colors.inkSoft }]}>{event.description}</Text>
+                  {event.venueName || event.address ? (
+                    <Text style={[type.caption, { color: colors.accentInk }]}>
+                      {[event.venueName, event.address, event.city].filter(Boolean).join(' · ')}
+                    </Text>
+                  ) : null}
+                  {event.contactName || event.contactPhone || event.contactEmail ? (
+                    <Text style={[type.caption, { color: colors.inkSoft }]}>
+                      Contact:{' '}
+                      {[event.contactName, event.contactPhone, event.contactEmail]
+                        .filter(Boolean)
+                        .join(' · ')}
+                    </Text>
+                  ) : null}
+                  {event.description ? (
+                    <Text style={[type.body, { color: colors.inkSoft }]}>{event.description}</Text>
+                  ) : null}
+                  {event.source === 'manual' && event.imageUrl ? (
+                    <Image
+                      source={{ uri: event.imageUrl }}
+                      style={styles.flyerImage}
+                      contentFit="cover"
+                      transition={220}
+                    />
+                  ) : null}
                 </View>
               </View>
             ))}
@@ -386,5 +428,11 @@ const styles = StyleSheet.create({
   },
   note: { flexDirection: 'row', gap: space.md },
   noteRule: { width: 3, borderRadius: 2, opacity: 0.7 },
-  noteBody: { flex: 1, gap: 3 },
+  noteBody: { flex: 1, gap: 4 },
+  flyerImage: {
+    width: '100%',
+    height: 220,
+    borderRadius: radius.md,
+    marginTop: space.xs,
+  },
 });

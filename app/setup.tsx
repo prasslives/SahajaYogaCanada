@@ -20,6 +20,8 @@ import {
 } from '../src/domain/feeds';
 import type { FeedId } from '../src/domain/types';
 import { usePreferences, type ThemeChoice } from '../src/state/preferences';
+import { useAuth } from '../src/state/auth';
+import { Chevron } from '../src/components/Chevron';
 import { PANCHANG_LOCATIONS } from '../src/lib/panchang';
 import { useCalendarData } from '../src/data/events';
 import { useTheme, useCategoryColor, useCategorySoft } from '../src/theme/useTheme';
@@ -58,6 +60,7 @@ export default function SetupScreen() {
     setLocationId,
   } = usePreferences();
   const { events: allEvents, location } = useCalendarData();
+  const auth = useAuth();
   const { colors, shadow } = useTheme();
   const insets = useSafeAreaInsets();
   const router = useRouter();
@@ -295,6 +298,33 @@ export default function SetupScreen() {
               </View>
             </View>
           ))}
+
+          {/* Admin & Coordinator Portal entry */}
+          <Pressable
+            onPress={() => router.push('/admin')}
+            accessibilityRole="button"
+            style={({ pressed }) => [
+              styles.adminCard,
+              shadow.card,
+              { backgroundColor: colors.card, borderColor: colors.rule },
+              pressed && { backgroundColor: colors.cardSunken },
+            ]}
+          >
+            <View style={{ flex: 1, gap: 2 }}>
+              <Text style={[type.micro, { color: colors.accentInk, textTransform: 'uppercase' }]}>
+                Ontario Council
+              </Text>
+              <Text style={[type.bodyStrong, { color: colors.ink }]}>
+                Admin & Coordinator Portal
+              </Text>
+              <Text style={[type.caption, { color: colors.inkSoft }]}>
+                {auth.isAdmin
+                  ? `Signed in as ${auth.role} (${auth.displayName || auth.user?.email})`
+                  : 'Add or edit Ontario public programs, seminars, workshops & flyers'}
+              </Text>
+            </View>
+            <Chevron direction="right" color={colors.inkFaint} size={8} weight={2} />
+          </Pressable>
         </ScreenColumn>
       </ScrollView>
 
@@ -562,5 +592,13 @@ const styles = StyleSheet.create({
     fontSize: 15.5,
     letterSpacing: -0.1,
     color: '#FFFBF5',
+  },
+  adminCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.md,
+    borderRadius: radius.xl,
+    borderWidth: 1,
+    padding: space.lg,
   },
 });

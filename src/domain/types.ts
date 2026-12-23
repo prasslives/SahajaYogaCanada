@@ -26,6 +26,10 @@ export type EventSource = 'cabella' | 'computed' | 'manual';
 export type FeedId =
   | 'sahaja-pujas'
   | 'sahaja-local'
+  | 'ontario-public'
+  | 'ontario-seminars'
+  | 'ontario-workshops'
+  | 'ontario-other'
   | 'festivals-hindu'
   | 'festivals-christian'
   | 'festivals-buddhist'

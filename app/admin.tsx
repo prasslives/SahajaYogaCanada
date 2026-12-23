@@ -1,0 +1,1038 @@
+import { useCallback, useEffect, useState } from 'react';
+import {
+  ActivityIndicator,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from 'react-native';
+import { useRouter } from 'expo-router';
+import { Image } from 'expo-image';
+import { LinearGradient } from 'expo-linear-gradient';
+import * as ImagePicker from 'expo-image-picker';
+import {
+  Masthead,
+  MastheadBack,
+  MastheadThemeToggle,
+} from '../src/components/Masthead';
+import { ScreenColumn, useIsDesktop } from '../src/components/ScreenShell';
+import { TogglePill } from '../src/components/TogglePill';
+import { useAuth, type AdminMember, type AdminRole } from '../src/state/auth';
+import {
+  uploadEventFlyer,
+  useCommunityEvents,
+  useDeleteCommunityEvent,
+  useSaveCommunityEvent,
+  type CommunityCategory,
+  type CommunityEventInput,
+  type CommunityEventRow,
+} from '../src/state/community-events';
+import { supabase } from '../src/lib/supabase';
+import { useTheme } from '../src/theme/useTheme';
+import { categoryColor, font, radius, space, type } from '../src/theme/tokens';
+import { todayIso } from '../src/lib/dates';
+
+const CATEGORIES: { id: CommunityCategory; label: string }[] = [
+  { id: 'public_program', label: 'Public Program' },
+  { id: 'seminar', label: 'Seminar' },
+  { id: 'workshop', label: 'Workshop' },
+  { id: 'other', label: 'Other' },
+  { id: 'puja', label: 'Local Puja' },
+];
+
+const ONTARIO_CITIES = ['Toronto', 'Brampton', 'Mississauga', 'Ottawa', 'Hamilton', 'Waterloo'];
+
+interface FormState {
+  id?: string;
+  category: CommunityCategory;
+  title: string;
+  event_date: string;
+  all_day: boolean;
+  start_time: string;
+  end_time: string;
+  venue_name: string;
+  address: string;
+  city: string;
+  contact_name: string;
+  contact_phone: string;
+  contact_email: string;
+  description: string;
+  image_url: string;
+  published: boolean;
+}
+
+const emptyForm = (): FormState => ({
+  category: 'public_program',
+  title: '',
+  event_date: todayIso(),
+  all_day: false,
+  start_time: '10:00',
+  end_time: '13:00',
+  venue_name: '',
+  address: '',
+  city: 'Toronto',
+  contact_name: '',
+  contact_phone: '',
+  contact_email: '',
+  description: '',
+  image_url: '',
+  published: true,
+});
+
+export default function AdminScreen() {
+  const { colors, scheme, shadow } = useTheme();
+  const isDesktop = useIsDesktop();
+  const router = useRouter();
+  const auth = useAuth();
+  const { rows, isFetching, refetch } = useCommunityEvents();
+  const saveMutation = useSaveCommunityEvent();
+  const deleteMutation = useDeleteCommunityEvent();
+
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [authError, setAuthError] = useState<string | null>(null);
+  const [signingIn, setSigningIn] = useState(false);
+
+  const [form, setForm] = useState<FormState>(emptyForm);
+  const [uploadingFlyer, setUploadingFlyer] = useState(false);
+  const [statusMessage, setStatusMessage] = useState<{ kind: 'ok' | 'err'; text: string } | null>(
+    null,
+  );
+  const [members, setMembers] = useState<AdminMember[]>([]);
+
+  const loadMembers = useCallback(async () => {
+    if (!supabase || !auth.isCoordinator) {
+      setMembers([]);
+      return;
+    }
+    const { data } = await supabase
+      .from('admin_members')
+      .select('user_id, email, display_name, role, created_at')
+      .order('role', { ascending: false })
+      .order('email', { ascending: true });
+    if (data) setMembers(data as AdminMember[]);
+  }, [auth.isCoordinator]);
+
+  useEffect(() => {
+    void loadMembers();
+  }, [loadMembers]);
+
+  const goBackOrHome = () => {
+    if (router.canGoBack()) router.back();
+    else router.replace('/(tabs)');
+  };
+
+  const handleLogin = async () => {
+    setAuthError(null);
+    if (!email.trim() || !password) {
+      setAuthError('Enter both email and password.');
+      return;
+    }
+    setSigningIn(true);
+    const result = await auth.signIn(email, password);
+    setSigningIn(false);
+    if (result.error) setAuthError(result.error);
+    else {
+      setPassword('');
+      void refetch();
+    }
+  };
+
+  const handlePickFlyer = async () => {
+    setStatusMessage(null);
+    const res = await ImagePicker.launchImageLibraryAsync({
+      mediaTypes: ['images'],
+      quality: 0.82,
+    });
+    if (res.canceled || !res.assets[0]) return;
+    const asset = res.assets[0];
+    setUploadingFlyer(true);
+    try {
+      const publicUrl = await uploadEventFlyer(asset.uri, asset.mimeType ?? 'image/jpeg');
+      setForm((prev) => ({ ...prev, image_url: publicUrl }));
+      setStatusMessage({ kind: 'ok', text: 'Flyer uploaded to Supabase Storage.' });
+    } catch (err) {
+      setStatusMessage({ kind: 'err', text: (err as Error).message });
+    } finally {
+      setUploadingFlyer(false);
+    }
+  };
+
+  const handleSave = async () => {
+    setStatusMessage(null);
+    if (!form.title.trim()) {
+      setStatusMessage({ kind: 'err', text: 'Please enter an event title.' });
+      return;
+    }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(form.event_date.trim())) {
+      setStatusMessage({ kind: 'err', text: 'Date must be formatted as YYYY-MM-DD.' });
+      return;
+    }
+
+    const input: CommunityEventInput = {
+      category: form.category,
+      title: form.title.trim(),
+      event_date: form.event_date.trim(),
+      all_day: form.all_day,
+      start_time: form.all_day ? null : form.start_time.trim() || null,
+      end_time: form.all_day ? null : form.end_time.trim() || null,
+      venue_name: form.venue_name.trim() || null,
+      address: form.address.trim() || null,
+      city: form.city.trim() || 'Toronto',
+      province: 'ON',
+      contact_name: form.contact_name.trim() || null,
+      contact_phone: form.contact_phone.trim() || null,
+      contact_email: form.contact_email.trim() || null,
+      description: form.description.trim() || null,
+      image_url: form.image_url.trim() || null,
+      published: form.published,
+    };
+
+    try {
+      await saveMutation.mutateAsync({ id: form.id, input });
+      setStatusMessage({
+        kind: 'ok',
+        text: form.id ? 'Event updated live.' : 'Event published to the calendar.',
+      });
+      setForm(emptyForm());
+    } catch (err) {
+      setStatusMessage({ kind: 'err', text: (err as Error).message });
+    }
+  };
+
+  const handleEdit = (row: CommunityEventRow) => {
+    setStatusMessage(null);
+    setForm({
+      id: row.id,
+      category: row.category,
+      title: row.title,
+      event_date: row.event_date,
+      all_day: row.all_day,
+      start_time: row.start_time ?? '',
+      end_time: row.end_time ?? '',
+      venue_name: row.venue_name ?? '',
+      address: row.address ?? '',
+      city: row.city ?? 'Toronto',
+      contact_name: row.contact_name ?? '',
+      contact_phone: row.contact_phone ?? '',
+      contact_email: row.contact_email ?? '',
+      description: row.description ?? '',
+      image_url: row.image_url ?? '',
+      published: row.published,
+    });
+  };
+
+  const handleDelete = async (row: CommunityEventRow) => {
+    setStatusMessage(null);
+    try {
+      await deleteMutation.mutateAsync(row.id);
+      if (form.id === row.id) setForm(emptyForm());
+      setStatusMessage({ kind: 'ok', text: `Deleted "${row.title}".` });
+    } catch (err) {
+      setStatusMessage({ kind: 'err', text: (err as Error).message });
+    }
+  };
+
+  const toggleMemberRole = async (member: AdminMember) => {
+    if (!supabase || !auth.isCoordinator || member.user_id === auth.user?.id) return;
+    const nextRole: AdminRole = member.role === 'coordinator' ? 'admin' : 'coordinator';
+    const { error } = await supabase
+      .from('admin_members')
+      .update({ role: nextRole })
+      .eq('user_id', member.user_id);
+    if (!error) void loadMembers();
+  };
+
+  return (
+    <ScrollView
+      style={{ flex: 1, backgroundColor: colors.paper }}
+      contentContainerStyle={styles.content}
+      showsVerticalScrollIndicator={false}
+    >
+      <Masthead
+        wide={isDesktop && auth.isAdmin}
+        date={todayIso()}
+        eyebrow="Ontario Council Portal"
+        title="Admin"
+        meta={
+          auth.isAdmin
+            ? `${auth.isCoordinator ? 'Coordinator' : 'Admin'} · ${auth.displayName || auth.user?.email}`
+            : 'Publish local Ontario programs, seminars and workshops'
+        }
+        leading={<MastheadBack onPress={goBackOrHome} />}
+        action={<MastheadThemeToggle />}
+        height={180}
+      />
+
+      <ScreenColumn wide={isDesktop && auth.isAdmin} style={styles.body}>
+        {!auth.ready ? (
+          <View style={styles.center}>
+            <ActivityIndicator color={colors.accent} />
+          </View>
+        ) : !auth.user ? (
+          /* Sign-in card */
+          <View
+            style={[
+              styles.card,
+              shadow.card,
+              { backgroundColor: colors.card, borderColor: colors.rule },
+            ]}
+          >
+            <Text style={[type.title, { color: colors.ink }]}>Admin & Coordinator Sign In</Text>
+            <Text style={[type.body, { color: colors.inkSoft }]}>
+              Regular practitioners never need to log in. Sign in with your Ontario Council email
+              and password to add or edit local events.
+            </Text>
+
+            <View style={styles.field}>
+              <Text style={[type.micro, styles.label, { color: colors.inkSoft }]}>Email</Text>
+              <TextInput
+                value={email}
+                onChangeText={setEmail}
+                autoCapitalize="none"
+                keyboardType="email-address"
+                placeholder="coordinator@sahajayoga.ca"
+                placeholderTextColor={colors.inkFaint}
+                style={[
+                  type.body,
+                  styles.input,
+                  { color: colors.ink, borderColor: colors.ruleStrong, backgroundColor: colors.paperSunken },
+                ]}
+              />
+            </View>
+
+            <View style={styles.field}>
+              <Text style={[type.micro, styles.label, { color: colors.inkSoft }]}>Password</Text>
+              <TextInput
+                value={password}
+                onChangeText={setPassword}
+                secureTextEntry
+                placeholder="••••••••"
+                placeholderTextColor={colors.inkFaint}
+                onSubmitEditing={handleLogin}
+                style={[
+                  type.body,
+                  styles.input,
+                  { color: colors.ink, borderColor: colors.ruleStrong, backgroundColor: colors.paperSunken },
+                ]}
+              />
+            </View>
+
+            {authError ? (
+              <View style={[styles.banner, { backgroundColor: colors.hotSoft }]}>
+                <Text style={[type.caption, { color: colors.hot }]}>{authError}</Text>
+              </View>
+            ) : null}
+
+            <Pressable
+              onPress={handleLogin}
+              disabled={signingIn}
+              style={({ pressed }) => [styles.primaryWrap, pressed && { opacity: 0.88 }]}
+            >
+              <LinearGradient
+                colors={[colors.pujaGradStart, colors.pujaGradEnd]}
+                start={{ x: 0, y: 0 }}
+                end={{ x: 1, y: 1 }}
+                style={styles.primary}
+              >
+                <Text style={[type.bodyStrong, { color: '#FFFBF5' }]}>
+                  {signingIn ? 'Signing in…' : 'Sign in'}
+                </Text>
+              </LinearGradient>
+            </Pressable>
+          </View>
+        ) : !auth.isAdmin ? (
+          /* Logged into Supabase Auth, but not yet granted admin/coordinator role */
+          <View
+            style={[
+              styles.card,
+              shadow.card,
+              { backgroundColor: colors.card, borderColor: colors.rule },
+            ]}
+          >
+            <Text style={[type.title, { color: colors.ink }]}>Admin Access Pending</Text>
+            <Text style={[type.body, { color: colors.inkSoft }]}>
+              You are signed in as {auth.user.email}, but your account has not been assigned an
+              Admin or Coordinator role in Supabase yet.
+            </Text>
+            <View style={[styles.codeBox, { backgroundColor: colors.paperSunken, borderColor: colors.rule }]}>
+              <Text style={[type.caption, { color: colors.inkSoft }]} selectable>
+                User ID: {auth.user.id}
+              </Text>
+            </View>
+            <View style={styles.rowButtons}>
+              <Pressable
+                onPress={() => void auth.refreshRole()}
+                style={[styles.secondaryBtn, { borderColor: colors.ruleStrong }]}
+              >
+                <Text style={[type.caption, { color: colors.ink, fontFamily: font.bold }]}>
+                  Check again
+                </Text>
+              </Pressable>
+              <Pressable
+                onPress={() => void auth.signOut()}
+                style={[styles.secondaryBtn, { borderColor: colors.hot }]}
+              >
+                <Text style={[type.caption, { color: colors.hot, fontFamily: font.bold }]}>
+                  Sign out
+                </Text>
+              </Pressable>
+            </View>
+          </View>
+        ) : (
+          /* Full Admin / Coordinator Workspace */
+          <View style={styles.workspace}>
+            {/* Top status bar */}
+            <View
+              style={[
+                styles.roleBar,
+                shadow.subtle,
+                { backgroundColor: colors.card, borderColor: colors.rule },
+              ]}
+            >
+              <View style={styles.roleInfo}>
+                <View
+                  style={[
+                    styles.roleBadge,
+                    {
+                      backgroundColor: auth.isCoordinator ? colors.upNextGradStart : colors.accentSoft,
+                    },
+                  ]}
+                >
+                  <Text
+                    style={[
+                      type.micro,
+                      {
+                        color: auth.isCoordinator ? '#FFFBF5' : colors.accentInk,
+                        textTransform: 'uppercase',
+                      },
+                    ]}
+                  >
+                    {auth.role}
+                  </Text>
+                </View>
+                <Text style={[type.bodyStrong, { color: colors.ink }]} numberOfLines={1}>
+                  {auth.displayName || auth.user.email}
+                </Text>
+              </View>
+              <Pressable
+                onPress={() => void auth.signOut()}
+                style={[styles.secondaryBtn, { borderColor: colors.ruleStrong }]}
+              >
+                <Text style={[type.caption, { color: colors.inkSoft, fontFamily: font.bold }]}>
+                  Sign out
+                </Text>
+              </Pressable>
+            </View>
+
+            {statusMessage ? (
+              <View
+                style={[
+                  styles.banner,
+                  {
+                    backgroundColor:
+                      statusMessage.kind === 'ok' ? colors.accentSoft : colors.hotSoft,
+                  },
+                ]}
+              >
+                <Text
+                  style={[
+                    type.caption,
+                    {
+                      color: statusMessage.kind === 'ok' ? colors.accentInk : colors.hot,
+                      fontFamily: font.semibold,
+                    },
+                  ]}
+                >
+                  {statusMessage.text}
+                </Text>
+              </View>
+            ) : null}
+
+            <View style={[styles.columns, !isDesktop && { flexDirection: 'column' }]}>
+              {/* Left: Event Form */}
+              <View
+                style={[
+                  styles.card,
+                  styles.formCol,
+                  shadow.card,
+                  { backgroundColor: colors.card, borderColor: colors.rule },
+                ]}
+              >
+                <View style={styles.cardHeader}>
+                  <Text style={[type.title, { color: colors.ink }]}>
+                    {form.id ? 'Edit Event' : 'Add Ontario Event'}
+                  </Text>
+                  {form.id ? (
+                    <Pressable onPress={() => setForm(emptyForm())}>
+                      <Text style={[type.caption, { color: colors.accentInk, fontFamily: font.bold }]}>
+                        Cancel edit
+                      </Text>
+                    </Pressable>
+                  ) : null}
+                </View>
+
+                {/* Category pills */}
+                <View style={styles.field}>
+                  <Text style={[type.micro, styles.label, { color: colors.inkSoft }]}>Category</Text>
+                  <View style={styles.chipWrap}>
+                    {CATEGORIES.map((cat) => {
+                      const active = form.category === cat.id;
+                      const accent = categoryColor[cat.id][scheme];
+                      return (
+                        <Pressable
+                          key={cat.id}
+                          onPress={() => setForm((p) => ({ ...p, category: cat.id }))}
+                          style={[
+                            styles.chip,
+                            {
+                              backgroundColor: active ? accent : colors.paperSunken,
+                              borderColor: active ? accent : colors.rule,
+                            },
+                          ]}
+                        >
+                          <Text
+                            style={[
+                              styles.chipText,
+                              { color: active ? '#FFFBF5' : colors.inkSoft },
+                            ]}
+                          >
+                            {cat.label}
+                          </Text>
+                        </Pressable>
+                      );
+                    })}
+                  </View>
+                </View>
+
+                <View style={styles.field}>
+                  <Text style={[type.micro, styles.label, { color: colors.inkSoft }]}>Title *</Text>
+                  <TextInput
+                    value={form.title}
+                    onChangeText={(title) => setForm((p) => ({ ...p, title }))}
+                    placeholder="e.g. Self Realization Event — Taste of Cooksville"
+                    placeholderTextColor={colors.inkFaint}
+                    style={[
+                      type.body,
+                      styles.input,
+                      { color: colors.ink, borderColor: colors.ruleStrong, backgroundColor: colors.paperSunken },
+                    ]}
+                  />
+                </View>
+
+                <View style={styles.twoCol}>
+                  <View style={[styles.field, { flex: 1 }]}>
+                    <Text style={[type.micro, styles.label, { color: colors.inkSoft }]}>
+                      Date (YYYY-MM-DD) *
+                    </Text>
+                    <TextInput
+                      value={form.event_date}
+                      onChangeText={(event_date) => setForm((p) => ({ ...p, event_date }))}
+                      placeholder="2027-01-17"
+                      placeholderTextColor={colors.inkFaint}
+                      style={[
+                        type.body,
+                        styles.input,
+                        { color: colors.ink, borderColor: colors.ruleStrong, backgroundColor: colors.paperSunken },
+                      ]}
+                    />
+                  </View>
+                  <View style={styles.switchField}>
+                    <Text style={[type.micro, styles.label, { color: colors.inkSoft }]}>All day</Text>
+                    <TogglePill
+                      value={form.all_day}
+                      onToggle={() => setForm((p) => ({ ...p, all_day: !p.all_day }))}
+                      activeColor={colors.accent}
+                    />
+                  </View>
+                </View>
+
+                {!form.all_day ? (
+                  <View style={styles.twoCol}>
+                    <View style={[styles.field, { flex: 1 }]}>
+                      <Text style={[type.micro, styles.label, { color: colors.inkSoft }]}>
+                        Start (HH:mm)
+                      </Text>
+                      <TextInput
+                        value={form.start_time}
+                        onChangeText={(start_time) => setForm((p) => ({ ...p, start_time }))}
+                        placeholder="10:00"
+                        placeholderTextColor={colors.inkFaint}
+                        style={[
+                          type.body,
+                          styles.input,
+                          { color: colors.ink, borderColor: colors.ruleStrong, backgroundColor: colors.paperSunken },
+                        ]}
+                      />
+                    </View>
+                    <View style={[styles.field, { flex: 1 }]}>
+                      <Text style={[type.micro, styles.label, { color: colors.inkSoft }]}>
+                        End (HH:mm)
+                      </Text>
+                      <TextInput
+                        value={form.end_time}
+                        onChangeText={(end_time) => setForm((p) => ({ ...p, end_time }))}
+                        placeholder="13:00"
+                        placeholderTextColor={colors.inkFaint}
+                        style={[
+                          type.body,
+                          styles.input,
+                          { color: colors.ink, borderColor: colors.ruleStrong, backgroundColor: colors.paperSunken },
+                        ]}
+                      />
+                    </View>
+                  </View>
+                ) : null}
+
+                <View style={styles.field}>
+                  <Text style={[type.micro, styles.label, { color: colors.inkSoft }]}>City</Text>
+                  <View style={styles.chipWrap}>
+                    {ONTARIO_CITIES.map((city) => {
+                      const active = form.city === city;
+                      return (
+                        <Pressable
+                          key={city}
+                          onPress={() => setForm((p) => ({ ...p, city }))}
+                          style={[
+                            styles.chip,
+                            {
+                              backgroundColor: active ? colors.ink : colors.paperSunken,
+                              borderColor: active ? colors.ink : colors.rule,
+                            },
+                          ]}
+                        >
+                          <Text
+                            style={[
+                              styles.chipText,
+                              { color: active ? colors.paper : colors.inkSoft },
+                            ]}
+                          >
+                            {city}
+                          </Text>
+                        </Pressable>
+                      );
+                    })}
+                  </View>
+                </View>
+
+                <View style={styles.twoCol}>
+                  <View style={[styles.field, { flex: 1 }]}>
+                    <Text style={[type.micro, styles.label, { color: colors.inkSoft }]}>
+                      Venue / Location
+                    </Text>
+                    <TextInput
+                      value={form.venue_name}
+                      onChangeText={(venue_name) => setForm((p) => ({ ...p, venue_name }))}
+                      placeholder="Brampton Ashram"
+                      placeholderTextColor={colors.inkFaint}
+                      style={[
+                        type.body,
+                        styles.input,
+                        { color: colors.ink, borderColor: colors.ruleStrong, backgroundColor: colors.paperSunken },
+                      ]}
+                    />
+                  </View>
+                  <View style={[styles.field, { flex: 1 }]}>
+                    <Text style={[type.micro, styles.label, { color: colors.inkSoft }]}>
+                      Address
+                    </Text>
+                    <TextInput
+                      value={form.address}
+                      onChangeText={(address) => setForm((p) => ({ ...p, address }))}
+                      placeholder="Street address"
+                      placeholderTextColor={colors.inkFaint}
+                      style={[
+                        type.body,
+                        styles.input,
+                        { color: colors.ink, borderColor: colors.ruleStrong, backgroundColor: colors.paperSunken },
+                      ]}
+                    />
+                  </View>
+                </View>
+
+                <View style={styles.twoCol}>
+                  <View style={[styles.field, { flex: 1 }]}>
+                    <Text style={[type.micro, styles.label, { color: colors.inkSoft }]}>
+                      Contact Person
+                    </Text>
+                    <TextInput
+                      value={form.contact_name}
+                      onChangeText={(contact_name) => setForm((p) => ({ ...p, contact_name }))}
+                      placeholder="Name / Team"
+                      placeholderTextColor={colors.inkFaint}
+                      style={[
+                        type.body,
+                        styles.input,
+                        { color: colors.ink, borderColor: colors.ruleStrong, backgroundColor: colors.paperSunken },
+                      ]}
+                    />
+                  </View>
+                  <View style={[styles.field, { flex: 1 }]}>
+                    <Text style={[type.micro, styles.label, { color: colors.inkSoft }]}>
+                      Contact Phone / Email
+                    </Text>
+                    <TextInput
+                      value={form.contact_phone}
+                      onChangeText={(contact_phone) => setForm((p) => ({ ...p, contact_phone }))}
+                      placeholder="(416) 555-0100"
+                      placeholderTextColor={colors.inkFaint}
+                      style={[
+                        type.body,
+                        styles.input,
+                        { color: colors.ink, borderColor: colors.ruleStrong, backgroundColor: colors.paperSunken },
+                      ]}
+                    />
+                  </View>
+                </View>
+
+                <View style={styles.field}>
+                  <Text style={[type.micro, styles.label, { color: colors.inkSoft }]}>
+                    Description / Notes
+                  </Text>
+                  <TextInput
+                    value={form.description}
+                    onChangeText={(description) => setForm((p) => ({ ...p, description }))}
+                    multiline
+                    numberOfLines={3}
+                    placeholder="Event details, parking notes, or team info…"
+                    placeholderTextColor={colors.inkFaint}
+                    style={[
+                      type.body,
+                      styles.input,
+                      styles.textArea,
+                      { color: colors.ink, borderColor: colors.ruleStrong, backgroundColor: colors.paperSunken },
+                    ]}
+                  />
+                </View>
+
+                {/* Optional Flyer Upload */}
+                <View style={styles.field}>
+                  <Text style={[type.micro, styles.label, { color: colors.inkSoft }]}>
+                    Optional Flyer Image
+                  </Text>
+                  <View style={styles.rowButtons}>
+                    <Pressable
+                      onPress={handlePickFlyer}
+                      disabled={uploadingFlyer}
+                      style={[styles.secondaryBtn, { borderColor: colors.ruleStrong }]}
+                    >
+                      <Text style={[type.caption, { color: colors.ink, fontFamily: font.bold }]}>
+                        {uploadingFlyer ? 'Uploading…' : form.image_url ? 'Replace flyer' : 'Upload flyer'}
+                      </Text>
+                    </Pressable>
+                    {form.image_url ? (
+                      <Pressable
+                        onPress={() => setForm((p) => ({ ...p, image_url: '' }))}
+                        style={[styles.secondaryBtn, { borderColor: colors.hot }]}
+                      >
+                        <Text style={[type.caption, { color: colors.hot, fontFamily: font.bold }]}>
+                          Remove
+                        </Text>
+                      </Pressable>
+                    ) : null}
+                  </View>
+                  {form.image_url ? (
+                    <Image
+                      source={{ uri: form.image_url }}
+                      style={styles.flyerPreview}
+                      contentFit="cover"
+                    />
+                  ) : null}
+                </View>
+
+                <View style={styles.publishRow}>
+                  <View style={{ flex: 1 }}>
+                    <Text style={[type.bodyStrong, { color: colors.ink }]}>Publish immediately</Text>
+                    <Text style={[type.caption, { color: colors.inkSoft }]}>
+                      Turn off to save as a hidden draft.
+                    </Text>
+                  </View>
+                  <TogglePill
+                    value={form.published}
+                    onToggle={() => setForm((p) => ({ ...p, published: !p.published }))}
+                    activeColor={colors.upNextGradEnd}
+                  />
+                </View>
+
+                <Pressable
+                  onPress={handleSave}
+                  disabled={saveMutation.isPending}
+                  style={({ pressed }) => [styles.primaryWrap, pressed && { opacity: 0.88 }]}
+                >
+                  <LinearGradient
+                    colors={[colors.pujaGradStart, colors.pujaGradEnd]}
+                    start={{ x: 0, y: 0 }}
+                    end={{ x: 1, y: 1 }}
+                    style={styles.primary}
+                  >
+                    <Text style={[type.bodyStrong, { color: '#FFFBF5' }]}>
+                      {saveMutation.isPending
+                        ? 'Saving…'
+                        : form.id
+                          ? 'Save changes'
+                          : 'Publish event'}
+                    </Text>
+                  </LinearGradient>
+                </Pressable>
+              </View>
+
+              {/* Right: Existing Ontario Events + Coordinator Team Roster */}
+              <View style={styles.listCol}>
+                <View
+                  style={[
+                    styles.card,
+                    shadow.card,
+                    { backgroundColor: colors.card, borderColor: colors.rule },
+                  ]}
+                >
+                  <View style={styles.cardHeader}>
+                    <Text style={[type.title, { color: colors.ink }]}>
+                      Ontario Events ({rows.length})
+                    </Text>
+                    <Pressable onPress={() => void refetch()}>
+                      <Text style={[type.caption, { color: colors.accentInk, fontFamily: font.bold }]}>
+                        {isFetching ? 'Syncing…' : 'Refresh'}
+                      </Text>
+                    </Pressable>
+                  </View>
+
+                  {rows.length === 0 ? (
+                    <Text style={[type.body, { color: colors.inkSoft }]}>
+                      No local Ontario events added yet. Use the form to publish the first one!
+                    </Text>
+                  ) : (
+                    rows.map((row) => {
+                      const canEdit = auth.isCoordinator || row.created_by === auth.user?.id;
+                      return (
+                        <View
+                          key={row.id}
+                          style={[styles.eventItem, { borderColor: colors.rule }]}
+                        >
+                          <View style={{ flex: 1, gap: 2 }}>
+                            <View style={styles.eventMeta}>
+                              <Text style={[type.micro, { color: colors.accentInk, textTransform: 'uppercase' }]}>
+                                {row.event_date}
+                                {row.start_time ? ` · ${row.start_time}` : ''}
+                              </Text>
+                              {!row.published ? (
+                                <View style={[styles.draftPill, { backgroundColor: colors.hotSoft }]}>
+                                  <Text style={[type.micro, { color: colors.hot }]}>DRAFT</Text>
+                                </View>
+                              ) : null}
+                            </View>
+                            <Text style={[type.bodyStrong, { color: colors.ink }]}>{row.title}</Text>
+                            <Text style={[type.caption, { color: colors.inkSoft }]}>
+                              {[row.venue_name, row.city].filter(Boolean).join(' · ')}
+                            </Text>
+                          </View>
+                          {canEdit ? (
+                            <View style={styles.itemActions}>
+                              <Pressable onPress={() => handleEdit(row)} hitSlop={6}>
+                                <Text style={[type.caption, { color: colors.accentInk, fontFamily: font.bold }]}>
+                                  Edit
+                                </Text>
+                              </Pressable>
+                              <Pressable onPress={() => void handleDelete(row)} hitSlop={6}>
+                                <Text style={[type.caption, { color: colors.hot, fontFamily: font.bold }]}>
+                                  Delete
+                                </Text>
+                              </Pressable>
+                            </View>
+                          ) : null}
+                        </View>
+                      );
+                    })
+                  )}
+                </View>
+
+                {auth.isCoordinator ? (
+                  <View
+                    style={[
+                      styles.card,
+                      shadow.card,
+                      { backgroundColor: colors.card, borderColor: colors.rule },
+                    ]}
+                  >
+                    <Text style={[type.title, { color: colors.ink }]}>
+                      Admin & Coordinator Roster ({members.length})
+                    </Text>
+                    <Text style={[type.caption, { color: colors.inkSoft }]}>
+                      Coordinators can edit any event and change admin roles.
+                    </Text>
+                    {members.map((m) => (
+                      <View key={m.user_id} style={[styles.eventItem, { borderColor: colors.rule }]}>
+                        <View style={{ flex: 1 }}>
+                          <Text style={[type.bodyStrong, { color: colors.ink }]}>
+                            {m.display_name || m.email}
+                          </Text>
+                          <Text style={[type.caption, { color: colors.inkSoft }]}>
+                            {m.email} · {m.role}
+                          </Text>
+                        </View>
+                        {m.user_id !== auth.user?.id ? (
+                          <Pressable
+                            onPress={() => void toggleMemberRole(m)}
+                            style={[styles.secondaryBtn, { borderColor: colors.ruleStrong }]}
+                          >
+                            <Text style={[type.caption, { color: colors.ink, fontFamily: font.bold }]}>
+                              Make {m.role === 'coordinator' ? 'Admin' : 'Coordinator'}
+                            </Text>
+                          </Pressable>
+                        ) : null}
+                      </View>
+                    ))}
+                  </View>
+                ) : null}
+              </View>
+            </View>
+          </View>
+        )}
+      </ScreenColumn>
+    </ScrollView>
+  );
+}
+
+const styles = StyleSheet.create({
+  content: { paddingBottom: space.xxl + 24 },
+  body: { paddingHorizontal: space.md, paddingTop: space.lg },
+  center: { padding: space.xxl, alignItems: 'center' },
+  workspace: { gap: space.lg },
+  roleBar: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: space.md,
+    borderRadius: radius.xl,
+    borderWidth: 1,
+    paddingVertical: space.md,
+    paddingHorizontal: space.lg,
+  },
+  roleInfo: { flexDirection: 'row', alignItems: 'center', gap: space.sm + 2, flex: 1 },
+  roleBadge: {
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: radius.pill,
+  },
+  columns: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: space.lg,
+  },
+  formCol: { flex: 1.2 },
+  listCol: { flex: 1, gap: space.lg },
+  card: {
+    borderRadius: radius.xl,
+    borderWidth: 1,
+    padding: space.lg,
+    gap: space.md,
+  },
+  cardHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: space.sm,
+  },
+  field: { gap: 5 },
+  label: { textTransform: 'uppercase' },
+  input: {
+    borderWidth: 1,
+    borderRadius: radius.md,
+    paddingHorizontal: space.md,
+    paddingVertical: 10,
+  },
+  textArea: {
+    minHeight: 82,
+    textAlignVertical: 'top',
+  },
+  twoCol: {
+    flexDirection: 'row',
+    gap: space.md,
+    alignItems: 'flex-end',
+  },
+  switchField: {
+    gap: 8,
+    alignItems: 'center',
+    paddingBottom: 4,
+  },
+  chipWrap: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: space.sm,
+  },
+  chip: {
+    paddingHorizontal: space.md,
+    paddingVertical: 7,
+    borderRadius: radius.pill,
+    borderWidth: 1,
+  },
+  chipText: {
+    fontFamily: font.bold,
+    fontSize: 12.5,
+  },
+  publishRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.md,
+    paddingTop: space.xs,
+  },
+  rowButtons: {
+    flexDirection: 'row',
+    gap: space.sm,
+    flexWrap: 'wrap',
+  },
+  secondaryBtn: {
+    paddingHorizontal: space.md,
+    paddingVertical: 8,
+    borderRadius: radius.pill,
+    borderWidth: 1,
+  },
+  primaryWrap: {
+    borderRadius: radius.lg,
+    overflow: 'hidden',
+    marginTop: space.xs,
+  },
+  primary: {
+    paddingVertical: space.md + 2,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  banner: {
+    borderRadius: radius.md,
+    paddingVertical: space.sm + 2,
+    paddingHorizontal: space.md,
+  },
+  codeBox: {
+    borderRadius: radius.md,
+    borderWidth: 1,
+    padding: space.md,
+  },
+  flyerPreview: {
+    width: '100%',
+    height: 170,
+    borderRadius: radius.md,
+    marginTop: space.sm,
+  },
+  eventItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.md,
+    paddingTop: space.md,
+    borderTopWidth: StyleSheet.hairlineWidth,
+  },
+  eventMeta: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.sm,
+  },
+  draftPill: {
+    paddingHorizontal: 7,
+    paddingVertical: 2,
+    borderRadius: radius.pill,
+  },
+  itemActions: {
+    flexDirection: 'row',
+    gap: space.md,
+  },
+});

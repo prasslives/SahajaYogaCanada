@@ -164,8 +164,8 @@ export function EventRow({
         />
       ) : null}
 
-      {/* Artwork thumbnail for Cabella Pujas, lunar orb for Moon days, or tinted glyph */}
-      {isPuja && event.imageUrl ? (
+      {/* Artwork thumbnail for Pujas or local events with flyers, lunar orb for Moon days, or tinted glyph */}
+      {event.imageUrl ? (
         <View style={[styles.artworkWrap, { backgroundColor: soft }]}>
           <Image
             source={{ uri: event.imageUrl }}

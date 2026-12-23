@@ -14,6 +14,8 @@ import {
 } from '@expo-google-fonts/manrope';
 import { PreferencesProvider } from '../src/state/preferences';
 import { FilterProvider } from '../src/state/filters';
+import { AuthProvider } from '../src/state/auth';
+import { CommunityEventsProvider } from '../src/state/community-events';
 import { useTheme } from '../src/theme/useTheme';
 import { font } from '../src/theme/tokens';
 
@@ -37,6 +39,7 @@ function RootNavigator() {
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="day/[date]" options={{ headerShown: false, presentation: 'card' }} />
         <Stack.Screen name="setup" options={{ headerShown: false }} />
+        <Stack.Screen name="admin" options={{ headerShown: false }} />
       </Stack>
     </>
   );
@@ -61,9 +64,13 @@ export default function RootLayout() {
   return (
     <SafeAreaProvider>
       <PreferencesProvider>
-        <FilterProvider>
-          <RootNavigator />
-        </FilterProvider>
+        <AuthProvider>
+          <CommunityEventsProvider>
+            <FilterProvider>
+              <RootNavigator />
+            </FilterProvider>
+          </CommunityEventsProvider>
+        </AuthProvider>
       </PreferencesProvider>
     </SafeAreaProvider>
   );

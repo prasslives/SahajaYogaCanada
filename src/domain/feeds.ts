@@ -7,7 +7,7 @@
  */
 import type { EventCategory, FeedId } from './types';
 
-export type FeedGroupId = 'sahaja' | 'festivals' | 'sky';
+export type FeedGroupId = 'sahaja' | 'ontario' | 'festivals' | 'sky';
 
 export interface Feed {
   id: FeedId;
@@ -30,6 +30,11 @@ export const FEED_GROUPS: FeedGroup[] = [
     id: 'sahaja',
     title: 'Sahaja Yoga',
     caption: 'The puja year. Left on unless you turn it off.',
+  },
+  {
+    id: 'ontario',
+    title: 'Ontario local events',
+    caption: 'Public programs, seminars, workshops and collective announcements added by admins.',
   },
   {
     id: 'festivals',
@@ -58,6 +63,39 @@ export const FEEDS: Feed[] = [
     title: 'Canadian pujas',
     detail: 'Sankranti and Christmas Puja, observed here but not published by Cabella.',
     category: 'puja',
+    defaultOn: true,
+  },
+
+  {
+    id: 'ontario-public',
+    group: 'ontario',
+    title: 'Public programs',
+    detail: 'Self-realization events and outreach programs across Ontario.',
+    category: 'public_program',
+    defaultOn: true,
+  },
+  {
+    id: 'ontario-seminars',
+    group: 'ontario',
+    title: 'Seminars',
+    detail: 'Collective seminars and retreats.',
+    category: 'seminar',
+    defaultOn: true,
+  },
+  {
+    id: 'ontario-workshops',
+    group: 'ontario',
+    title: 'Workshops',
+    detail: 'Meditation workshops and special sessions.',
+    category: 'workshop',
+    defaultOn: true,
+  },
+  {
+    id: 'ontario-other',
+    group: 'ontario',
+    title: 'Other collective events',
+    detail: 'Community announcements and special gatherings.',
+    category: 'other',
     defaultOn: true,
   },
 
@@ -105,16 +143,16 @@ export const FEEDS: Feed[] = [
   {
     id: 'moon-phases',
     group: 'sky',
-    title: 'Full and new moon',
-    detail: 'Purnima and Amavasya. Around two a month.',
+    title: 'Full & new moon (Purnima / Amavasya)',
+    detail: 'Full and no moon with exact start & peak timings in your local timezone.',
     category: 'astronomical',
     defaultOn: false,
   },
   {
     id: 'moon-tithis',
     group: 'sky',
-    title: 'Saptami and Navami',
-    detail: 'The minor tithis. Around four a month, and the bulk of the calendar.',
+    title: '7th & 9th moon days (Saptami & Navami)',
+    detail: 'Shukla and Krishna Saptami (7th) & Navami (9th). Around four a month.',
     category: 'astronomical',
     defaultOn: false,
   },
