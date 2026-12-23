@@ -8,11 +8,10 @@ import {
   MastheadBack,
   MastheadThemeToggle,
 } from '../src/components/Masthead';
-import { ScreenColumn } from '../src/components/ScreenShell';
-import { TogglePill } from '../src/components/TogglePill';
+import { AppBackdrop, ScreenColumn } from '../src/components/ScreenShell';
 import { CategoryGlyph } from '../src/components/Glyph';
+import { Chevron } from '../src/components/Chevron';
 import {
-  DEFAULT_FEED_IDS,
   FEEDS,
   FEED_GROUPS,
   feedsInGroup,
@@ -21,7 +20,6 @@ import {
 import type { FeedId } from '../src/domain/types';
 import { usePreferences, type ThemeChoice } from '../src/state/preferences';
 import { useAuth } from '../src/state/auth';
-import { Chevron } from '../src/components/Chevron';
 import { PANCHANG_LOCATIONS } from '../src/lib/panchang';
 import { useCalendarData } from '../src/data/events';
 import { useTheme, useCategoryColor, useCategorySoft } from '../src/theme/useTheme';
@@ -41,8 +39,8 @@ const PRESETS: { id: string; label: string; feeds: FeedId[] }[] = [
 ];
 
 const APPEARANCE_OPTIONS: { id: ThemeChoice; label: string }[] = [
-  { id: 'light', label: 'Sunlit Pearl' },
-  { id: 'dark', label: 'Sacred Midnight' },
+  { id: 'light', label: 'Lotus Silk' },
+  { id: 'dark', label: 'Midnight' },
   { id: 'system', label: 'Auto' },
 ];
 
@@ -102,142 +100,110 @@ export default function SetupScreen() {
   };
 
   return (
-    <View style={{ flex: 1, backgroundColor: colors.paper }}>
+    <AppBackdrop>
       <ScrollView
-        contentContainerStyle={{ paddingBottom: insets.bottom + 112 }}
+        contentContainerStyle={{ paddingBottom: insets.bottom + 94 }}
         showsVerticalScrollIndicator={false}
       >
         <Masthead
           date={today}
-          eyebrow={configured ? 'Calendar settings' : 'Welcome'}
+          eyebrow={configured ? 'Calendar Settings' : 'Welcome'}
           title="Personalise"
-          meta="Choose your theme, pujas, festivals, and sky events."
+          meta={`${total} entries/yr · ${location.name} · ${enabled.size}/${FEEDS.length} feeds`}
           leading={configured ? <MastheadBack onPress={goBackOrHome} /> : undefined}
           action={<MastheadThemeToggle />}
-          height={186}
         />
 
         <ScreenColumn style={styles.body}>
-          {/* Global Panchang Location & Timezone */}
+          {/* Compact Top Controls Card: City + Theme + Quick Presets */}
           <View
             style={[
-              styles.summaryCard,
+              styles.topCard,
               shadow.card,
               { backgroundColor: colors.card, borderColor: colors.rule },
             ]}
           >
-            <View style={styles.locHead}>
-              <Text style={[type.micro, { color: colors.accentInk, textTransform: 'uppercase' }]}>
-                Calendar Location · {location.name}
-              </Text>
-              <Text style={[type.caption, { color: colors.inkSoft }]}>
-                Applies globally to all festivals, moon days, and Full/New Moon timings ({location.region}).
-              </Text>
-            </View>
-            <View style={styles.locGrid}>
-              {PANCHANG_LOCATIONS.map((loc) => {
-                const selected = loc.id === locationId;
-                return (
-                  <Pressable
-                    key={loc.id}
-                    onPress={() => setLocationId(loc.id)}
-                    accessibilityRole="button"
-                    accessibilityState={{ selected }}
-                    style={({ pressed }) => [
-                      styles.locChip,
-                      {
-                        backgroundColor: selected ? colors.ink : colors.paperSunken,
-                        borderColor: selected ? colors.ink : colors.rule,
-                      },
-                      pressed && { opacity: 0.8 },
-                    ]}
-                  >
-                    <Text
-                      style={[
-                        styles.locChipTitle,
-                        { color: selected ? colors.paper : colors.ink },
-                      ]}
-                    >
-                      {loc.name}
-                    </Text>
-                    <Text
-                      style={[
-                        styles.locChipSub,
-                        { color: selected ? 'rgba(255,255,255,0.72)' : colors.inkFaint },
-                      ]}
-                      numberOfLines={1}
-                    >
-                      {loc.region.split('·')[1]?.trim() ?? loc.region}
-                    </Text>
-                  </Pressable>
-                );
-              })}
-            </View>
-          </View>
-
-          {/* Appearance selector */}
-          <View
-            style={[
-              styles.summaryCard,
-              shadow.card,
-              { backgroundColor: colors.card, borderColor: colors.rule },
-            ]}
-          >
-            <Text style={[type.micro, { color: colors.accentInk, textTransform: 'uppercase' }]}>
-              Appearance
-            </Text>
-            <View style={[styles.themeTrack, { backgroundColor: colors.paperSunken }]}>
-              {APPEARANCE_OPTIONS.map((opt) => {
-                const active = themeChoice === opt.id;
-                return (
-                  <Pressable
-                    key={opt.id}
-                    onPress={() => setThemeChoice(opt.id)}
-                    style={[
-                      styles.themeOption,
-                      active && [shadow.subtle, { backgroundColor: colors.card }],
-                    ]}
-                  >
-                    <Text
-                      style={[
-                        styles.themeOptionText,
-                        { color: active ? colors.ink : colors.inkSoft },
-                      ]}
-                    >
-                      {opt.label}
-                    </Text>
-                  </Pressable>
-                );
-              })}
-            </View>
-          </View>
-
-          {/* Live tally + quick presets */}
-          <View
-            style={[
-              styles.summaryCard,
-              shadow.card,
-              { backgroundColor: colors.card, borderColor: colors.rule },
-            ]}
-          >
-            <View style={styles.tallyRow}>
-              <LinearGradient
-                colors={[colors.pujaGradStart, colors.pujaGradEnd]}
-                style={styles.tallyBadge}
+            {/* Global City Horizontal Strip */}
+            <View style={styles.compactSection}>
+              <View style={styles.sectionLabelRow}>
+                <Text style={[type.micro, { color: colors.accentInk, textTransform: 'uppercase' }]}>
+                  Location · {location.name}
+                </Text>
+                <Text style={[type.caption, { color: colors.inkFaint, fontSize: 11 }]}>
+                  Festivals, moon & eclipses
+                </Text>
+              </View>
+              <ScrollView
+                horizontal
+                showsHorizontalScrollIndicator={false}
+                contentContainerStyle={styles.hStrip}
               >
-                <Text style={styles.tallyNum}>{total}</Text>
-              </LinearGradient>
-              <View style={styles.tallyCopy}>
-                <Text style={[type.bodyStrong, { color: colors.ink }]}>
-                  {total === 1 ? '1 upcoming entry' : `${total} upcoming entries`}
-                </Text>
-                <Text style={[type.caption, { color: colors.inkSoft }]}>
-                  Over the next 12 months · {enabled.size} of {FEEDS.length} feeds active
-                </Text>
+                {PANCHANG_LOCATIONS.map((loc) => {
+                  const selected = loc.id === locationId;
+                  return (
+                    <Pressable
+                      key={loc.id}
+                      onPress={() => setLocationId(loc.id)}
+                      style={({ pressed }) => [
+                        styles.cityPill,
+                        {
+                          backgroundColor: selected ? colors.hot : colors.paperSunken,
+                          borderColor: selected ? colors.hot : colors.rule,
+                        },
+                        pressed && { opacity: 0.78 },
+                      ]}
+                    >
+                      <Text
+                        style={[
+                          styles.cityPillText,
+                          { color: selected ? '#FFFDF9' : colors.inkSoft },
+                        ]}
+                      >
+                        {loc.name}
+                      </Text>
+                    </Pressable>
+                  );
+                })}
+              </ScrollView>
+            </View>
+
+            <View style={[styles.divider, { backgroundColor: colors.rule }]} />
+
+            {/* Appearance 3-way pill */}
+            <View style={styles.compactRow}>
+              <Text style={[type.micro, { color: colors.accentInk, textTransform: 'uppercase' }]}>
+                Theme
+              </Text>
+              <View style={[styles.themeTrack, { backgroundColor: colors.paperSunken }]}>
+                {APPEARANCE_OPTIONS.map((opt) => {
+                  const active = themeChoice === opt.id;
+                  return (
+                    <Pressable
+                      key={opt.id}
+                      onPress={() => setThemeChoice(opt.id)}
+                      style={[
+                        styles.themeOption,
+                        active && [shadow.subtle, { backgroundColor: colors.card }],
+                      ]}
+                    >
+                      <Text
+                        style={[
+                          styles.themeOptionText,
+                          { color: active ? colors.ink : colors.inkSoft },
+                        ]}
+                      >
+                        {opt.label}
+                      </Text>
+                    </Pressable>
+                  );
+                })}
               </View>
             </View>
 
-            <View style={[styles.presetRow, { borderTopColor: colors.rule }]}>
+            <View style={[styles.divider, { backgroundColor: colors.rule }]} />
+
+            {/* Quick Presets */}
+            <View style={styles.presetRow}>
               {PRESETS.map((preset) => {
                 const selected = activePreset === preset.id;
                 return (
@@ -249,8 +215,8 @@ export default function SetupScreen() {
                     style={({ pressed }) => [
                       styles.presetChip,
                       {
-                        backgroundColor: selected ? colors.ink : colors.paperSunken,
-                        borderColor: selected ? colors.ink : colors.rule,
+                        backgroundColor: selected ? colors.accentSoft : colors.paperSunken,
+                        borderColor: selected ? `${colors.accent}70` : colors.rule,
                       },
                       pressed && { opacity: 0.78 },
                     ]}
@@ -258,7 +224,7 @@ export default function SetupScreen() {
                     <Text
                       style={[
                         styles.presetLabel,
-                        { color: selected ? colors.paper : colors.inkSoft },
+                        { color: selected ? colors.accentInk : colors.inkSoft },
                       ]}
                     >
                       {preset.label}
@@ -269,58 +235,56 @@ export default function SetupScreen() {
             </View>
           </View>
 
-          {FEED_GROUPS.map((group) => (
-            <View key={group.id} style={styles.group}>
-              <View style={styles.groupHead}>
+          {/* Compact 2-Column Colorful Tile Grid for Feeds */}
+          {FEED_GROUPS.map((group) => {
+            const feeds = feedsInGroup(group.id);
+            const singleWide = feeds.length === 1;
+            return (
+              <View key={group.id} style={styles.group}>
                 <Text style={[type.micro, styles.groupTitle, { color: colors.accentInk }]}>
                   {group.title}
                 </Text>
-                <Text style={[type.caption, { color: colors.inkSoft }]}>{group.caption}</Text>
+                <View style={styles.tileGrid}>
+                  {feeds.map((feed) => (
+                    <FeedTile
+                      key={feed.id}
+                      feed={feed}
+                      on={isOn(feed.id)}
+                      count={countsByFeed.get(feed.id) ?? 0}
+                      onToggle={() => toggle(feed.id)}
+                      fullWidth={singleWide}
+                    />
+                  ))}
+                </View>
               </View>
+            );
+          })}
 
-              <View
-                style={[
-                  styles.card,
-                  shadow.card,
-                  { backgroundColor: colors.card, borderColor: colors.rule },
-                ]}
-              >
-                {feedsInGroup(group.id).map((feed, index) => (
-                  <FeedSwitch
-                    key={feed.id}
-                    feed={feed}
-                    on={isOn(feed.id)}
-                    count={countsByFeed.get(feed.id) ?? 0}
-                    onToggle={() => toggle(feed.id)}
-                    first={index === 0}
-                  />
-                ))}
-              </View>
-            </View>
-          ))}
-
-          {/* Admin & Coordinator Portal entry */}
+          {/* Compact Ontario Council Admin Portal button */}
           <Pressable
             onPress={() => router.push('/admin')}
             accessibilityRole="button"
             style={({ pressed }) => [
               styles.adminCard,
-              shadow.card,
+              shadow.subtle,
               { backgroundColor: colors.card, borderColor: colors.rule },
               pressed && { backgroundColor: colors.cardSunken },
             ]}
           >
-            <View style={{ flex: 1, gap: 2 }}>
-              <Text style={[type.micro, { color: colors.accentInk, textTransform: 'uppercase' }]}>
-                Ontario Council
-              </Text>
+            <LinearGradient
+              colors={[colors.upNextGradStart, colors.upNextGradEnd]}
+              style={styles.adminIcon}
+            >
+              <Text style={styles.adminIconText}>★</Text>
+            </LinearGradient>
+            <View style={{ flex: 1 }}>
               <Text style={[type.bodyStrong, { color: colors.ink }]}>
                 Admin & Coordinator Portal
               </Text>
-              <Text style={[type.caption, { color: colors.inkSoft }]}>
+              <Text style={[type.caption, { color: colors.inkSoft }]} numberOfLines={1}>
                 {auth.isAdmin
-                  ? `Signed in as ${auth.role} (${auth.displayName || auth.user?.email})`
-                  : 'Add or edit Ontario public programs, seminars, workshops & flyers'}
+                  ? `Signed in as ${auth.role}`
+                  : 'Publish local Ontario events & flyers'}
               </Text>
             </View>
             <Chevron direction="right" color={colors.inkFaint} size={8} weight={2} />
@@ -328,11 +292,12 @@ export default function SetupScreen() {
         </ScreenColumn>
       </ScrollView>
 
+      {/* Compact Sticky CTA Bar */}
       <View
         style={[
           styles.footer,
           {
-            paddingBottom: Math.max(insets.bottom, space.md),
+            paddingBottom: Math.max(insets.bottom, space.sm + 4),
             backgroundColor: colors.dockBg,
             borderTopColor: colors.rule,
           },
@@ -351,34 +316,34 @@ export default function SetupScreen() {
             <LinearGradient
               colors={[colors.pujaGradStart, colors.pujaGradEnd]}
               start={{ x: 0, y: 0 }}
-              end={{ x: 1, y: 1 }}
+              end={{ x: 1, y: 0 }}
               style={styles.primary}
             >
-              <Text style={[type.bodyStrong, styles.primaryText]}>
-                {configured ? 'Save calendar' : 'Open my calendar'}
+              <Text style={styles.primaryText}>
+                {configured ? `Save Calendar (${total} entries/yr)` : 'Open My Calendar'}
               </Text>
             </LinearGradient>
           </Pressable>
         </ScreenColumn>
       </View>
-    </View>
+    </AppBackdrop>
   );
 }
 
-function FeedSwitch({
+function FeedTile({
   feed,
   on,
   count,
   onToggle,
-  first,
+  fullWidth,
 }: {
   feed: Feed;
   on: boolean;
   count: number;
   onToggle: () => void;
-  first: boolean;
+  fullWidth?: boolean;
 }) {
-  const { colors } = useTheme();
+  const { colors, shadow } = useTheme();
   const colorFor = useCategoryColor();
   const softFor = useCategorySoft();
   const accent = colorFor(feed.category);
@@ -391,54 +356,59 @@ function FeedSwitch({
       accessibilityState={{ checked: on }}
       accessibilityLabel={feed.title}
       style={({ pressed }) => [
-        styles.row,
-        !first && { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.rule },
-        pressed && { backgroundColor: colors.cardSunken },
+        styles.tile,
+        fullWidth ? styles.tileFull : styles.tileHalf,
+        on && shadow.subtle,
+        {
+          backgroundColor: on ? soft : colors.card,
+          borderColor: on ? `${accent}70` : colors.rule,
+          opacity: pressed ? 0.8 : 1,
+        },
       ]}
     >
-      <View
-        style={[
-          styles.rowMedallion,
-          { backgroundColor: on ? soft : colors.paperSunken },
-        ]}
-      >
-        <CategoryGlyph
-          category={feed.category}
-          color={on ? accent : colors.inkFaint}
-          size={15}
-        />
-      </View>
-
-      <View style={styles.rowBody}>
-        <View style={styles.rowTitleLine}>
-          <Text style={[type.bodyStrong, { color: colors.ink }]}>{feed.title}</Text>
-          {count > 0 ? (
-            <View
-              style={[
-                styles.countPill,
-                { backgroundColor: on ? soft : colors.paperSunken },
-              ]}
-            >
-              <Text
-                style={[
-                  styles.countText,
-                  { color: on ? accent : colors.inkFaint },
-                ]}
-              >
-                {count}/yr
-              </Text>
-            </View>
-          ) : null}
+      <View style={styles.tileTop}>
+        <View
+          style={[
+            styles.tileIcon,
+            { backgroundColor: on ? accent : colors.paperSunken },
+          ]}
+        >
+          <CategoryGlyph
+            category={feed.category}
+            color={on ? '#FFFDF9' : colors.inkFaint}
+            size={14}
+          />
         </View>
-        <Text style={[type.caption, { color: colors.inkSoft }]}>{feed.detail}</Text>
+
+        <View style={styles.tileTopRight}>
+          {count > 0 ? (
+            <Text style={[styles.tileCount, { color: on ? accent : colors.inkFaint }]}>
+              {count}/yr
+            </Text>
+          ) : null}
+          <View
+            style={[
+              styles.checkRing,
+              {
+                backgroundColor: on ? accent : 'transparent',
+                borderColor: on ? accent : colors.ruleStrong,
+              },
+            ]}
+          >
+            {on ? <View style={styles.checkDot} /> : null}
+          </View>
+        </View>
       </View>
 
-      <TogglePill
-        value={on}
-        onToggle={onToggle}
-        activeColor={accent}
-        accessibilityLabel={feed.title}
-      />
+      <Text
+        style={[
+          styles.tileTitle,
+          { color: on ? colors.ink : colors.inkSoft },
+        ]}
+        numberOfLines={2}
+      >
+        {feed.title}
+      </Text>
     </Pressable>
   );
 }
@@ -446,128 +416,139 @@ function FeedSwitch({
 const styles = StyleSheet.create({
   body: {
     paddingHorizontal: space.md,
-    paddingTop: space.lg,
-    gap: space.lg,
+    paddingTop: space.md,
+    gap: space.md,
   },
-  summaryCard: {
+  topCard: {
     borderRadius: radius.xl,
     borderWidth: 1,
-    padding: space.md + 2,
+    padding: space.md,
+    gap: space.sm + 2,
+  },
+  compactSection: { gap: 6 },
+  sectionLabelRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  hStrip: { gap: 6 },
+  cityPill: {
+    paddingHorizontal: 11,
+    paddingVertical: 6,
+    borderRadius: radius.pill,
+    borderWidth: 1,
+  },
+  cityPillText: { fontFamily: font.bold, fontSize: 12 },
+  divider: { height: StyleSheet.hairlineWidth },
+  compactRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
     gap: space.md,
   },
   themeTrack: {
+    flex: 1,
     flexDirection: 'row',
-    borderRadius: radius.lg,
-    padding: 4,
-    gap: 4,
+    borderRadius: radius.pill,
+    padding: 3,
+    gap: 2,
   },
   themeOption: {
     flex: 1,
     alignItems: 'center',
-    paddingVertical: 9,
-    borderRadius: radius.md,
+    paddingVertical: 6,
+    borderRadius: radius.pill,
   },
-  themeOptionText: {
-    fontFamily: font.bold,
-    fontSize: 12.5,
-  },
-  locHead: { gap: 3 },
-  locGrid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: space.sm,
-  },
-  locChip: {
-    paddingHorizontal: space.md,
-    paddingVertical: 8,
-    borderRadius: radius.md,
-    borderWidth: 1,
-    minWidth: 104,
-    gap: 1,
-  },
-  locChipTitle: {
-    fontFamily: font.bold,
-    fontSize: 13,
-  },
-  locChipSub: {
-    fontFamily: font.medium,
-    fontSize: 10.5,
-  },
-  tallyRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: space.md,
-  },
-  tallyBadge: {
-    minWidth: 54,
-    height: 48,
-    paddingHorizontal: space.sm,
-    borderRadius: radius.md,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  tallyNum: {
-    fontFamily: font.extrabold,
-    fontSize: 22,
-    letterSpacing: -0.6,
-    color: '#FFFBF5',
-  },
-  tallyCopy: { flex: 1, gap: 2 },
+  themeOptionText: { fontFamily: font.bold, fontSize: 11.5 },
   presetRow: {
     flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: space.sm,
-    paddingTop: space.md,
-    borderTopWidth: StyleSheet.hairlineWidth,
+    gap: 6,
   },
   presetChip: {
-    paddingHorizontal: space.md,
+    flex: 1,
+    alignItems: 'center',
     paddingVertical: 7,
     borderRadius: radius.pill,
     borderWidth: 1,
   },
-  presetLabel: {
-    fontFamily: font.semibold,
-    fontSize: 12.5,
+  presetLabel: { fontFamily: font.bold, fontSize: 11.5 },
+  group: { gap: 6 },
+  groupTitle: { textTransform: 'uppercase', paddingLeft: 4 },
+  tileGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: space.sm,
   },
-  group: { gap: space.sm },
-  groupHead: { paddingHorizontal: 4, gap: 2 },
-  groupTitle: { textTransform: 'uppercase' },
-  card: {
-    borderRadius: radius.xl,
-    borderWidth: 1,
-    overflow: 'hidden',
+  tile: {
+    borderRadius: radius.lg,
+    borderWidth: 1.2,
+    padding: space.md,
+    gap: space.sm,
   },
-  row: {
+  tileHalf: {
+    width: '48.6%',
+  },
+  tileFull: {
+    width: '100%',
+  },
+  tileTop: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: space.md,
-    paddingVertical: space.md + 2,
-    paddingHorizontal: space.md + 2,
+    justifyContent: 'space-between',
+    gap: 6,
   },
-  rowMedallion: {
-    width: 36,
-    height: 36,
-    borderRadius: radius.md,
+  tileIcon: {
+    width: 30,
+    height: 30,
+    borderRadius: radius.sm,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  rowBody: { flex: 1, gap: 3 },
-  rowTitleLine: {
+  tileTopRight: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: space.sm,
-    flexWrap: 'wrap',
+    gap: 6,
   },
-  countPill: {
-    paddingHorizontal: 7,
-    paddingVertical: 2,
-    borderRadius: radius.pill,
+  tileCount: {
+    fontFamily: font.extrabold,
+    fontSize: 11,
   },
-  countText: {
+  checkRing: {
+    width: 18,
+    height: 18,
+    borderRadius: 9,
+    borderWidth: 1.5,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  checkDot: {
+    width: 7,
+    height: 7,
+    borderRadius: 4,
+    backgroundColor: '#FFFDF9',
+  },
+  tileTitle: {
     fontFamily: font.bold,
-    fontSize: 10.5,
-    letterSpacing: 0.2,
+    fontSize: 13,
+    lineHeight: 17,
+  },
+  adminCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.md,
+    borderRadius: radius.lg,
+    borderWidth: 1,
+    padding: space.md,
+  },
+  adminIcon: {
+    width: 36,
+    height: 36,
+    borderRadius: radius.sm + 2,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  adminIconText: {
+    color: '#FBC252',
+    fontSize: 16,
   },
   footer: {
     position: 'absolute',
@@ -575,30 +556,19 @@ const styles = StyleSheet.create({
     right: 0,
     bottom: 0,
     paddingHorizontal: space.md,
-    paddingTop: space.md,
+    paddingTop: space.sm + 2,
     borderTopWidth: StyleSheet.hairlineWidth,
   },
-  primaryWrap: {
-    borderRadius: radius.lg,
-    overflow: 'hidden',
-  },
+  primaryWrap: { borderRadius: radius.lg, overflow: 'hidden' },
   primary: {
-    paddingVertical: space.md + 4,
+    paddingVertical: 14,
     alignItems: 'center',
     justifyContent: 'center',
   },
   primaryText: {
     fontFamily: font.bold,
-    fontSize: 15.5,
+    fontSize: 15,
     letterSpacing: -0.1,
-    color: '#FFFBF5',
-  },
-  adminCard: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: space.md,
-    borderRadius: radius.xl,
-    borderWidth: 1,
-    padding: space.lg,
+    color: '#FFFDF9',
   },
 });

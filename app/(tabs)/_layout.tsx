@@ -1,6 +1,7 @@
 import { useEffect, type ComponentProps } from 'react';
 import { View, Text, Pressable, StyleSheet } from 'react-native';
 import { Tabs, useRouter } from 'expo-router';
+import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { TabIcon, type TabIconName } from '../../src/components/TabIcon';
 import { usePreferences } from '../../src/state/preferences';
@@ -23,7 +24,7 @@ function FloatingDock({ state }: DockProps) {
   return (
     <View
       pointerEvents="box-none"
-      style={[styles.dockHost, { paddingBottom: Math.max(insets.bottom, space.md) }]}
+      style={[styles.dockHost, { paddingBottom: Math.max(insets.bottom, space.sm + 4) }]}
     >
       <View
         style={[
@@ -44,29 +45,49 @@ function FloatingDock({ state }: DockProps) {
             if (!focused) router.navigate(meta.href);
           };
 
-          const tint = focused ? colors.accent : colors.inkFaint;
+          if (focused) {
+            return (
+              <Pressable
+                key={route.key}
+                onPress={onPress}
+                accessibilityRole="tab"
+                accessibilityState={{ selected: true }}
+                accessibilityLabel={meta.label}
+                style={styles.tabWrap}
+              >
+                <LinearGradient
+                  colors={[colors.pujaGradStart, colors.pujaGradEnd]}
+                  start={{ x: 0, y: 0 }}
+                  end={{ x: 1, y: 0 }}
+                  style={styles.tabActive}
+                >
+                  <TabIcon name={meta.icon} color="#FFFDF9" focused />
+                  <Text style={[styles.tabLabel, { color: '#FFFDF9', fontFamily: font.bold }]}>
+                    {meta.label}
+                  </Text>
+                </LinearGradient>
+              </Pressable>
+            );
+          }
 
           return (
             <Pressable
               key={route.key}
               onPress={onPress}
               accessibilityRole="tab"
-              accessibilityState={{ selected: focused }}
+              accessibilityState={{ selected: false }}
               accessibilityLabel={meta.label}
               style={({ pressed }) => [
-                styles.tabButton,
-                focused && { backgroundColor: colors.accentSoft },
-                pressed && { opacity: 0.78 },
+                styles.tabWrap,
+                styles.tabInactive,
+                pressed && { opacity: 0.72 },
               ]}
             >
-              <TabIcon name={meta.icon} color={tint} focused={focused} />
+              <TabIcon name={meta.icon} color={colors.inkSoft} focused={false} />
               <Text
                 style={[
                   styles.tabLabel,
-                  {
-                    color: focused ? colors.accentInk : colors.inkFaint,
-                    fontFamily: focused ? font.bold : font.semibold,
-                  },
+                  { color: colors.inkSoft, fontFamily: font.semibold },
                 ]}
               >
                 {meta.label}
@@ -117,25 +138,36 @@ const styles = StyleSheet.create({
   dock: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
-    padding: 6,
+    gap: 4,
+    padding: 5,
     borderRadius: radius.pill,
     borderWidth: 1,
     width: '100%',
-    maxWidth: 336,
+    maxWidth: 320,
   },
-  tabButton: {
+  tabWrap: {
     flex: 1,
+    borderRadius: radius.pill,
+    overflow: 'hidden',
+  },
+  tabActive: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 7,
-    paddingVertical: 11,
-    paddingHorizontal: space.md,
-    borderRadius: radius.pill,
+    gap: 6,
+    paddingVertical: 10,
+    paddingHorizontal: space.sm + 2,
+  },
+  tabInactive: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+    paddingVertical: 10,
+    paddingHorizontal: space.sm + 2,
   },
   tabLabel: {
-    fontSize: 12.5,
+    fontSize: 12,
     letterSpacing: -0.1,
   },
 });

@@ -1,7 +1,7 @@
 import { ScrollView, Pressable, Text, View, StyleSheet } from 'react-native';
 import { useFilters } from '../state/filters';
 import { useTheme, useCategoryColor, useCategorySoft } from '../theme/useTheme';
-import { categoryLabel, radius, space, type } from '../theme/tokens';
+import { categoryLabel, font, radius, space } from '../theme/tokens';
 import { ScreenColumn } from './ScreenShell';
 
 export function CategoryFilter({ wide = false }: { wide?: boolean }) {
@@ -33,25 +33,20 @@ export function CategoryFilter({ wide = false }: { wide?: boolean }) {
                 styles.chip,
                 on && shadow.subtle,
                 {
-                  backgroundColor: on ? colors.ink : colors.card,
-                  borderColor: on ? colors.ink : colors.rule,
-                  opacity: pressed ? 0.78 : 1,
+                  backgroundColor: on ? soft : colors.card,
+                  borderColor: on ? `${accent}66` : colors.rule,
+                  opacity: pressed ? 0.72 : on ? 1 : 0.62,
                 },
               ]}
             >
-              <View
-                style={[
-                  styles.dotWrap,
-                  { backgroundColor: on ? 'rgba(255,255,255,0.16)' : soft },
-                ]}
-              >
-                <View style={[styles.dot, { backgroundColor: accent }]} />
-              </View>
+              <View style={[styles.dot, { backgroundColor: on ? accent : colors.inkFaint }]} />
               <Text
                 style={[
-                  type.caption,
                   styles.label,
-                  { color: on ? colors.paper : colors.inkSoft },
+                  {
+                    color: on ? accent : colors.inkSoft,
+                    fontFamily: on ? font.bold : font.semibold,
+                  },
                 ]}
               >
                 {categoryLabel[category]}
@@ -67,28 +62,20 @@ export function CategoryFilter({ wide = false }: { wide?: boolean }) {
 const styles = StyleSheet.create({
   strip: {
     paddingHorizontal: space.md,
-    gap: space.sm,
-    paddingTop: space.md,
-    paddingBottom: space.xs,
+    gap: 6,
+    paddingTop: space.sm,
+    paddingBottom: 2,
     alignItems: 'center',
   },
   chip: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 7,
-    paddingLeft: 7,
-    paddingRight: space.md + 2,
-    paddingVertical: 7,
+    gap: 6,
+    paddingHorizontal: 11,
+    paddingVertical: 6,
     borderRadius: radius.pill,
     borderWidth: 1,
   },
-  dotWrap: {
-    width: 18,
-    height: 18,
-    borderRadius: radius.pill,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
   dot: { width: 7, height: 7, borderRadius: 4 },
-  label: { letterSpacing: -0.1 },
+  label: { fontSize: 12, letterSpacing: -0.1 },
 });

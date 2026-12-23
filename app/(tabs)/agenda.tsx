@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { View, Text, TextInput, Pressable, SectionList, StyleSheet } from 'react-native';
+import { View, Text, TextInput, Pressable, SectionList, ScrollView, StyleSheet } from 'react-native';
 import { useRouter } from 'expo-router';
 import {
   Masthead,
@@ -9,7 +9,7 @@ import {
 import { CategoryFilter } from '../../src/components/CategoryFilter';
 import { EventRow } from '../../src/components/EventRow';
 import { SectionHead } from '../../src/components/SectionHead';
-import { ScreenColumn } from '../../src/components/ScreenShell';
+import { AppBackdrop, ScreenColumn } from '../../src/components/ScreenShell';
 import { useCalendarData } from '../../src/data/events';
 import { useVisibleEvent } from '../../src/state/filters';
 import { useTheme } from '../../src/theme/useTheme';
@@ -81,7 +81,7 @@ export default function AgendaScreen() {
   }, [allEvents, today, visible, query, yearFilter]);
 
   return (
-    <View style={{ flex: 1, backgroundColor: colors.paper }}>
+    <AppBackdrop>
       <SectionList
         sections={sections}
         keyExtractor={(item) => item.id}
@@ -104,7 +104,6 @@ export default function AgendaScreen() {
             />
             <CategoryFilter />
 
-            {/* Search & Year quick-filter bar */}
             <ScreenColumn style={styles.tools}>
               <View
                 style={[
@@ -113,25 +112,29 @@ export default function AgendaScreen() {
                   { backgroundColor: colors.card, borderColor: colors.rule },
                 ]}
               >
-                <View style={[styles.searchLens, { borderColor: colors.inkFaint }]} />
+                <View style={[styles.searchLens, { borderColor: colors.accent }]} />
                 <TextInput
                   value={query}
                   onChangeText={setQuery}
-                  placeholder="Search pujas, Navaratri, Diwali, Krishna…"
+                  placeholder="Search pujas, Navaratri, Diwali, Barrie…"
                   placeholderTextColor={colors.inkFaint}
                   style={[type.body, styles.searchInput, { color: colors.ink }]}
                   clearButtonMode="while-editing"
                 />
                 {query.length > 0 ? (
                   <Pressable onPress={() => setQuery('')} hitSlop={8}>
-                    <Text style={[type.caption, { color: colors.accentInk, fontFamily: font.bold }]}>
+                    <Text style={[type.caption, { color: colors.hot, fontFamily: font.bold }]}>
                       Clear
                     </Text>
                   </Pressable>
                 ) : null}
               </View>
 
-              <View style={styles.yearRow}>
+              <ScrollView
+                horizontal
+                showsHorizontalScrollIndicator={false}
+                contentContainerStyle={styles.yearRow}
+              >
                 {YEAR_FILTERS.map((item) => {
                   const active = yearFilter === item;
                   return (
@@ -141,8 +144,8 @@ export default function AgendaScreen() {
                       style={({ pressed }) => [
                         styles.yearChip,
                         {
-                          backgroundColor: active ? colors.accentSoft : colors.card,
-                          borderColor: active ? `${colors.accent}48` : colors.rule,
+                          backgroundColor: active ? colors.hot : colors.card,
+                          borderColor: active ? colors.hot : colors.rule,
                         },
                         pressed && { opacity: 0.78 },
                       ]}
@@ -150,7 +153,7 @@ export default function AgendaScreen() {
                       <Text
                         style={[
                           styles.yearChipText,
-                          { color: active ? colors.accentInk : colors.inkSoft },
+                          { color: active ? '#FFFDF9' : colors.inkSoft },
                         ]}
                       >
                         {item === 'upcoming' ? 'Upcoming' : item}
@@ -158,7 +161,7 @@ export default function AgendaScreen() {
                     </Pressable>
                   );
                 })}
-              </View>
+              </ScrollView>
             </ScreenColumn>
           </>
         }
@@ -181,11 +184,11 @@ export default function AgendaScreen() {
                 onPress={() => (query ? setQuery('') : router.push('/setup'))}
                 style={({ pressed }) => [
                   styles.emptyButton,
-                  { backgroundColor: colors.accent },
+                  { backgroundColor: colors.hot },
                   pressed && { opacity: 0.85 },
                 ]}
               >
-                <Text style={[type.bodyStrong, { color: colors.onAccent }]}>
+                <Text style={[type.bodyStrong, { color: '#FFFDF9' }]}>
                   {query ? 'Clear search' : 'Personalise feeds'}
                 </Text>
               </Pressable>
@@ -198,7 +201,7 @@ export default function AgendaScreen() {
             <ScreenColumn style={styles.sectionHeader}>
               {section.monthLabel ? (
                 <View style={styles.monthDivider}>
-                  <Text style={[type.micro, styles.monthText, { color: colors.accentInk }]}>
+                  <Text style={[type.micro, styles.monthText, { color: colors.hot }]}>
                     {section.monthLabel}
                   </Text>
                   <View style={[styles.monthRule, { backgroundColor: colors.ruleStrong }]} />
@@ -218,17 +221,17 @@ export default function AgendaScreen() {
           </ScreenColumn>
         )}
       />
-    </View>
+    </AppBackdrop>
   );
 }
 
 const styles = StyleSheet.create({
   content: { paddingBottom: layout.dockClearance },
-  actions: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
+  actions: { flexDirection: 'row', alignItems: 'center', gap: space.xs + 2 },
   tools: {
     paddingHorizontal: space.md,
-    paddingTop: space.md,
-    gap: space.sm + 2,
+    paddingTop: space.sm + 2,
+    gap: space.sm,
   },
   searchBox: {
     flexDirection: 'row',
@@ -236,60 +239,42 @@ const styles = StyleSheet.create({
     gap: space.sm + 2,
     borderRadius: radius.lg,
     borderWidth: 1,
-    paddingHorizontal: space.md + 2,
-    paddingVertical: 10,
+    paddingHorizontal: space.md,
+    paddingVertical: 9,
   },
   searchLens: {
-    width: 14,
-    height: 14,
+    width: 13,
+    height: 13,
     borderRadius: 7,
     borderWidth: 1.8,
   },
-  searchInput: {
-    flex: 1,
-    padding: 0,
-  },
-  yearRow: {
-    flexDirection: 'row',
-    gap: space.sm,
-  },
+  searchInput: { flex: 1, padding: 0 },
+  yearRow: { gap: 6 },
   yearChip: {
-    paddingHorizontal: space.md,
+    paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: radius.pill,
     borderWidth: 1,
   },
-  yearChipText: {
-    fontFamily: font.bold,
-    fontSize: 12.5,
-  },
+  yearChipText: { fontFamily: font.bold, fontSize: 12 },
   sectionHeader: {
     paddingHorizontal: space.md,
-    paddingTop: space.md + 2,
+    paddingTop: space.md,
   },
   monthDivider: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: space.md,
-    marginTop: space.sm,
-    marginBottom: space.md,
-  },
-  monthText: {
-    textTransform: 'uppercase',
-    letterSpacing: 1.5,
-  },
-  monthRule: {
-    flex: 1,
-    height: 1,
-  },
-  item: {
-    paddingHorizontal: space.md,
+    marginTop: 4,
     marginBottom: space.sm + 2,
   },
-  emptyWrap: {
+  monthText: { textTransform: 'uppercase', letterSpacing: 1.4 },
+  monthRule: { flex: 1, height: 1 },
+  item: {
     paddingHorizontal: space.md,
-    paddingTop: space.xl,
+    marginBottom: space.sm,
   },
+  emptyWrap: { paddingHorizontal: space.md, paddingTop: space.xl },
   emptyCard: {
     borderRadius: radius.xl,
     borderWidth: 1,

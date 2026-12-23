@@ -18,7 +18,6 @@ function clockLabel(event: CalendarEvent): string | null {
   return event.venueName ? `${start} · ${event.venueName}` : start;
 }
 
-/** Visual moon-phase orb for Purnima, Amavasya, Saptami, and Navami. */
 function MoonOrb({ id, accent }: { id: string; accent: string }) {
   const isFull = id.includes(':purnima:');
   const isNew = id.includes(':amavasya:');
@@ -46,23 +45,17 @@ function MoonOrb({ id, accent }: { id: string; accent: string }) {
 
 const orbStyles = StyleSheet.create({
   ring: {
-    width: 22,
-    height: 22,
-    borderRadius: 11,
+    width: 20,
+    height: 20,
+    borderRadius: 10,
     borderWidth: 1.5,
     alignItems: 'center',
     justifyContent: 'center',
     overflow: 'hidden',
   },
-  full: { width: 15, height: 15, borderRadius: 8 },
-  newMoon: { width: 13, height: 13, borderRadius: 7, backgroundColor: '#222640' },
-  halfLeft: {
-    position: 'absolute',
-    left: 0,
-    top: 0,
-    bottom: 0,
-    width: '50%',
-  },
+  full: { width: 13, height: 13, borderRadius: 7 },
+  newMoon: { width: 11, height: 11, borderRadius: 6, backgroundColor: '#222640' },
+  halfLeft: { position: 'absolute', left: 0, top: 0, bottom: 0, width: '50%' },
 });
 
 export function EventRow({
@@ -86,7 +79,6 @@ export function EventRow({
   const isMoon = event.feed === 'moon-phases' || event.feed === 'moon-tithis';
   const isNavaratri = event.id.includes('navaratri:');
 
-  // Eclipses get a signature cosmic indigo-gradient card directly in the list.
   if (isEclipse) {
     return (
       <Pressable
@@ -112,7 +104,7 @@ export function EventRow({
           <View style={styles.body}>
             <View style={styles.head}>
               <View style={styles.cosmicPill}>
-                <Text style={[type.micro, { color: '#F7C96B', textTransform: 'uppercase' }]}>
+                <Text style={[type.micro, { color: '#FBC252', textTransform: 'uppercase' }]}>
                   Eclipse
                 </Text>
               </View>
@@ -122,16 +114,18 @@ export function EventRow({
                 </Text>
               ) : null}
             </View>
-            <Text style={[type.heading, { color: '#FFFBF5' }]} numberOfLines={2}>
+            <Text style={[type.heading, { color: '#FFFDF9' }]} numberOfLines={1}>
               {event.title}
             </Text>
             {event.subtitle ? (
-              <Text style={[type.caption, { color: 'rgba(255,251,245,0.75)' }]} numberOfLines={1}>
+              <Text style={[type.caption, { color: 'rgba(255,251,245,0.78)' }]} numberOfLines={1}>
                 {event.subtitle}
               </Text>
             ) : null}
           </View>
-          {onPress ? <Chevron direction="right" color="rgba(255,255,255,0.6)" size={8} weight={1.8} /> : null}
+          {onPress ? (
+            <Chevron direction="right" color="rgba(255,255,255,0.65)" size={8} weight={1.8} />
+          ) : null}
         </LinearGradient>
       </Pressable>
     );
@@ -144,34 +138,33 @@ export function EventRow({
       accessibilityRole={onPress ? 'button' : undefined}
       style={({ pressed }) => [
         styles.card,
-        shadow.card,
+        shadow.subtle,
         {
           backgroundColor: colors.card,
-          borderColor: isPuja ? `${accent}42` : isNavaratri ? `${accent}36` : colors.rule,
+          borderColor: isPuja ? `${accent}44` : isNavaratri ? `${accent}3A` : colors.rule,
         },
         pressed && { backgroundColor: colors.cardSunken, transform: [{ scale: 0.992 }] },
       ]}
     >
-      {/* Left accent strip for sacred Pujas and Navaratri nights */}
-      {isPuja || isNavaratri ? (
-        <LinearGradient
-          colors={
-            isPuja
-              ? [colors.pujaGradStart, colors.pujaGradEnd]
-              : [colors.festivalGradStart, colors.festivalGradEnd]
-          }
-          style={styles.accentBar}
-        />
-      ) : null}
+      {/* Colored left accent strip on every event card for rich visual vibrancy */}
+      <LinearGradient
+        colors={
+          isPuja
+            ? [colors.pujaGradStart, colors.pujaGradEnd]
+            : isNavaratri
+              ? [colors.festivalGradStart, colors.festivalGradEnd]
+              : [accent, accent]
+        }
+        style={styles.accentBar}
+      />
 
-      {/* Artwork thumbnail for Pujas or local events with flyers, lunar orb for Moon days, or tinted glyph */}
       {event.imageUrl ? (
         <View style={[styles.artworkWrap, { backgroundColor: soft }]}>
           <Image
             source={{ uri: event.imageUrl }}
             style={styles.artwork}
             contentFit="cover"
-            transition={220}
+            transition={200}
             cachePolicy="memory-disk"
           />
         </View>
@@ -180,14 +173,14 @@ export function EventRow({
           colors={[colors.pujaGradStart, colors.pujaGradEnd]}
           style={styles.medallion}
         >
-          <CategoryGlyph category="puja" color="#FFFBF5" size={18} />
+          <CategoryGlyph category="puja" color="#FFFDF9" size={16} />
         </LinearGradient>
       ) : (
         <View style={[styles.medallion, { backgroundColor: soft }]}>
           {isMoon ? (
             <MoonOrb id={event.id} accent={accent} />
           ) : (
-            <CategoryGlyph category={event.category} color={accent} size={17} />
+            <CategoryGlyph category={event.category} color={accent} size={16} />
           )}
         </View>
       )}
@@ -221,14 +214,14 @@ export function EventRow({
                 fontFamily: isNavaratri ? font.semibold : font.medium,
               },
             ]}
-            numberOfLines={2}
+            numberOfLines={1}
           >
             {event.subtitle}
           </Text>
         ) : null}
 
         {clock ? (
-          <Text style={[type.caption, styles.clock, { color: colors.accentInk }]} numberOfLines={1}>
+          <Text style={[type.caption, { color: colors.accentInk }]} numberOfLines={1}>
             {clock}
           </Text>
         ) : null}
@@ -236,7 +229,7 @@ export function EventRow({
 
       {onPress ? (
         <View style={styles.chevron}>
-          <Chevron direction="right" color={colors.inkFaint} size={8} weight={1.8} />
+          <Chevron direction="right" color={colors.inkFaint} size={7.5} weight={1.8} />
         </View>
       ) : null}
     </Pressable>
@@ -247,11 +240,12 @@ const styles = StyleSheet.create({
   card: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: space.md,
-    borderRadius: radius.lg + 2,
+    gap: space.md - 2,
+    borderRadius: radius.lg,
     borderWidth: 1,
-    paddingVertical: space.md + 2,
-    paddingHorizontal: space.md + 2,
+    paddingVertical: 10,
+    paddingLeft: 14,
+    paddingRight: space.md,
     overflow: 'hidden',
   },
   accentBar: {
@@ -262,90 +256,60 @@ const styles = StyleSheet.create({
     width: 4,
   },
   artworkWrap: {
-    width: 48,
-    height: 48,
-    borderRadius: radius.md,
+    width: 42,
+    height: 42,
+    borderRadius: radius.sm + 2,
     overflow: 'hidden',
   },
-  artwork: {
-    width: '100%',
-    height: '100%',
-  },
+  artwork: { width: '100%', height: '100%' },
   medallion: {
-    width: 44,
-    height: 44,
-    borderRadius: radius.md,
+    width: 38,
+    height: 38,
+    borderRadius: radius.sm + 2,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  body: {
-    flex: 1,
-    gap: 3,
-  },
-  head: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: space.sm,
-    marginBottom: 2,
-  },
-  pill: {
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-    borderRadius: radius.pill,
-  },
-  category: {
-    textTransform: 'uppercase',
-    letterSpacing: 0.9,
-  },
-  date: {
-    textTransform: 'uppercase',
-    marginLeft: 'auto',
-  },
-  clock: {
-    marginTop: 2,
-  },
-  chevron: {
-    paddingLeft: 4,
-    opacity: 0.65,
-  },
-  cosmicWrap: {
-    borderRadius: radius.lg + 2,
-    overflow: 'hidden',
-  },
+  body: { flex: 1, minWidth: 0, gap: 2 },
+  head: { flexDirection: 'row', alignItems: 'center', gap: space.xs + 2 },
+  pill: { paddingHorizontal: 7, paddingVertical: 2, borderRadius: radius.pill },
+  category: { textTransform: 'uppercase', letterSpacing: 0.8, fontSize: 9.5 },
+  date: { textTransform: 'uppercase', marginLeft: 'auto' },
+  chevron: { paddingLeft: 2, opacity: 0.6 },
+  cosmicWrap: { borderRadius: radius.lg, overflow: 'hidden' },
   cosmicCard: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: space.md,
-    paddingVertical: space.md + 2,
-    paddingHorizontal: space.md + 2,
+    gap: space.md - 2,
+    paddingVertical: 10,
+    paddingHorizontal: space.md,
   },
   cosmicOrb: {
-    width: 44,
-    height: 44,
-    borderRadius: radius.md,
-    backgroundColor: 'rgba(255, 255, 255, 0.10)',
+    width: 38,
+    height: 38,
+    borderRadius: radius.sm + 2,
+    backgroundColor: 'rgba(255, 255, 255, 0.12)',
     alignItems: 'center',
     justifyContent: 'center',
   },
   cosmicRing: {
     position: 'absolute',
-    width: 24,
-    height: 24,
-    borderRadius: 12,
+    width: 22,
+    height: 22,
+    borderRadius: 11,
     borderWidth: 2,
-    borderColor: '#F7C96B',
+    borderColor: '#FBC252',
   },
   cosmicCore: {
-    width: 17,
-    height: 17,
-    borderRadius: 9,
-    backgroundColor: '#1A1E3D',
+    width: 15,
+    height: 15,
+    borderRadius: 8,
+    backgroundColor: '#1D2F59',
     transform: [{ translateX: 2 }],
   },
   cosmicPill: {
-    paddingHorizontal: 8,
-    paddingVertical: 3,
+    paddingHorizontal: 7,
+    paddingVertical: 2,
     borderRadius: radius.pill,
-    backgroundColor: 'rgba(247, 201, 107, 0.16)',
+    backgroundColor: 'rgba(251, 194, 82, 0.18)',
   },
 });

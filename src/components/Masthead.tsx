@@ -9,9 +9,14 @@ import { mastheadFor } from '../theme/mastheads';
 import { useTheme } from '../theme/useTheme';
 import { font, radius, space, type } from '../theme/tokens';
 
-const ON_PHOTO = '#FFFBF5';
-const ON_PHOTO_SOFT = 'rgba(255, 251, 245, 0.80)';
+const ON_PHOTO = '#FFFDF9';
+const ON_PHOTO_SOFT = 'rgba(255, 251, 244, 0.80)';
 
+/**
+ * Compact, jewel-like atmospheric header. Keeps Shri Mataji's rotating monthly
+ * photography radiant inside a slim royal burgundy-saffron banner so the
+ * calendar fits above the fold on phones with zero wasted scroll space.
+ */
 export function Masthead({
   date,
   eyebrow,
@@ -20,11 +25,11 @@ export function Masthead({
   onPrev,
   onNext,
   onTitlePress,
+  titleCaret = false,
   leading,
   action,
   wide = false,
-  height = 216,
-  footer,
+  tall = false,
 }: {
   date: string;
   eyebrow: string;
@@ -33,53 +38,58 @@ export function Masthead({
   onPrev?: () => void;
   onNext?: () => void;
   onTitlePress?: () => void;
+  titleCaret?: boolean;
   leading?: ReactNode;
   action?: ReactNode;
   wide?: boolean;
-  height?: number;
-  footer?: ReactNode;
+  tall?: boolean;
 }) {
   const insets = useSafeAreaInsets();
-  const { shadow } = useTheme();
+  const { colors, shadow } = useTheme();
   const photo = mastheadFor(date);
 
   return (
     <ScreenColumn
       wide={wide}
-      style={{ paddingHorizontal: space.md, paddingTop: Math.max(insets.top, space.md) }}
+      style={{
+        paddingHorizontal: space.md,
+        paddingTop: Math.max(insets.top + 4, space.sm + 4),
+      }}
     >
       <View
         style={[
           styles.card,
           shadow.lifted,
-          { minHeight: height, backgroundColor: photo.tint },
+          { backgroundColor: colors.headerGradStart },
         ]}
       >
+        {/* Subtle full-bleed atmospheric photograph */}
         <Image
           source={photo.source}
           style={StyleSheet.absoluteFill}
           contentFit="cover"
           contentPosition={photo.position}
-          transition={320}
+          transition={280}
           cachePolicy="memory-disk"
         />
 
-        {/* Smooth full-bleed atmospheric gradient with zero banding seams */}
+        {/* Rich royal burgundy-to-saffron glass wash for high-contrast elegance */}
         <LinearGradient
           colors={[
-            'rgba(18, 10, 18, 0.56)',
-            'rgba(18, 10, 18, 0.16)',
-            'rgba(18, 10, 18, 0.48)',
-            'rgba(14, 8, 16, 0.90)',
+            'rgba(58, 18, 30, 0.82)',
+            'rgba(96, 34, 24, 0.62)',
+            'rgba(48, 16, 24, 0.88)',
           ]}
-          locations={[0, 0.35, 0.68, 1]}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
           style={StyleSheet.absoluteFill}
           pointerEvents="none"
         />
 
         <View style={styles.innerRing} pointerEvents="none" />
 
-        <View style={styles.content}>
+        <View style={[styles.content, tall && styles.contentTall]}>
+          {/* Top utility row: Eyebrow + Actions */}
           <View style={styles.topRow}>
             {leading}
             <View style={styles.eyebrowPill}>
@@ -92,17 +102,41 @@ export function Masthead({
             {action}
           </View>
 
-          <View style={styles.bottomRow}>
+          {/* Compact main title row with circular photo medallion + stepper */}
+          <View style={styles.mainRow}>
+            {!leading ? (
+              <View style={styles.medallionRing}>
+                <Image
+                  source={photo.source}
+                  style={styles.medallionImg}
+                  contentFit="cover"
+                  contentPosition={photo.position}
+                  cachePolicy="memory-disk"
+                />
+              </View>
+            ) : null}
+
             <Pressable
               onPress={onTitlePress}
               disabled={!onTitlePress}
-              style={styles.titleBlock}
+              style={({ pressed }) => [styles.titleBlock, pressed && { opacity: 0.78 }]}
               accessibilityRole={onTitlePress ? 'button' : undefined}
             >
-              <Text style={[type.display, styles.title]} numberOfLines={1} adjustsFontSizeToFit>
-                {title}
-              </Text>
-              {meta ? <Text style={[type.caption, styles.meta]}>{meta}</Text> : null}
+              <View style={styles.titleLine}>
+                <Text style={styles.title} numberOfLines={1} adjustsFontSizeToFit>
+                  {title}
+                </Text>
+                {titleCaret ? (
+                  <View style={styles.caretPill}>
+                    <Text style={styles.caretGlyph}>▾</Text>
+                  </View>
+                ) : null}
+              </View>
+              {meta ? (
+                <Text style={[type.caption, styles.meta]} numberOfLines={1}>
+                  {meta}
+                </Text>
+              ) : null}
             </Pressable>
 
             {onPrev && onNext ? (
@@ -113,8 +147,6 @@ export function Masthead({
               </View>
             ) : null}
           </View>
-
-          {footer ? <View style={styles.footerWrap}>{footer}</View> : null}
         </View>
       </View>
     </ScreenColumn>
@@ -138,7 +170,7 @@ function NavButton({
       accessibilityLabel={label}
       style={({ pressed }) => [styles.navButton, pressed && styles.navButtonPressed]}
     >
-      <Chevron direction={direction} color={ON_PHOTO} size={9} weight={2} />
+      <Chevron direction={direction} color={ON_PHOTO} size={8} weight={2} />
     </Pressable>
   );
 }
@@ -146,7 +178,7 @@ function NavButton({
 const styles = StyleSheet.create({
   card: {
     overflow: 'hidden',
-    borderRadius: radius.xl + 2,
+    borderRadius: radius.xl,
   },
   innerRing: {
     position: 'absolute',
@@ -154,91 +186,120 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     bottom: 0,
-    borderRadius: radius.xl + 2,
+    borderRadius: radius.xl,
     borderWidth: 1,
-    borderColor: 'rgba(255, 248, 239, 0.18)',
+    borderColor: 'rgba(255, 224, 178, 0.24)',
   },
   content: {
-    flex: 1,
-    paddingHorizontal: space.lg + 4,
-    paddingTop: space.lg,
-    paddingBottom: space.lg,
-    justifyContent: 'space-between',
-    gap: space.md,
+    paddingHorizontal: space.md + 2,
+    paddingVertical: space.md,
+    gap: space.sm + 2,
+  },
+  contentTall: {
+    paddingVertical: space.lg,
+    gap: space.lg,
   },
   topRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: space.sm,
+    gap: space.xs + 2,
   },
   topSpacer: { flex: 1 },
   eyebrowPill: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 7,
-    paddingHorizontal: 11,
-    paddingVertical: 6,
+    gap: 6,
+    paddingHorizontal: 9,
+    paddingVertical: 4,
     borderRadius: radius.pill,
-    backgroundColor: 'rgba(18, 10, 18, 0.42)',
-    borderWidth: 1,
-    borderColor: 'rgba(255, 248, 239, 0.22)',
+    backgroundColor: 'rgba(255, 240, 218, 0.14)',
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: 'rgba(255, 224, 178, 0.28)',
   },
   eyebrowDot: {
     width: 6,
     height: 6,
     borderRadius: 3,
-    backgroundColor: '#F7B44A',
+    backgroundColor: '#FBC252',
   },
   eyebrow: {
     color: ON_PHOTO,
     textTransform: 'uppercase',
-    letterSpacing: 1.35,
+    letterSpacing: 1.2,
+    fontSize: 9.5,
   },
-  bottomRow: {
+  mainRow: {
     flexDirection: 'row',
-    alignItems: 'flex-end',
-    justifyContent: 'space-between',
+    alignItems: 'center',
     gap: space.md,
-    marginTop: space.md,
   },
-  titleBlock: { flexShrink: 1 },
+  medallionRing: {
+    width: 42,
+    height: 42,
+    borderRadius: radius.pill,
+    borderWidth: 1.5,
+    borderColor: 'rgba(251, 194, 82, 0.72)',
+    overflow: 'hidden',
+  },
+  medallionImg: {
+    width: '100%',
+    height: '100%',
+  },
+  titleBlock: { flex: 1, minWidth: 0 },
+  titleLine: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+  },
   title: {
     color: ON_PHOTO,
     fontFamily: font.extrabold,
-    fontSize: 36,
-    lineHeight: 40,
-    letterSpacing: -1.3,
+    fontSize: 24,
+    lineHeight: 28,
+    letterSpacing: -0.7,
+    flexShrink: 1,
+  },
+  caretPill: {
+    width: 20,
+    height: 20,
+    borderRadius: radius.pill,
+    backgroundColor: 'rgba(255, 240, 218, 0.18)',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  caretGlyph: {
+    color: '#FBC252',
+    fontSize: 12,
+    lineHeight: 14,
   },
   meta: {
     color: ON_PHOTO_SOFT,
-    marginTop: 4,
+    marginTop: 1,
     fontFamily: font.medium,
+    fontSize: 12,
   },
   stepper: {
     flexDirection: 'row',
     alignItems: 'center',
     borderRadius: radius.pill,
-    backgroundColor: 'rgba(255, 248, 239, 0.16)',
+    backgroundColor: 'rgba(255, 240, 218, 0.14)',
     borderWidth: 1,
-    borderColor: 'rgba(255, 248, 239, 0.28)',
+    borderColor: 'rgba(255, 224, 178, 0.28)',
     overflow: 'hidden',
   },
   stepperDivider: {
     width: StyleSheet.hairlineWidth,
-    height: 18,
-    backgroundColor: 'rgba(255, 248, 239, 0.28)',
+    height: 16,
+    backgroundColor: 'rgba(255, 224, 178, 0.30)',
   },
   navButton: {
-    width: 38,
-    height: 36,
+    width: 34,
+    height: 32,
     alignItems: 'center',
     justifyContent: 'center',
   },
   navButtonPressed: {
-    backgroundColor: 'rgba(255, 248, 239, 0.26)',
-  },
-  footerWrap: {
-    marginTop: space.xs,
+    backgroundColor: 'rgba(255, 240, 218, 0.26)',
   },
 });
 
@@ -256,15 +317,15 @@ export function MastheadPill({ label, onPress }: { label: string; onPress: () =>
 
 const pillStyles = StyleSheet.create({
   pill: {
-    paddingHorizontal: space.md,
-    paddingVertical: 8,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
     borderRadius: radius.pill,
-    backgroundColor: 'rgba(255, 248, 239, 0.20)',
+    backgroundColor: 'rgba(251, 194, 82, 0.24)',
     borderWidth: 1,
-    borderColor: 'rgba(255, 248, 239, 0.34)',
+    borderColor: 'rgba(251, 194, 82, 0.5)',
   },
-  pressed: { backgroundColor: 'rgba(255, 248, 239, 0.36)' },
-  label: { color: ON_PHOTO, textTransform: 'uppercase' },
+  pressed: { backgroundColor: 'rgba(251, 194, 82, 0.4)' },
+  label: { color: ON_PHOTO, textTransform: 'uppercase', fontSize: 9.5 },
 });
 
 export function MastheadBack({ onPress }: { onPress: () => void }) {
@@ -276,26 +337,25 @@ export function MastheadBack({ onPress }: { onPress: () => void }) {
       accessibilityLabel="Back"
       style={({ pressed }) => [backStyles.button, pressed && backStyles.pressed]}
     >
-      <Chevron direction="left" color={ON_PHOTO} size={9} weight={2} />
+      <Chevron direction="left" color={ON_PHOTO} size={8} weight={2} />
     </Pressable>
   );
 }
 
 const backStyles = StyleSheet.create({
   button: {
-    width: 36,
-    height: 36,
+    width: 32,
+    height: 32,
     borderRadius: radius.pill,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: 'rgba(18, 10, 18, 0.40)',
+    backgroundColor: 'rgba(255, 240, 218, 0.14)',
     borderWidth: 1,
-    borderColor: 'rgba(255, 248, 239, 0.28)',
+    borderColor: 'rgba(255, 224, 178, 0.28)',
   },
-  pressed: { backgroundColor: 'rgba(255, 248, 239, 0.32)' },
+  pressed: { backgroundColor: 'rgba(255, 240, 218, 0.30)' },
 });
 
-/** Instant Light / Dark mode toggle right inside the hero header. */
 export function MastheadThemeToggle() {
   const { scheme, toggleScheme } = useTheme();
   const isDark = scheme === 'dark';
@@ -309,13 +369,11 @@ export function MastheadThemeToggle() {
       style={({ pressed }) => [backStyles.button, pressed && backStyles.pressed]}
     >
       {isDark ? (
-        // Radiant sun glyph
         <View style={themeIconStyles.sunWrap}>
           <View style={themeIconStyles.sunCore} />
           <View style={themeIconStyles.sunRing} />
         </View>
       ) : (
-        // Crescent moon glyph
         <View style={themeIconStyles.moonOuter}>
           <View style={themeIconStyles.moonCut} />
         </View>
@@ -325,31 +383,31 @@ export function MastheadThemeToggle() {
 }
 
 const themeIconStyles = StyleSheet.create({
-  sunWrap: { width: 16, height: 16, alignItems: 'center', justifyContent: 'center' },
-  sunCore: { width: 7, height: 7, borderRadius: 4, backgroundColor: '#F7BE6A' },
+  sunWrap: { width: 15, height: 15, alignItems: 'center', justifyContent: 'center' },
+  sunCore: { width: 7, height: 7, borderRadius: 4, backgroundColor: '#FBC252' },
   sunRing: {
     position: 'absolute',
-    width: 13,
-    height: 13,
-    borderRadius: 7,
-    borderWidth: 1.4,
-    borderColor: 'rgba(247, 190, 106, 0.55)',
+    width: 12,
+    height: 12,
+    borderRadius: 6,
+    borderWidth: 1.3,
+    borderColor: 'rgba(251, 194, 82, 0.55)',
   },
   moonOuter: {
-    width: 13,
-    height: 13,
-    borderRadius: 7,
-    backgroundColor: ON_PHOTO,
+    width: 12,
+    height: 12,
+    borderRadius: 6,
+    backgroundColor: '#FDE8C8',
     overflow: 'hidden',
   },
   moonCut: {
     position: 'absolute',
     top: -2,
     right: -3,
-    width: 11,
-    height: 11,
-    borderRadius: 6,
-    backgroundColor: 'rgba(28, 16, 22, 0.95)',
+    width: 10,
+    height: 10,
+    borderRadius: 5,
+    backgroundColor: '#4B1D28',
   },
 });
 
@@ -363,7 +421,7 @@ export function MastheadSettings({ onPress }: { onPress: () => void }) {
       style={({ pressed }) => [backStyles.button, pressed && backStyles.pressed]}
     >
       <View style={settingsStyles.glyph}>
-        {[9, 2].map((knobLeft, index) => (
+        {[8, 2].map((knobLeft, index) => (
           <View key={index} style={settingsStyles.track}>
             <View style={settingsStyles.rule} />
             <View style={[settingsStyles.knob, { left: knobLeft }]} />
@@ -375,14 +433,14 @@ export function MastheadSettings({ onPress }: { onPress: () => void }) {
 }
 
 const settingsStyles = StyleSheet.create({
-  glyph: { width: 16, height: 13, justifyContent: 'space-between' },
-  track: { height: 5, justifyContent: 'center' },
+  glyph: { width: 14, height: 11, justifyContent: 'space-between' },
+  track: { height: 4.5, justifyContent: 'center' },
   rule: { height: 1.5, borderRadius: 1, backgroundColor: ON_PHOTO, opacity: 0.85 },
   knob: {
     position: 'absolute',
-    width: 5,
-    height: 5,
+    width: 4.5,
+    height: 4.5,
     borderRadius: 2.5,
-    backgroundColor: ON_PHOTO,
+    backgroundColor: '#FBC252',
   },
 });

@@ -18,7 +18,7 @@ import {
   MastheadBack,
   MastheadThemeToggle,
 } from '../src/components/Masthead';
-import { ScreenColumn, useIsDesktop } from '../src/components/ScreenShell';
+import { AppBackdrop, ScreenColumn, useIsDesktop } from '../src/components/ScreenShell';
 import { TogglePill } from '../src/components/TogglePill';
 import { DatePickerField, TimePickerField } from '../src/components/DateTimePickers';
 import { useAuth, type AdminMember, type AdminRole } from '../src/state/auth';
@@ -277,7 +277,7 @@ export default function AdminScreen() {
   ];
 
   return (
-    <View style={{ flex: 1, backgroundColor: colors.paper }}>
+    <AppBackdrop>
       <ScrollView
         contentContainerStyle={{ paddingBottom: auth.isAdmin ? insets.bottom + 110 : space.xxl + 24 }}
         showsVerticalScrollIndicator={false}
@@ -294,7 +294,6 @@ export default function AdminScreen() {
           }
           leading={<MastheadBack onPress={goBackOrHome} />}
           action={<MastheadThemeToggle />}
-          height={176}
         />
 
         <ScreenColumn wide={isDesktop && auth.isAdmin} style={styles.body}>
@@ -992,7 +991,7 @@ export default function AdminScreen() {
           </ScreenColumn>
         </View>
       ) : null}
-    </View>
+    </AppBackdrop>
   );
 }
 

@@ -1,109 +1,120 @@
 /**
- * Modern luxury-spiritual design system for Sahaja Yoga Canada.
- * Supports crisp Sunlit Pearl (light) and Sacred Midnight (dark) with rich
- * gradient accents, glass surfaces, and bento hierarchy.
+ * Rich, luminous design system for Sahaja Yoga Canada.
+ *
+ * Light ("Lotus Silk"): warm sandalwood-ivory canvas with golden ambient aura,
+ * royal burgundy-espresso ink, radiant marigold gold, sacred rose-vermillion,
+ * peacock emerald, and celestial sapphire accents.
+ *
+ * Dark ("Sacred Midnight"): deep velvet indigo-plum canvas with warm amber-gold
+ * luminance, rose coral, and glowing emerald surfaces.
  */
 
 export const palette = {
   light: {
-    paper: '#F6F3EE',
-    paperSunken: '#EDE7DE',
-    backdrop: '#EAE3D8',
-    card: '#FFFFFF',
-    cardSunken: '#F7F2EB',
-    ink: '#171219',
-    inkSoft: '#5F5563',
-    inkFaint: '#968B99',
-    rule: 'rgba(23, 18, 25, 0.08)',
-    ruleStrong: 'rgba(23, 18, 25, 0.15)',
+    paper: '#FBF5EC',
+    paperGradientStart: '#FFF7EB',
+    paperGradientMid: '#FAF0E2',
+    paperGradientEnd: '#F5E9DC',
+    paperSunken: '#F2E7D8',
+    backdrop: '#EFE3D3',
+    card: '#FFFDF9',
+    cardSunken: '#F8EFE3',
+    ink: '#29151B',
+    inkSoft: '#6C4F57',
+    inkFaint: '#A3878E',
+    rule: 'rgba(138, 82, 42, 0.13)',
+    ruleStrong: 'rgba(138, 82, 42, 0.24)',
 
-    /** Radiant saffron-gold */
-    accent: '#D4621A',
-    accentDeep: '#A94110',
-    accentSoft: '#FFF0E2',
-    accentInk: '#9A4010',
+    /** Luminous marigold-saffron */
+    accent: '#D96B18',
+    accentDeep: '#B2470F',
+    accentSoft: '#FFF0D9',
+    accentInk: '#9E420C',
 
-    /** Sacred vermillion / crimson for Pujas & Today */
-    hot: '#C62B24',
-    hotDeep: '#961A16',
-    hotSoft: '#FDEBEA',
+    /** Sacred rose-vermillion for Pujas & Today */
+    hot: '#C8293A',
+    hotDeep: '#981829',
+    hotSoft: '#FDE8EB',
 
     onAccent: '#FFFDF9',
-    scrim: '#120B14',
-    dockBg: 'rgba(255, 255, 255, 0.92)',
-    dockBorder: 'rgba(23, 18, 25, 0.09)',
+    scrim: '#1E0E14',
+    dockBg: 'rgba(255, 252, 247, 0.95)',
+    dockBorder: 'rgba(166, 98, 44, 0.18)',
 
-    /** Rich Bento gradient stops */
-    pujaGradStart: '#C93026',
-    pujaGradEnd: '#E07A26',
-    upNextGradStart: '#144E43',
-    upNextGradEnd: '#1F6E5C',
-    festivalGradStart: '#D9721F',
-    festivalGradEnd: '#E8A534',
-    cosmicStart: '#12263A',
-    cosmicEnd: '#1E435A',
-    heroMeshTop: 'rgba(224, 122, 38, 0.12)',
-    heroMeshMid: 'rgba(20, 78, 67, 0.06)',
+    /** Rich gradient stops */
+    pujaGradStart: '#C6283B',
+    pujaGradEnd: '#E67A22',
+    upNextGradStart: '#0F6B5E',
+    upNextGradEnd: '#1E8E7A',
+    festivalGradStart: '#D96B18',
+    festivalGradEnd: '#EFA932',
+    cosmicStart: '#1D2F59',
+    cosmicEnd: '#2F4D84',
+    headerGradStart: '#4B1D28',
+    headerGradEnd: '#8B3A1E',
   },
   dark: {
-    paper: '#0B0A11',
-    paperSunken: '#14121D',
-    backdrop: '#07060B',
-    card: '#161422',
-    cardSunken: '#1E1B2D',
-    ink: '#F6F2FA',
-    inkSoft: '#B2A8BE',
-    inkFaint: '#766D84',
-    rule: 'rgba(246, 242, 250, 0.09)',
-    ruleStrong: 'rgba(246, 242, 250, 0.18)',
+    paper: '#0F0C18',
+    paperGradientStart: '#191328',
+    paperGradientMid: '#120E1D',
+    paperGradientEnd: '#0C0914',
+    paperSunken: '#1B162B',
+    backdrop: '#090710',
+    card: '#1A1528',
+    cardSunken: '#231D36',
+    ink: '#FDF6EE',
+    inkSoft: '#C3B4C9',
+    inkFaint: '#83758D',
+    rule: 'rgba(247, 190, 106, 0.12)',
+    ruleStrong: 'rgba(247, 190, 106, 0.22)',
 
-    accent: '#F5A33B',
-    accentDeep: '#D67B16',
-    accentSoft: 'rgba(245, 163, 59, 0.16)',
-    accentInk: '#FFC470',
+    accent: '#F7A83B',
+    accentDeep: '#DA7F16',
+    accentSoft: 'rgba(247, 168, 59, 0.17)',
+    accentInk: '#FFC978',
 
-    hot: '#F5645A',
-    hotDeep: '#C93B32',
-    hotSoft: 'rgba(245, 100, 90, 0.17)',
+    hot: '#F55D71',
+    hotDeep: '#C9324A',
+    hotSoft: 'rgba(245, 93, 113, 0.18)',
 
-    onAccent: '#130D08',
-    scrim: '#050408',
-    dockBg: 'rgba(22, 20, 34, 0.92)',
-    dockBorder: 'rgba(246, 242, 250, 0.12)',
+    onAccent: '#170D0A',
+    scrim: '#06040A',
+    dockBg: 'rgba(26, 21, 40, 0.95)',
+    dockBorder: 'rgba(247, 190, 106, 0.18)',
 
-    pujaGradStart: '#B92924',
-    pujaGradEnd: '#D96D1F',
-    upNextGradStart: '#123D36',
-    upNextGradEnd: '#1C5E50',
-    festivalGradStart: '#B55814',
-    festivalGradEnd: '#DE8F22',
-    cosmicStart: '#102234',
-    cosmicEnd: '#1C3B50',
-    heroMeshTop: 'rgba(245, 163, 59, 0.14)',
-    heroMeshMid: 'rgba(28, 94, 80, 0.10)',
+    pujaGradStart: '#B82339',
+    pujaGradEnd: '#DD6D1B',
+    upNextGradStart: '#0D5249',
+    upNextGradEnd: '#1A7B6A',
+    festivalGradStart: '#BA5812',
+    festivalGradEnd: '#E49424',
+    cosmicStart: '#162447',
+    cosmicEnd: '#264170',
+    headerGradStart: '#341524',
+    headerGradEnd: '#5D2618',
   },
 };
 
 export type Palette = typeof palette.light;
 
 export const categoryColor = {
-  puja: { light: '#C62B24', dark: '#F5645A' },
-  religious_festival: { light: '#D4621A', dark: '#F5A33B' },
-  astronomical: { light: '#4554A3', dark: '#9AAAF5' },
-  public_program: { light: '#158066', dark: '#54CEAE' },
-  seminar: { light: '#8A3B7A', dark: '#DA91CA' },
-  workshop: { light: '#997110', dark: '#E5BC4E' },
-  other: { light: '#746878', dark: '#A89CAF' },
+  puja: { light: '#C8293A', dark: '#F55D71' },
+  religious_festival: { light: '#D96B18', dark: '#F7A83B' },
+  astronomical: { light: '#3554A8', dark: '#8AA8FF' },
+  public_program: { light: '#0F7A6A', dark: '#45D0B5' },
+  seminar: { light: '#92367E', dark: '#E28CD0' },
+  workshop: { light: '#A8740D', dark: '#F0C04E' },
+  other: { light: '#7A5E69', dark: '#B79DA8' },
 } as const;
 
 export const categorySoft = {
-  puja: { light: '#FDEBEA', dark: 'rgba(245, 100, 90, 0.17)' },
-  religious_festival: { light: '#FFF0E2', dark: 'rgba(245, 163, 59, 0.16)' },
-  astronomical: { light: '#ECEFFE', dark: 'rgba(154, 170, 245, 0.16)' },
-  public_program: { light: '#E5F7F1', dark: 'rgba(84, 206, 174, 0.16)' },
-  seminar: { light: '#F8ECF6', dark: 'rgba(218, 145, 202, 0.16)' },
-  workshop: { light: '#FBF4DF', dark: 'rgba(229, 188, 78, 0.16)' },
-  other: { light: '#F1EEF3', dark: 'rgba(168, 156, 175, 0.16)' },
+  puja: { light: '#FDE8EB', dark: 'rgba(245, 93, 113, 0.18)' },
+  religious_festival: { light: '#FFF0D9', dark: 'rgba(247, 168, 59, 0.17)' },
+  astronomical: { light: '#E9F0FE', dark: 'rgba(138, 168, 255, 0.17)' },
+  public_program: { light: '#E2F6F2', dark: 'rgba(69, 208, 181, 0.17)' },
+  seminar: { light: '#FAEAF6', dark: 'rgba(226, 140, 208, 0.17)' },
+  workshop: { light: '#FCF3DC', dark: 'rgba(240, 192, 78, 0.17)' },
+  other: { light: '#F4ECEF', dark: 'rgba(183, 157, 168, 0.17)' },
 } as const;
 
 export const categoryLabel = {
@@ -121,26 +132,26 @@ export const space = {
   sm: 8,
   md: 12,
   lg: 16,
-  xl: 24,
-  xxl: 32,
-  xxxl: 48,
+  xl: 20,
+  xxl: 28,
+  xxxl: 40,
 } as const;
 
 export const radius = {
   xs: 6,
   sm: 10,
   md: 14,
-  lg: 20,
-  xl: 26,
-  xxl: 32,
+  lg: 18,
+  xl: 24,
+  xxl: 30,
   pill: 999,
 } as const;
 
 export const layout = {
-  mobileMax: 600,
-  desktopMax: 1160,
+  mobileMax: 580,
+  desktopMax: 1140,
   desktopBreakpoint: 900,
-  dockClearance: 108,
+  dockClearance: 92,
 } as const;
 
 export const font = {
@@ -153,37 +164,37 @@ export const font = {
 } as const;
 
 export const type = {
-  display: { fontFamily: font.extrabold, fontSize: 36, lineHeight: 40, letterSpacing: -1.3 },
-  title: { fontFamily: font.extrabold, fontSize: 22, lineHeight: 27, letterSpacing: -0.6 },
-  heading: { fontFamily: font.bold, fontSize: 16, lineHeight: 22, letterSpacing: -0.3 },
-  body: { fontFamily: font.regular, fontSize: 14.5, lineHeight: 21 },
-  bodyStrong: { fontFamily: font.semibold, fontSize: 15, lineHeight: 21, letterSpacing: -0.2 },
-  caption: { fontFamily: font.medium, fontSize: 13, lineHeight: 18 },
-  micro: { fontFamily: font.extrabold, fontSize: 10, lineHeight: 13, letterSpacing: 1.2 },
-  numeral: { fontFamily: font.semibold, fontSize: 15, letterSpacing: -0.2 },
+  display: { fontFamily: font.extrabold, fontSize: 28, lineHeight: 32, letterSpacing: -0.9 },
+  title: { fontFamily: font.extrabold, fontSize: 20, lineHeight: 25, letterSpacing: -0.5 },
+  heading: { fontFamily: font.bold, fontSize: 15.5, lineHeight: 20, letterSpacing: -0.25 },
+  body: { fontFamily: font.regular, fontSize: 14, lineHeight: 20 },
+  bodyStrong: { fontFamily: font.semibold, fontSize: 14.5, lineHeight: 20, letterSpacing: -0.15 },
+  caption: { fontFamily: font.medium, fontSize: 12.5, lineHeight: 17 },
+  micro: { fontFamily: font.extrabold, fontSize: 10, lineHeight: 13, letterSpacing: 1.1 },
+  numeral: { fontFamily: font.semibold, fontSize: 14.5, letterSpacing: -0.2 },
 } as const;
 
 export const shadow = {
   none: {},
   subtle: {
-    shadowColor: '#171219',
-    shadowOpacity: 0.05,
-    shadowRadius: 10,
-    shadowOffset: { width: 0, height: 3 },
+    shadowColor: '#5A2A1A',
+    shadowOpacity: 0.06,
+    shadowRadius: 8,
+    shadowOffset: { width: 0, height: 2 },
     elevation: 2,
   },
   card: {
-    shadowColor: '#171219',
-    shadowOpacity: 0.07,
-    shadowRadius: 20,
-    shadowOffset: { width: 0, height: 8 },
-    elevation: 4,
+    shadowColor: '#5A2A1A',
+    shadowOpacity: 0.08,
+    shadowRadius: 16,
+    shadowOffset: { width: 0, height: 6 },
+    elevation: 3,
   },
   lifted: {
-    shadowColor: '#120B14',
+    shadowColor: '#3E161E',
     shadowOpacity: 0.16,
-    shadowRadius: 32,
-    shadowOffset: { width: 0, height: 14 },
-    elevation: 10,
+    shadowRadius: 24,
+    shadowOffset: { width: 0, height: 10 },
+    elevation: 8,
   },
 } as const;

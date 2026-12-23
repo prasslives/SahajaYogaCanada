@@ -1,4 +1,5 @@
 import { View, Text, Pressable, ScrollView, StyleSheet } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
 import type { CalendarEvent, EventCategory, IsoDate } from '../domain/types';
 import { useTheme, useCategoryColor, useCategorySoft } from '../theme/useTheme';
 import { font, radius, space, type } from '../theme/tokens';
@@ -13,11 +14,10 @@ import {
 
 const MAX_MARKERS = 3;
 const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const YEARS = CALENDAR_YEARS;
 
 /**
- * Interactive 1-tap year & month bar so users can jump straight to any month
- * (e.g. Oct 2027 Navaratri) instead of clicking arrows repeatedly.
+ * Interactive 1-tap year & month bar. Shown inline on desktop or expanded on
+ * tap from the header on mobile so zero space is wasted when not jumping.
  */
 export function MonthStrip({
   month,
@@ -26,20 +26,25 @@ export function MonthStrip({
   month: IsoDate;
   onSelectMonth: (nextMonth: IsoDate) => void;
 }) {
-  const { colors } = useTheme();
+  const { colors, shadow } = useTheme();
   const currentYear = Number(month.slice(0, 4));
   const currentMonthIdx = Number(month.slice(5, 7)) - 1;
 
   return (
-    <View style={stripStyles.wrap}>
+    <View
+      style={[
+        stripStyles.card,
+        shadow.subtle,
+        { backgroundColor: colors.card, borderColor: colors.rule },
+      ]}
+    >
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
         contentContainerStyle={stripStyles.row}
       >
-        {/* Year selector pills */}
         <View style={[stripStyles.yearGroup, { backgroundColor: colors.paperSunken }]}>
-          {YEARS.map((y) => {
+          {CALENDAR_YEARS.map((y) => {
             const active = y === currentYear;
             return (
               <Pressable
@@ -49,13 +54,13 @@ export function MonthStrip({
                 }
                 style={[
                   stripStyles.yearPill,
-                  active && { backgroundColor: colors.ink },
+                  active && { backgroundColor: colors.hot },
                 ]}
               >
                 <Text
                   style={[
                     stripStyles.yearText,
-                    { color: active ? colors.paper : colors.inkSoft },
+                    { color: active ? '#FFFDF9' : colors.inkSoft },
                   ]}
                 >
                   {y}
@@ -67,7 +72,6 @@ export function MonthStrip({
 
         <View style={[stripStyles.sep, { backgroundColor: colors.ruleStrong }]} />
 
-        {/* Month pills */}
         {MONTHS_SHORT.map((label, idx) => {
           const active = idx === currentMonthIdx;
           return (
@@ -80,7 +84,7 @@ export function MonthStrip({
                 stripStyles.monthPill,
                 {
                   backgroundColor: active ? colors.accentSoft : 'transparent',
-                  borderColor: active ? `${colors.accent}45` : 'transparent',
+                  borderColor: active ? `${colors.accent}60` : 'transparent',
                 },
                 pressed && { opacity: 0.7 },
               ]}
@@ -105,17 +109,21 @@ export function MonthStrip({
 }
 
 const stripStyles = StyleSheet.create({
-  wrap: { paddingBottom: space.xs },
+  card: {
+    borderRadius: radius.lg,
+    borderWidth: 1,
+    paddingVertical: 6,
+    paddingHorizontal: 6,
+  },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 5,
-    paddingHorizontal: 2,
+    gap: 4,
   },
   yearGroup: {
     flexDirection: 'row',
     borderRadius: radius.pill,
-    padding: 3,
+    padding: 2,
     gap: 2,
   },
   yearPill: {
@@ -123,27 +131,17 @@ const stripStyles = StyleSheet.create({
     paddingVertical: 5,
     borderRadius: radius.pill,
   },
-  yearText: {
-    fontFamily: font.bold,
-    fontSize: 11.5,
-  },
-  sep: {
-    width: 1,
-    height: 18,
-    marginHorizontal: 4,
-  },
+  yearText: { fontFamily: font.bold, fontSize: 11.5 },
+  sep: { width: 1, height: 16, marginHorizontal: 4 },
   monthPill: {
-    paddingHorizontal: 10,
-    paddingVertical: 6,
+    paddingHorizontal: 9,
+    paddingVertical: 5,
     borderRadius: radius.pill,
     borderWidth: 1,
   },
-  monthText: {
-    fontSize: 12.5,
-  },
+  monthText: { fontSize: 12 },
 });
 
-/** Short pill label rendered directly inside desktop calendar cells. */
 function shortTitle(title: string): string {
   return title
     .replace(/^Shri\s+/i, '')
@@ -162,7 +160,6 @@ export function MonthGrid({
   selected: IsoDate;
   eventsFor: (date: IsoDate) => CalendarEvent[];
   onSelect: (date: IsoDate) => void;
-  /** Desktop mode renders inline colored event pills inside each day cell. */
   spacious?: boolean;
 }) {
   const { colors, shadow } = useTheme();
@@ -185,7 +182,7 @@ export function MonthGrid({
             style={[
               type.micro,
               styles.weekday,
-              { color: index === 0 || index === 6 ? colors.accentInk : colors.inkFaint },
+              { color: index === 0 || index === 6 ? colors.hot : colors.inkFaint },
             ]}
           >
             {spacious ? ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][index] : initial}
@@ -193,9 +190,9 @@ export function MonthGrid({
         ))}
       </View>
 
-      <View style={[styles.weeks, spacious && { gap: 6 }]}>
+      <View style={[styles.weeks, spacious && { gap: 5 }]}>
         {weeks.map((week, weekIndex) => (
-          <View key={weekIndex} style={[styles.week, spacious && { gap: 6 }]}>
+          <View key={weekIndex} style={[styles.week, spacious && { gap: 5 }]}>
             {week.map((date) => {
               const inMonth = isSameMonth(date, month);
               const today = isToday(date);
@@ -204,6 +201,7 @@ export function MonthGrid({
 
               const categories = [...new Set(events.map((e) => e.category))] as EventCategory[];
               const hasPuja = categories.includes('puja');
+              const hasFestival = categories.includes('religious_festival');
               const overflow = categories.length - MAX_MARKERS;
 
               if (spacious) {
@@ -218,20 +216,20 @@ export function MonthGrid({
                       styles.spaciousCell,
                       {
                         backgroundColor: isSelected
-                          ? colors.ink
+                          ? colors.hot
                           : hasPuja && inMonth
                             ? colors.hotSoft
-                            : today
+                            : hasFestival && inMonth
                               ? colors.accentSoft
                               : colors.paperSunken,
                         borderColor: isSelected
-                          ? colors.ink
+                          ? colors.hotDeep
                           : today
                             ? colors.hot
                             : hasPuja && inMonth
-                              ? `${colors.hot}35`
+                              ? `${colors.hot}40`
                               : 'transparent',
-                        opacity: inMonth ? (pressed ? 0.8 : 1) : 0.42,
+                        opacity: inMonth ? (pressed ? 0.8 : 1) : 0.38,
                       },
                     ]}
                   >
@@ -241,12 +239,10 @@ export function MonthGrid({
                           styles.spaciousDayNum,
                           {
                             color: isSelected
-                              ? colors.paper
-                              : today
+                              ? '#FFFDF9'
+                              : today || hasPuja
                                 ? colors.hot
-                                : hasPuja
-                                  ? colors.hot
-                                  : colors.ink,
+                                : colors.ink,
                           },
                         ]}
                       >
@@ -260,14 +256,19 @@ export function MonthGrid({
                     <View style={styles.pillStack}>
                       {events.slice(0, 2).map((ev) => {
                         const c = colorFor(ev.category);
-                        const bg = isSelected ? 'rgba(255,255,255,0.16)' : softFor(ev.category);
+                        const bg = isSelected ? 'rgba(255,255,255,0.22)' : softFor(ev.category);
                         return (
                           <View key={ev.id} style={[styles.miniEvent, { backgroundColor: bg }]}>
-                            <View style={[styles.miniBar, { backgroundColor: c }]} />
+                            <View
+                              style={[
+                                styles.miniBar,
+                                { backgroundColor: isSelected ? '#FBC252' : c },
+                              ]}
+                            />
                             <Text
                               style={[
                                 styles.miniText,
-                                { color: isSelected ? colors.paper : c },
+                                { color: isSelected ? '#FFFDF9' : c },
                               ]}
                               numberOfLines={1}
                             >
@@ -280,7 +281,7 @@ export function MonthGrid({
                         <Text
                           style={[
                             styles.moreText,
-                            { color: isSelected ? 'rgba(255,255,255,0.7)' : colors.inkFaint },
+                            { color: isSelected ? 'rgba(255,255,255,0.85)' : colors.inkFaint },
                           ]}
                         >
                           +{events.length - 2} more
@@ -291,6 +292,7 @@ export function MonthGrid({
                 );
               }
 
+              // Compact mobile cell — fits entire 6-row month cleanly above the fold!
               return (
                 <Pressable
                   key={date}
@@ -300,48 +302,62 @@ export function MonthGrid({
                   accessibilityLabel={`${date}, ${events.length} events`}
                   style={({ pressed }) => [styles.cell, pressed && { opacity: 0.72 }]}
                 >
-                  <View
-                    style={[
-                      styles.plate,
-                      isSelected && [styles.plateSelected, { backgroundColor: colors.ink }],
-                      !isSelected &&
+                  {isSelected ? (
+                    <LinearGradient
+                      colors={[colors.pujaGradStart, colors.pujaGradEnd]}
+                      start={{ x: 0, y: 0 }}
+                      end={{ x: 1, y: 1 }}
+                      style={[styles.plate, styles.plateSelected]}
+                    >
+                      <Text style={[styles.dayText, { fontFamily: font.extrabold, color: '#FFFDF9' }]}>
+                        {dayNumber(date)}
+                      </Text>
+                    </LinearGradient>
+                  ) : (
+                    <View
+                      style={[
+                        styles.plate,
                         today && {
                           backgroundColor: colors.hotSoft,
                           borderWidth: 1.5,
                           borderColor: colors.hot,
                         },
-                      !isSelected &&
                         !today &&
-                        hasPuja &&
-                        inMonth && {
-                          backgroundColor: colors.hotSoft,
-                        },
-                    ]}
-                  >
-                    <Text
-                      style={[
-                        styles.dayText,
-                        {
-                          fontFamily:
-                            today || isSelected || (hasPuja && inMonth)
-                              ? font.extrabold
-                              : font.semibold,
-                          color: isSelected
-                            ? colors.paper
-                            : today
+                          hasPuja &&
+                          inMonth && {
+                            backgroundColor: colors.hotSoft,
+                          },
+                        !today &&
+                          !hasPuja &&
+                          hasFestival &&
+                          inMonth && {
+                            backgroundColor: colors.accentSoft,
+                          },
+                      ]}
+                    >
+                      <Text
+                        style={[
+                          styles.dayText,
+                          {
+                            fontFamily:
+                              today || (hasPuja && inMonth) ? font.extrabold : font.semibold,
+                            color: today
                               ? colors.hot
                               : !inMonth
                                 ? colors.inkFaint
                                 : hasPuja
                                   ? colors.hot
-                                  : colors.ink,
-                          opacity: inMonth ? 1 : 0.42,
-                        },
-                      ]}
-                    >
-                      {dayNumber(date)}
-                    </Text>
-                  </View>
+                                  : hasFestival
+                                    ? colors.accentInk
+                                    : colors.ink,
+                            opacity: inMonth ? 1 : 0.38,
+                          },
+                        ]}
+                      >
+                        {dayNumber(date)}
+                      </Text>
+                    </View>
+                  )}
 
                   <View style={styles.markers}>
                     {categories.slice(0, MAX_MARKERS).map((category) => (
@@ -350,9 +366,9 @@ export function MonthGrid({
                         style={[
                           styles.marker,
                           {
-                            width: category === 'puja' ? 11 : 5,
-                            backgroundColor: isSelected ? colors.accent : colorFor(category),
-                            opacity: inMonth ? 1 : 0.35,
+                            width: category === 'puja' ? 10 : 5,
+                            backgroundColor: isSelected ? colors.hot : colorFor(category),
+                            opacity: inMonth ? 1 : 0.3,
                           },
                         ]}
                       />
@@ -377,14 +393,14 @@ const styles = StyleSheet.create({
   card: {
     borderRadius: radius.xl,
     borderWidth: 1,
-    paddingHorizontal: space.sm + 4,
-    paddingTop: space.md,
-    paddingBottom: space.md,
+    paddingHorizontal: space.sm + 2,
+    paddingTop: space.sm + 2,
+    paddingBottom: space.sm + 2,
   },
   weekdays: {
     flexDirection: 'row',
-    paddingBottom: space.sm + 2,
-    marginBottom: space.sm,
+    paddingBottom: 6,
+    marginBottom: 4,
     borderBottomWidth: StyleSheet.hairlineWidth,
   },
   weekday: {
@@ -392,56 +408,55 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     textTransform: 'uppercase',
   },
-  weeks: { gap: 4 },
+  weeks: { gap: 1 },
   week: { flexDirection: 'row' },
   cell: {
     flex: 1,
     alignItems: 'center',
-    paddingVertical: 3,
-    gap: 4,
+    paddingVertical: 2,
+    gap: 2,
   },
   plate: {
-    width: 38,
-    height: 36,
-    borderRadius: radius.md,
+    width: 34,
+    height: 31,
+    borderRadius: radius.sm + 1,
     alignItems: 'center',
     justifyContent: 'center',
   },
   plateSelected: {
-    shadowColor: '#171219',
-    shadowOpacity: 0.2,
+    shadowColor: '#C6283B',
+    shadowOpacity: 0.28,
     shadowRadius: 8,
     shadowOffset: { width: 0, height: 3 },
-    elevation: 3,
+    elevation: 4,
   },
   dayText: {
-    fontSize: 14.5,
+    fontSize: 13.5,
     letterSpacing: -0.2,
   },
   markers: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 3,
-    height: 6,
+    gap: 2.5,
+    height: 5,
   },
   marker: {
-    height: 4,
+    height: 3.5,
     borderRadius: radius.pill,
   },
   overflow: {
     fontFamily: font.bold,
-    fontSize: 8.5,
+    fontSize: 8,
     lineHeight: 9,
   },
-  // Desktop spacious cell styles
   spaciousCell: {
     flex: 1,
-    minHeight: 82,
+    minHeight: 74,
     borderRadius: radius.md,
     borderWidth: 1.2,
-    padding: 6,
-    gap: 4,
+    padding: 5,
+    gap: 3,
   },
   spaciousHead: {
     flexDirection: 'row',
@@ -450,17 +465,11 @@ const styles = StyleSheet.create({
   },
   spaciousDayNum: {
     fontFamily: font.extrabold,
-    fontSize: 13.5,
+    fontSize: 13,
     letterSpacing: -0.2,
   },
-  todayDot: {
-    width: 6,
-    height: 6,
-    borderRadius: 3,
-  },
-  pillStack: {
-    gap: 3,
-  },
+  todayDot: { width: 6, height: 6, borderRadius: 3 },
+  pillStack: { gap: 2.5 },
   miniEvent: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -469,19 +478,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 4,
     paddingVertical: 2,
   },
-  miniBar: {
-    width: 3,
-    height: 8,
-    borderRadius: 2,
-  },
-  miniText: {
-    fontFamily: font.bold,
-    fontSize: 10,
-    flexShrink: 1,
-  },
-  moreText: {
-    fontFamily: font.semibold,
-    fontSize: 9.5,
-    paddingLeft: 2,
-  },
+  miniBar: { width: 3, height: 8, borderRadius: 2 },
+  miniText: { fontFamily: font.bold, fontSize: 10, flexShrink: 1 },
+  moreText: { fontFamily: font.semibold, fontSize: 9.5, paddingLeft: 2 },
 });

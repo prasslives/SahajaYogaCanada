@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
 import { View, StyleSheet, useWindowDimensions, type ViewStyle } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
+import { useTheme } from '../theme/useTheme';
 import { layout } from '../theme/tokens';
 
 export function useIsDesktop(): boolean {
@@ -7,9 +9,23 @@ export function useIsDesktop(): boolean {
   return width >= layout.desktopBreakpoint;
 }
 
+/** Full-screen luminous gradient backdrop replacing flat single-tone backgrounds. */
+export function AppBackdrop({ children }: { children: ReactNode }) {
+  const { colors } = useTheme();
+  return (
+    <LinearGradient
+      colors={[colors.paperGradientStart, colors.paperGradientMid, colors.paperGradientEnd]}
+      locations={[0, 0.45, 1]}
+      style={styles.backdrop}
+    >
+      {children}
+    </LinearGradient>
+  );
+}
+
 /**
- * Responsive layout container. Uses `wide` (1160px) for bento/split layouts on
- * desktop and `compact` (620px) for reading/list screens.
+ * Responsive layout container. Uses `wide` (1140px) for desktop split layouts
+ * and `compact` (580px) for single-column reading screens.
  */
 export function ScreenColumn({
   children,
@@ -34,6 +50,9 @@ export function ScreenColumn({
 }
 
 const styles = StyleSheet.create({
+  backdrop: {
+    flex: 1,
+  },
   column: {
     width: '100%',
     alignSelf: 'center',
