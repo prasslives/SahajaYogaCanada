@@ -9,7 +9,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { join } from 'node:path';
 import { TORONTO, moonDaysBetween } from '../../src/lib/panchang';
 import { festivalsBetween, type FestivalOccurrence } from '../../src/lib/festivals';
-import { eclipsesBetween } from '../../src/lib/eclipses';
+import { eclipsesForLocation } from '../../src/lib/eclipses';
 import { parseCabellaFeed, cabellaFeedUrl, type CabellaPuja } from '../../src/lib/cabella';
 import { localPujasBetween } from '../../src/lib/sahaja-pujas';
 import {
@@ -108,8 +108,8 @@ async function main() {
   console.log(`  ${localPujas.length} local pujas`);
 
   console.log('Computing eclipses...');
-  const eclipses = eclipsesBetween(FROM, TO);
-  console.log(`  ${eclipses.length} visible from Canada`);
+  const eclipses = eclipsesForLocation(TORONTO, FROM, TO);
+  console.log(`  ${eclipses.length} Hindu Panchang eclipses visible from ${TORONTO.name}`);
 
   // Link each puja to the festival it celebrates, in the same year.
   const links = pujas

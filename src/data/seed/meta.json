@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T18:58:45.757Z",
+  "generatedAt": "2026-12-23T19:16:24.106Z",
   "range": {
     "from": "2026-01-01",
     "to": "2030-12-31"
@@ -14,7 +14,7 @@
     "localPujas": 8,
     "festivals": 270,
     "moonDays": 371,
-    "eclipses": 14,
+    "eclipses": 8,
     "links": 16
   }
 }

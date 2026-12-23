@@ -4,13 +4,13 @@
     "kind": "lunar",
     "subtype": "total",
     "visibleInCanada": true,
-    "beginAt": "2026-03-03T08:44:01.948Z",
+    "beginAt": "2026-03-03T09:49:45.126Z",
     "maxAt": "2026-03-03T11:33:40.289Z",
-    "endAt": "2026-03-03T14:23:18.629Z",
+    "endAt": "2026-03-03T13:17:35.451Z",
     "magnitude": 1,
     "observedFrom": "Toronto",
     "timeZone": "America/Toronto",
-    "visibilityNote": "Visible from Toronto and 9 other Canadian cities checked."
+    "visibilityNote": "Chandra Grahan (total lunar eclipse). Visible from Toronto (partially below horizon near moonset)."
   },
   {
     "date": "2026-08-12",
@@ -23,72 +23,33 @@
     "obscuration": 0.08135429490383692,
     "observedFrom": "Toronto",
     "timeZone": "America/Toronto",
-    "visibilityNote": "Seen from Toronto as a partial eclipse, 8% of the Sun covered."
+    "visibilityNote": "Surya Grahan (partial solar eclipse). Visible from Toronto with 8% of the Sun covered."
   },
   {
-    "date": "2026-08-28",
+    "date": "2026-08-27",
     "kind": "lunar",
     "subtype": "partial",
     "visibleInCanada": true,
-    "beginAt": "2026-08-28T01:23:36.001Z",
+    "beginAt": "2026-08-28T02:33:23.786Z",
     "maxAt": "2026-08-28T04:12:49.076Z",
-    "endAt": "2026-08-28T07:02:02.150Z",
+    "endAt": "2026-08-28T05:52:14.365Z",
     "magnitude": 0.9660555933354023,
     "observedFrom": "Toronto",
     "timeZone": "America/Toronto",
-    "visibilityNote": "Visible from Toronto and 9 other Canadian cities checked."
-  },
-  {
-    "date": "2027-02-20",
-    "kind": "lunar",
-    "subtype": "penumbral",
-    "visibleInCanada": true,
-    "beginAt": "2027-02-20T21:11:52.109Z",
-    "maxAt": "2027-02-20T23:12:44.142Z",
-    "endAt": "2027-02-21T01:13:36.174Z",
-    "magnitude": 0,
-    "observedFrom": "Toronto",
-    "timeZone": "America/Toronto",
-    "visibilityNote": "Visible from Toronto and 7 other Canadian cities checked."
-  },
-  {
-    "date": "2027-08-02",
-    "kind": "solar",
-    "subtype": "partial",
-    "visibleInCanada": true,
-    "beginAt": "2027-08-02T07:59:16.437Z",
-    "maxAt": "2027-08-02T08:39:32.699Z",
-    "endAt": "2027-08-02T09:21:42.039Z",
-    "obscuration": 0.29089470294531644,
-    "observedFrom": "St. John's",
-    "timeZone": "America/St_Johns",
-    "visibilityNote": "Not visible from Toronto. Times shown for St. John's. Also visible from St. John's."
-  },
-  {
-    "date": "2027-08-17",
-    "kind": "lunar",
-    "subtype": "penumbral",
-    "visibleInCanada": true,
-    "beginAt": "2027-08-17T05:23:58.869Z",
-    "maxAt": "2027-08-17T07:13:44.931Z",
-    "endAt": "2027-08-17T09:03:30.992Z",
-    "magnitude": 0,
-    "observedFrom": "Toronto",
-    "timeZone": "America/Toronto",
-    "visibilityNote": "Visible from Toronto and 9 other Canadian cities checked."
+    "visibilityNote": "Chandra Grahan (partial lunar eclipse). Full umbral phase visible from Toronto."
   },
   {
     "date": "2028-01-11",
     "kind": "lunar",
     "subtype": "partial",
     "visibleInCanada": true,
-    "beginAt": "2028-01-12T02:07:16.967Z",
+    "beginAt": "2028-01-12T03:43:52.796Z",
     "maxAt": "2028-01-12T04:13:00.859Z",
-    "endAt": "2028-01-12T06:18:44.750Z",
+    "endAt": "2028-01-12T04:42:08.921Z",
     "magnitude": 0.027473403317542226,
     "observedFrom": "Toronto",
     "timeZone": "America/Toronto",
-    "visibilityNote": "Visible from Toronto and 9 other Canadian cities checked."
+    "visibilityNote": "Chandra Grahan (partial lunar eclipse). Full umbral phase visible from Toronto."
   },
   {
     "date": "2028-01-26",
@@ -101,20 +62,7 @@
     "obscuration": 0.00963392362031343,
     "observedFrom": "Toronto",
     "timeZone": "America/Toronto",
-    "visibilityNote": "Seen from Toronto as a partial eclipse, 1% of the Sun covered."
-  },
-  {
-    "date": "2028-12-31",
-    "kind": "lunar",
-    "subtype": "total",
-    "visibleInCanada": true,
-    "beginAt": "2028-12-31T14:03:27.574Z",
-    "maxAt": "2028-12-31T16:51:54.549Z",
-    "endAt": "2028-12-31T19:40:21.523Z",
-    "magnitude": 1,
-    "observedFrom": "Toronto",
-    "timeZone": "America/Toronto",
-    "visibilityNote": "Not visible from Toronto. Visible from Vancouver, Whitehorse, Calgary, Winnipeg, Iqaluit."
+    "visibilityNote": "Surya Grahan (partial solar eclipse). Visible from Toronto with 1% of the Sun covered."
   },
   {
     "date": "2029-01-14",
@@ -127,58 +75,32 @@
     "obscuration": 0.516873897887264,
     "observedFrom": "Toronto",
     "timeZone": "America/Toronto",
-    "visibilityNote": "Seen from Toronto as a partial eclipse, 52% of the Sun covered."
-  },
-  {
-    "date": "2029-06-11",
-    "kind": "solar",
-    "subtype": "partial",
-    "visibleInCanada": true,
-    "beginAt": "2029-06-12T04:13:12.829Z",
-    "maxAt": "2029-06-12T04:53:57.158Z",
-    "endAt": "2029-06-12T05:33:26.351Z",
-    "obscuration": 0.17920522344378328,
-    "observedFrom": "Whitehorse",
-    "timeZone": "America/Whitehorse",
-    "visibilityNote": "Not visible from Toronto. Times shown for Whitehorse. Also visible from Whitehorse."
+    "visibilityNote": "Surya Grahan (partial solar eclipse). Visible from Toronto with 52% of the Sun covered."
   },
   {
     "date": "2029-06-25",
     "kind": "lunar",
     "subtype": "total",
     "visibleInCanada": true,
-    "beginAt": "2029-06-26T00:34:13.021Z",
+    "beginAt": "2029-06-26T01:32:01.998Z",
     "maxAt": "2029-06-26T03:22:06.538Z",
-    "endAt": "2029-06-26T06:10:00.054Z",
+    "endAt": "2029-06-26T05:12:11.077Z",
     "magnitude": 1,
     "observedFrom": "Toronto",
     "timeZone": "America/Toronto",
-    "visibilityNote": "Visible from Toronto and 8 other Canadian cities checked."
+    "visibilityNote": "Chandra Grahan (total lunar eclipse). Full umbral phase visible from Toronto."
   },
   {
     "date": "2029-12-20",
     "kind": "lunar",
     "subtype": "total",
     "visibleInCanada": true,
-    "beginAt": "2029-12-20T19:42:34.436Z",
+    "beginAt": "2029-12-20T20:54:54.738Z",
     "maxAt": "2029-12-20T22:41:54.610Z",
-    "endAt": "2029-12-21T01:41:14.783Z",
+    "endAt": "2029-12-21T00:28:54.481Z",
     "magnitude": 1,
     "observedFrom": "Toronto",
     "timeZone": "America/Toronto",
-    "visibilityNote": "Visible from Toronto and 9 other Canadian cities checked."
-  },
-  {
-    "date": "2030-12-09",
-    "kind": "lunar",
-    "subtype": "penumbral",
-    "visibleInCanada": true,
-    "beginAt": "2030-12-09T20:07:30.214Z",
-    "maxAt": "2030-12-09T22:27:32.805Z",
-    "endAt": "2030-12-10T00:47:35.395Z",
-    "magnitude": 0,
-    "observedFrom": "Toronto",
-    "timeZone": "America/Toronto",
-    "visibilityNote": "Visible from Toronto and 9 other Canadian cities checked."
+    "visibilityNote": "Chandra Grahan (total lunar eclipse). Visible from Toronto (partially below horizon near moonrise)."
   }
 ]

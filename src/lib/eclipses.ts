@@ -1,40 +1,20 @@
 /**
- * Eclipse computation, filtered to what is actually visible from Canada.
+ * Location-aware eclipse computation following Hindu Panchang (Grahan) rules.
  *
- * A global eclipse catalogue is not useful to the collective -- an annular
- * eclipse over Antarctica is not something anyone here will see. So every
- * eclipse is tested against a spread of Canadian cities, and the local
- * circumstances reported are Toronto's, since that is where the community is.
+ * - Excludes penumbral lunar eclipses (only umbral partial/total Chandra Grahan
+ *   and partial/annular/total Surya Grahan are observed in Hindu Panchang).
+ * - Lunar eclipse timings report the umbral Grahan window (Sparsha -> Madhya
+ *   -> Moksha) rather than the invisible penumbral phase.
+ * - Visibility and all local start/maximum/end timings are calculated for the
+ *   user's chosen global Panchang location.
  */
 import * as Astronomy from 'astronomy-engine';
-import type { Eclipse, IsoDate } from '../domain/types';
 import { formatInTimeZone } from 'date-fns-tz';
+import type { Eclipse, IsoDate } from '../domain/types';
+import { TORONTO, type PanchangLocation } from './panchang';
 
-interface City {
-  name: string;
-  observer: Astronomy.Observer;
-  timeZone: string;
-}
-
-/** Spread wide enough that any eclipse touching Canada hits at least one. */
-const CANADIAN_CITIES: City[] = [
-  { name: 'Vancouver', observer: new Astronomy.Observer(49.2827, -123.1207, 70), timeZone: 'America/Vancouver' },
-  { name: 'Whitehorse', observer: new Astronomy.Observer(60.7212, -135.0568, 640), timeZone: 'America/Whitehorse' },
-  { name: 'Calgary', observer: new Astronomy.Observer(51.0447, -114.0719, 1045), timeZone: 'America/Edmonton' },
-  { name: 'Winnipeg', observer: new Astronomy.Observer(49.8951, -97.1384, 232), timeZone: 'America/Winnipeg' },
-  { name: 'Iqaluit', observer: new Astronomy.Observer(63.7467, -68.5170, 34), timeZone: 'America/Iqaluit' },
-  { name: 'Toronto', observer: new Astronomy.Observer(43.6532, -79.3832, 76), timeZone: 'America/Toronto' },
-  { name: 'Ottawa', observer: new Astronomy.Observer(45.4215, -75.6972, 70), timeZone: 'America/Toronto' },
-  { name: 'Montreal', observer: new Astronomy.Observer(45.5019, -73.5674, 36), timeZone: 'America/Montreal' },
-  { name: 'Halifax', observer: new Astronomy.Observer(44.6488, -63.5752, 30), timeZone: 'America/Halifax' },
-  { name: "St. John's", observer: new Astronomy.Observer(47.5615, -52.7126, 60), timeZone: 'America/St_Johns' },
-];
-
-const TORONTO = CANADIAN_CITIES.find((c) => c.name === 'Toronto')!;
-const TORONTO_TZ = 'America/Toronto';
-
-const localDate = (instant: Date): IsoDate =>
-  formatInTimeZone(instant, TORONTO_TZ, 'yyyy-MM-dd');
+const observerFor = (loc: PanchangLocation) =>
+  new Astronomy.Observer(loc.latitude, loc.longitude, loc.elevation);
 
 /** Moon's altitude in degrees at a place and time; negative means below horizon. */
 function moonAltitude(observer: Astronomy.Observer, instant: Date): number {
@@ -46,113 +26,137 @@ const minutesAfter = (instant: Date, minutes: number) =>
   new Date(instant.getTime() + minutes * 60000);
 
 /**
- * Lunar eclipses between two dates that can be seen from somewhere in Canada.
- *
- * A lunar eclipse is visible anywhere the Moon is above the horizon while it is
- * happening, so visibility is a simple altitude test rather than a path
- * calculation.
+ * Umbral lunar eclipses (Chandra Grahan — partial or total only) visible from
+ * `loc`. Penumbral lunar eclipses are excluded per Hindu Panchang tradition.
  */
-export function lunarEclipsesBetween(from: Date, to: Date): Eclipse[] {
+export function lunarEclipsesForLocation(
+  loc: PanchangLocation,
+  from: Date,
+  to: Date,
+): Eclipse[] {
+  const observer = observerFor(loc);
   const out: Eclipse[] = [];
   let eclipse = Astronomy.SearchLunarEclipse(from);
 
   while (eclipse.peak.date <= to) {
-    const peak = eclipse.peak.date;
-    // sd_* are semi-durations in minutes from peak.
-    const penumbralBegin = minutesAfter(peak, -eclipse.sd_penum);
-    const penumbralEnd = minutesAfter(peak, eclipse.sd_penum);
+    if (eclipse.kind !== 'penumbral' && eclipse.sd_partial > 0) {
+      const peak = eclipse.peak.date;
+      const umbralBegin = minutesAfter(peak, -eclipse.sd_partial);
+      const umbralEnd = minutesAfter(peak, eclipse.sd_partial);
 
-    const visibleFrom = CANADIAN_CITIES.filter((city) =>
-      [penumbralBegin, peak, penumbralEnd].some(
-        (instant) => moonAltitude(city.observer, instant) > 0,
-      ),
-    );
+      const beginAlt = moonAltitude(observer, umbralBegin);
+      const peakAlt = moonAltitude(observer, peak);
+      const endAlt = moonAltitude(observer, umbralEnd);
 
-    if (visibleFrom.length > 0) {
-      const torontoVisible = moonAltitude(TORONTO.observer, peak) > 0;
-      out.push({
-        date: localDate(peak),
-        kind: 'lunar',
-        subtype: eclipse.kind as Eclipse['subtype'],
-        visibleInCanada: true,
-        beginAt: penumbralBegin.toISOString(),
-        maxAt: peak.toISOString(),
-        endAt: penumbralEnd.toISOString(),
-        magnitude: eclipse.obscuration,
-        // A lunar eclipse happens at one instant worldwide, so Toronto time is
-        // always meaningful even when the Moon is below the horizon here.
-        observedFrom: 'Toronto',
-        timeZone: TORONTO_TZ,
-        visibilityNote: torontoVisible
-          ? `Visible from Toronto and ${visibleFrom.length - 1} other Canadian cities checked.`
-          : `Not visible from Toronto. Visible from ${visibleFrom.map((c) => c.name).join(', ')}.`,
-      });
+      if (beginAlt > 0 || peakAlt > 0 || endAlt > 0) {
+        // Key by when the umbral eclipse begins locally so evening eclipses
+        // that peak just after midnight (e.g. Aug 27, 2026 10:33 PM EDT) land
+        // on the evening they are observed, matching Drik Panchang.
+        const localDate = formatInTimeZone(umbralBegin, loc.timeZone, 'yyyy-MM-dd');
+        const label =
+          eclipse.kind === 'total' ? 'total lunar eclipse' : 'partial lunar eclipse';
+        const horizonDetail =
+          beginAlt > 0 && peakAlt > 0 && endAlt > 0
+            ? `Full umbral phase visible from ${loc.name}.`
+            : peakAlt > 0
+              ? `Visible from ${loc.name} (partially below horizon near ${beginAlt <= 0 ? 'moonrise' : 'moonset'}).`
+              : `Partially visible from ${loc.name} near ${beginAlt > 0 ? 'moonset' : 'moonrise'}.`;
+
+        out.push({
+          date: localDate,
+          kind: 'lunar',
+          subtype: eclipse.kind as Eclipse['subtype'],
+          visibleInCanada: true,
+          beginAt: umbralBegin.toISOString(),
+          maxAt: peak.toISOString(),
+          endAt: umbralEnd.toISOString(),
+          magnitude: eclipse.obscuration,
+          observedFrom: loc.name,
+          timeZone: loc.timeZone,
+          visibilityNote: `Chandra Grahan (${label}). ${horizonDetail}`,
+        });
+      }
     }
 
     eclipse = Astronomy.NextLunarEclipse(eclipse.peak);
   }
+
   return out;
 }
 
 /**
- * Solar eclipses between two dates that are visible from somewhere in Canada,
- * with Toronto's local circumstances where Toronto sees it.
+ * Solar eclipses (Surya Grahan — partial, annular, or total) visible from
+ * `loc`, with exact local timings and solar disc obscuration.
  */
-export function solarEclipsesBetween(from: Date, to: Date): Eclipse[] {
+export function solarEclipsesForLocation(
+  loc: PanchangLocation,
+  from: Date,
+  to: Date,
+): Eclipse[] {
+  const observer = observerFor(loc);
   const out: Eclipse[] = [];
   let global = Astronomy.SearchGlobalSolarEclipse(from);
 
   while (global.peak.date <= to) {
     const searchStart = new Date(global.peak.date.getTime() - 2 * 86400000);
+    try {
+      const local = Astronomy.SearchLocalSolarEclipse(searchStart, observer);
+      const sameEvent =
+        Math.abs(local.peak.time.date.getTime() - global.peak.date.getTime()) < 86400000;
+      const visible =
+        sameEvent &&
+        (local.peak.altitude > 0 ||
+          (local.partial_begin?.altitude ?? -1) > 0 ||
+          (local.partial_end?.altitude ?? -1) > 0);
 
-    // Ask each city for its own local circumstances of this same eclipse.
-    const sightings = CANADIAN_CITIES.map((city) => {
-      try {
-        const local = Astronomy.SearchLocalSolarEclipse(searchStart, city.observer);
-        // Guard against the search skipping to a later eclipse entirely.
-        const sameEvent =
-          Math.abs(local.peak.time.date.getTime() - global.peak.date.getTime()) < 86400000;
-        if (!sameEvent || local.peak.altitude <= 0) return null;
-        return { city, local };
-      } catch {
-        return null;
+      if (visible) {
+        const pct = Math.round(local.obscuration * 100);
+        const subtype = local.kind as Eclipse['subtype'];
+        const localDate = formatInTimeZone(local.peak.time.date, loc.timeZone, 'yyyy-MM-dd');
+
+        out.push({
+          date: localDate,
+          kind: 'solar',
+          subtype,
+          visibleInCanada: true,
+          beginAt: local.partial_begin?.time.date.toISOString(),
+          maxAt: local.peak.time.date.toISOString(),
+          endAt: local.partial_end?.time.date.toISOString(),
+          obscuration: local.obscuration,
+          observedFrom: loc.name,
+          timeZone: loc.timeZone,
+          visibilityNote: `Surya Grahan (${subtype} solar eclipse). Visible from ${loc.name} with ${pct}% of the Sun covered.`,
+        });
       }
-    }).filter((s): s is NonNullable<typeof s> => s !== null);
-
-    if (sightings.length > 0) {
-      const toronto = sightings.find((s) => s.city.name === 'Toronto');
-      const best = toronto ?? sightings[0];
-      const info = best.local;
-
-      out.push({
-        date: formatInTimeZone(info.peak.time.date, best.city.timeZone, 'yyyy-MM-dd'),
-        kind: 'solar',
-        subtype: info.kind as Eclipse['subtype'],
-        visibleInCanada: true,
-        beginAt: info.partial_begin?.time.date.toISOString(),
-        maxAt: info.peak.time.date.toISOString(),
-        endAt: info.partial_end?.time.date.toISOString(),
-        obscuration: info.obscuration,
-        observedFrom: best.city.name,
-        timeZone: best.city.timeZone,
-        visibilityNote: toronto
-          ? `Seen from Toronto as a ${info.kind} eclipse, ${(info.obscuration * 100).toFixed(0)}% of the Sun covered.`
-          : `Not visible from Toronto. Times shown for ${best.city.name}. Also visible from ${sightings
-              .map((s) => s.city.name)
-              .join(', ')}.`,
-      });
+    } catch {
+      // Eclipse not visible from this observer location.
     }
 
     global = Astronomy.NextGlobalSolarEclipse(global.peak);
   }
+
   return out;
 }
 
-/** Every eclipse visible from Canada in a span, sorted by date. */
-export function eclipsesBetween(from: IsoDate, to: IsoDate): Eclipse[] {
+/** Every Hindu-Panchang eclipse visible from `loc` in a date span, sorted chronologically. */
+export function eclipsesForLocation(
+  loc: PanchangLocation,
+  from: IsoDate,
+  to: IsoDate,
+): Eclipse[] {
   const start = new Date(`${from}T00:00:00Z`);
   const end = new Date(`${to}T23:59:59Z`);
-  return [...lunarEclipsesBetween(start, end), ...solarEclipsesBetween(start, end)].sort(
-    (a, b) => a.maxAt.localeCompare(b.maxAt),
-  );
+  return [
+    ...lunarEclipsesForLocation(loc, start, end),
+    ...solarEclipsesForLocation(loc, start, end),
+  ].sort((a, b) => a.maxAt.localeCompare(b.maxAt));
+}
+
+/** Convenience wrapper defaulting to Toronto for diagnostic scripts. */
+export function eclipsesBetween(
+  from: IsoDate,
+  to: IsoDate,
+  loc: PanchangLocation = TORONTO,
+): Eclipse[] {
+  return eclipsesForLocation(loc, from, to);
 }

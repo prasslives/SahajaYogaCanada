@@ -325,8 +325,8 @@ const html = `<title>Panchang Seed Review</title>
   </section>
 
   <section>
-    <div class="section-head"><div class="eyebrow">Astronomical</div><h2>Eclipses visible from Canada</h2></div>
-    <p class="note">Only eclipses actually visible from somewhere in Canada are included. Times are local to the city named &mdash; Toronto wherever Toronto can see it.</p>
+    <div class="section-head"><div class="eyebrow">Astronomical</div><h2>Eclipses visible from Toronto (Hindu Panchang)</h2></div>
+    <p class="note">Only umbral lunar eclipses (partial &amp; total Chandra Grahan) and solar eclipses (Surya Grahan) actually visible from the active city are included. Penumbral lunar eclipses are excluded per Hindu Panchang tradition.</p>
     <div class="scroll"><table>
       <thead><tr><th>Date</th><th>Type</th><th>Begins</th><th>Maximum</th><th>Ends</th><th>Times for</th><th>Visibility</th></tr></thead>
       <tbody>${eclipseRows}</tbody>

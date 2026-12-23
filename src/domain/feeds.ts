@@ -122,7 +122,7 @@ export const FEEDS: Feed[] = [
     id: 'eclipses',
     group: 'sky',
     title: 'Eclipses',
-    detail: 'Solar and lunar eclipses visible from Canada, with local timings.',
+    detail: 'Hindu Panchang solar & lunar eclipses (Grahan) visible from your chosen city.',
     category: 'astronomical',
     defaultOn: false,
   },

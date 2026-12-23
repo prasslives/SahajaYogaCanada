@@ -24,6 +24,7 @@ import {
   type PanchangLocation,
 } from '../lib/panchang';
 import { festivalsBetween, type FestivalOccurrence } from '../lib/festivals';
+import { eclipsesForLocation } from '../lib/eclipses';
 import { localPujasBetween, type LocalPuja } from '../lib/sahaja-pujas';
 import { CALENDAR_MAX_DATE, CALENDAR_MIN_DATE } from '../lib/dates';
 import { usePreferences } from '../state/preferences';
@@ -142,6 +143,7 @@ function buildDataset(
   festivals: FestivalOccurrence[],
   localPujas: LocalPuja[],
   moonDays: MoonDay[],
+  eclipses: Eclipse[],
   links: PujaFestivalLink[],
 ): CalendarDataset {
   const events: CalendarEvent[] = [];
@@ -223,7 +225,7 @@ function buildDataset(
     });
   }
 
-  for (const eclipse of eclipsesSeed as Eclipse[]) {
+  for (const eclipse of eclipses) {
     events.push({
       id: `eclipse:${eclipse.date}:${eclipse.kind}`,
       category: 'astronomical',
@@ -255,7 +257,7 @@ function buildDataset(
     location,
     events,
     eventsOn: (date: IsoDate) => byDate.get(date) ?? [],
-    eclipsesByDate: new Map((eclipsesSeed as Eclipse[]).map((e) => [e.date, e])),
+    eclipsesByDate: new Map(eclipses.map((e) => [e.date, e])),
     moonPhasesByDate,
     pujaLinks: links,
   };
@@ -276,11 +278,13 @@ export function getCalendarData(locationId: LocationId = DEFAULT_LOCATION_ID): C
       festivalsSeed as FestivalOccurrence[],
       localPujasSeed as LocalPuja[],
       moonDaysSeed as MoonDay[],
+      eclipsesSeed as Eclipse[],
       linksSeed as PujaFestivalLink[],
     );
   } else {
     const festivals = festivalsBetween(loc, CALENDAR_MIN_DATE, CALENDAR_MAX_DATE);
     const moonDays = moonDaysBetween(loc, CALENDAR_MIN_DATE, CALENDAR_MAX_DATE);
+    const eclipses = eclipsesForLocation(loc, CALENDAR_MIN_DATE, CALENDAR_MAX_DATE);
     const cabellaKeys = new Set(
       pujasSeed.map((p) => `${p.pujaDate}:${p.title.toLowerCase().trim()}`),
     );
@@ -311,7 +315,7 @@ export function getCalendarData(locationId: LocationId = DEFAULT_LOCATION_ID): C
       })
       .filter((l): l is PujaFestivalLink => l !== null);
 
-    dataset = buildDataset(loc, festivals, localPujas, moonDays, links);
+    dataset = buildDataset(loc, festivals, localPujas, moonDays, eclipses, links);
   }
 
   datasetCache.set(locationId, dataset);
