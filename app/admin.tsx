@@ -468,12 +468,12 @@ export default function AdminScreen() {
                 </View>
               ) : null}
 
-              <View style={[styles.columns, !isDesktop && { flexDirection: 'column' }]}>
+              <View style={isDesktop ? styles.columnsDesktop : styles.columnsStacked}>
                 {/* Left Column: Clean Single-Flow Event Form */}
                 <View
                   style={[
                     styles.card,
-                    styles.formCol,
+                    isDesktop ? styles.formColDesktop : styles.fullWidthCol,
                     shadow.card,
                     { backgroundColor: colors.card, borderColor: colors.rule },
                   ]}
@@ -784,7 +784,7 @@ export default function AdminScreen() {
                 </View>
 
                 {/* Right Column: Live Events List + Coordinator Roster */}
-                <View style={styles.listCol}>
+                <View style={[styles.listColBase, isDesktop ? styles.listColDesktop : styles.fullWidthCol]}>
                   <View
                     style={[
                       styles.card,
@@ -998,13 +998,19 @@ const styles = StyleSheet.create({
     paddingVertical: 4,
     borderRadius: radius.pill,
   },
-  columns: {
+  columnsDesktop: {
     flexDirection: 'row',
     alignItems: 'flex-start',
     gap: space.lg,
   },
-  formCol: { flex: 1.25, minWidth: 0 },
-  listCol: { flex: 0.95, minWidth: 0, gap: space.lg },
+  columnsStacked: {
+    flexDirection: 'column',
+    gap: space.lg,
+  },
+  formColDesktop: { flex: 1.25, minWidth: 0 },
+  listColBase: { gap: space.lg },
+  listColDesktop: { flex: 0.95, minWidth: 0 },
+  fullWidthCol: { width: '100%' },
   card: {
     borderRadius: radius.xl,
     borderWidth: 1,

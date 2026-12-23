@@ -128,6 +128,7 @@ export default function MonthScreen() {
                 accessibilityRole="button"
                 style={({ pressed }) => [
                   styles.bentoWrap,
+                  isDesktop && styles.bentoFlex,
                   shadow.lifted,
                   pressed && { opacity: 0.9, transform: [{ scale: 0.992 }] },
                 ]}
@@ -165,6 +166,7 @@ export default function MonthScreen() {
                 accessibilityRole="button"
                 style={({ pressed }) => [
                   styles.bentoWrap,
+                  isDesktop && styles.bentoFlex,
                   shadow.lifted,
                   pressed && { opacity: 0.9, transform: [{ scale: 0.992 }] },
                 ]}
@@ -282,9 +284,12 @@ const styles = StyleSheet.create({
     flexDirection: 'column',
   },
   bentoWrap: {
-    flex: 1,
     borderRadius: radius.xl,
     overflow: 'hidden',
+  },
+  bentoFlex: {
+    flex: 1,
+    minWidth: 0,
   },
   bentoCard: {
     paddingVertical: space.md + 4,
