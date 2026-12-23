@@ -20,6 +20,7 @@ import {
 } from '../src/components/Masthead';
 import { ScreenColumn, useIsDesktop } from '../src/components/ScreenShell';
 import { TogglePill } from '../src/components/TogglePill';
+import { DatePickerField, TimePickerField } from '../src/components/DateTimePickers';
 import { useAuth, type AdminMember, type AdminRole } from '../src/state/auth';
 import {
   uploadEventFlyer,
@@ -549,14 +550,11 @@ export default function AdminScreen() {
 
                   <View style={styles.field}>
                     <Text style={[type.micro, styles.label, { color: colors.inkSoft }]}>
-                      Date (YYYY-MM-DD) *
+                      Event Date *
                     </Text>
-                    <TextInput
+                    <DatePickerField
                       value={form.event_date}
-                      onChangeText={(event_date) => setForm((p) => ({ ...p, event_date }))}
-                      placeholder="2027-01-17"
-                      placeholderTextColor={colors.inkFaint}
-                      style={inputStyle}
+                      onChange={(event_date) => setForm((p) => ({ ...p, event_date }))}
                     />
                   </View>
 
@@ -587,26 +585,20 @@ export default function AdminScreen() {
                     <View style={styles.twoCol}>
                       <View style={styles.halfCol}>
                         <Text style={[type.micro, styles.label, { color: colors.inkSoft }]}>
-                          Start Time (24h)
+                          Start Time
                         </Text>
-                        <TextInput
+                        <TimePickerField
                           value={form.start_time}
-                          onChangeText={(start_time) => setForm((p) => ({ ...p, start_time }))}
-                          placeholder="10:00"
-                          placeholderTextColor={colors.inkFaint}
-                          style={inputStyle}
+                          onChange={(start_time) => setForm((p) => ({ ...p, start_time }))}
                         />
                       </View>
                       <View style={styles.halfCol}>
                         <Text style={[type.micro, styles.label, { color: colors.inkSoft }]}>
-                          End Time (24h)
+                          End Time
                         </Text>
-                        <TextInput
+                        <TimePickerField
                           value={form.end_time}
-                          onChangeText={(end_time) => setForm((p) => ({ ...p, end_time }))}
-                          placeholder="13:00"
-                          placeholderTextColor={colors.inkFaint}
-                          style={inputStyle}
+                          onChange={(end_time) => setForm((p) => ({ ...p, end_time }))}
                         />
                       </View>
                     </View>
