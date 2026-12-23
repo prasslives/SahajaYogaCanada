@@ -146,7 +146,14 @@ function buildPuja(fields: Record<string, string>): CabellaPuja | null {
   if (fields.DTEND) endDate.setUTCDate(endDate.getUTCDate() - 1);
   const weekendEnd = endDate.toISOString().slice(0, 10);
 
-  const description = fields.DESCRIPTION ? unescapeText(fields.DESCRIPTION) : '';
+  const rawDescription = fields.DESCRIPTION ? unescapeText(fields.DESCRIPTION) : '';
+  // The Events Calendar sometimes strips newlines between paragraphs when
+  // exporting iCal (e.g. "2027Hosting countries:" or ")Dates may vary").
+  const description = rawDescription
+    .replace(/([^\n])(Hosting countr(?:y|ies):)/gi, '$1\n$2')
+    .replace(/([^\n])(Dates may vary)/gi, '$1\n$2')
+    .replace(/[ \t]+\n/g, '\n')
+    .trim();
   const extracted = description ? extractPujaDate(description, weekendStart) : null;
 
   let pujaDate = extracted;

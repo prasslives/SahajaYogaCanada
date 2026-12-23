@@ -1,0 +1,331 @@
+import { View, Text, Pressable, StyleSheet } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
+import { formatInTimeZone } from 'date-fns-tz';
+import type { CalendarEvent, IsoDate } from '../domain/types';
+import { ECLIPSES_BY_DATE, PUJA_LINKS } from '../data/events';
+import { EventRow } from './EventRow';
+import { EmptyState } from './EmptyState';
+import { Chevron } from './Chevron';
+import { useTheme } from '../theme/useTheme';
+import { font, radius, space, type } from '../theme/tokens';
+import { longDate, relativeLabel, shortDate, todayIso } from '../lib/dates';
+
+/**
+ * Full-featured Day Inspector panel reused both in the desktop Month split-view
+ * and on the standalone `/day/[date]` screen.
+ */
+export function DayInspector({
+  date,
+  events,
+  onSelectDate,
+  onOpenFullDay,
+  showHeader = false,
+}: {
+  date: IsoDate;
+  events: CalendarEvent[];
+  onSelectDate: (next: IsoDate) => void;
+  onOpenFullDay?: () => void;
+  showHeader?: boolean;
+}) {
+  const { colors, shadow } = useTheme();
+  const eclipse = ECLIPSES_BY_DATE.get(date);
+  const relative = relativeLabel(date, todayIso());
+  const pairings = PUJA_LINKS.filter(
+    (link) => link.pujaDate === date || link.festivalDate === date,
+  );
+
+  const time = (iso?: string, zone = 'America/Toronto') =>
+    iso ? formatInTimeZone(new Date(iso), zone, 'h:mm a') : '—';
+
+  return (
+    <View style={styles.wrap}>
+      {showHeader ? (
+        <View style={styles.header}>
+          <View style={styles.headerCopy}>
+            <Text style={[type.micro, { color: colors.accentInk, textTransform: 'uppercase' }]}>
+              {relative || 'Selected Day'}
+            </Text>
+            <Text style={[type.title, { color: colors.ink }]} numberOfLines={1}>
+              {longDate(date)}
+            </Text>
+          </View>
+          {onOpenFullDay ? (
+            <Pressable
+              onPress={onOpenFullDay}
+              style={({ pressed }) => [
+                styles.expandBtn,
+                { backgroundColor: colors.paperSunken, borderColor: colors.rule },
+                pressed && { opacity: 0.75 },
+              ]}
+            >
+              <Text style={[type.caption, { color: colors.ink, fontFamily: font.bold }]}>
+                Details
+              </Text>
+              <Chevron direction="right" color={colors.inkSoft} size={7} weight={2} />
+            </Pressable>
+          ) : null}
+        </View>
+      ) : null}
+
+      {pairings.length > 0 ? (
+        <View
+          style={[
+            styles.panel,
+            shadow.card,
+            { backgroundColor: colors.accentSoft, borderColor: `${colors.accent}36` },
+          ]}
+        >
+          <Text style={[type.micro, styles.panelHead, { color: colors.accentInk }]}>
+            Festival & Sahaja Puja Pairing
+          </Text>
+          {pairings.map((link) => {
+            const targetDate = link.pujaDate === date ? link.festivalDate : link.pujaDate;
+            const targetLabel =
+              link.pujaDate === date
+                ? `Jump to ${link.festivalName} (${shortDate(link.festivalDate)})`
+                : `Jump to ${link.pujaTitle} (${shortDate(link.pujaDate)})`;
+            return (
+              <View key={link.pujaUid} style={styles.pairingBlock}>
+                <Text style={[type.body, { color: colors.ink }]}>
+                  <Text style={{ fontFamily: font.bold }}>{link.festivalName}</Text> falls on{' '}
+                  {shortDate(link.festivalDate)}, and{' '}
+                  <Text style={{ fontFamily: font.bold }}>{link.pujaTitle}</Text> is celebrated on{' '}
+                  {shortDate(link.pujaDate)}
+                  {link.dayGap !== 0
+                    ? ` — ${Math.abs(link.dayGap)} day${Math.abs(link.dayGap) === 1 ? '' : 's'} ${link.dayGap > 0 ? 'later' : 'earlier'}.`
+                    : ' — the same day.'}
+                </Text>
+                {targetDate !== date ? (
+                  <Pressable
+                    onPress={() => onSelectDate(targetDate)}
+                    style={({ pressed }) => [
+                      styles.jumpPill,
+                      { backgroundColor: colors.card, borderColor: `${colors.accent}42` },
+                      pressed && { opacity: 0.8 },
+                    ]}
+                  >
+                    <Text style={[type.caption, { color: colors.accentInk, fontFamily: font.bold }]}>
+                      {targetLabel}
+                    </Text>
+                    <Chevron direction="right" color={colors.accentInk} size={7} weight={2} />
+                  </Pressable>
+                ) : null}
+              </View>
+            );
+          })}
+        </View>
+      ) : null}
+
+      {eclipse ? (
+        <LinearGradient
+          colors={[colors.cosmicStart, colors.cosmicEnd]}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+          style={[styles.cosmicCard, shadow.lifted]}
+        >
+          <View style={styles.cosmicHead}>
+            <Text style={[type.micro, styles.cosmicEyebrow]}>
+              Eclipse Timings · {eclipse.observedFrom}
+            </Text>
+            <View style={styles.cosmicPill}>
+              <Text style={[type.micro, styles.cosmicPillText]}>
+                {eclipse.subtype} {eclipse.kind}
+              </Text>
+            </View>
+          </View>
+
+          <View style={styles.eclipseRow}>
+            {(
+              [
+                ['Begins', eclipse.beginAt],
+                ['Maximum', eclipse.maxAt],
+                ['Ends', eclipse.endAt],
+              ] as const
+            ).map(([label, value]) => (
+              <View key={label} style={styles.eclipseCell}>
+                <Text style={styles.eclipseLabel}>{label}</Text>
+                <Text
+                  style={[
+                    styles.eclipseTime,
+                    label === 'Maximum' && { color: '#F7C96B' },
+                  ]}
+                >
+                  {time(value, eclipse.timeZone)}
+                </Text>
+              </View>
+            ))}
+          </View>
+
+          {eclipse.obscuration != null ? (
+            <View style={styles.obscurationWrap}>
+              <View style={styles.obscurationTrack}>
+                <View
+                  style={[
+                    styles.obscurationFill,
+                    { width: `${Math.round(eclipse.obscuration * 100)}%` },
+                  ]}
+                />
+              </View>
+              <Text style={styles.obscurationText}>
+                {(eclipse.obscuration * 100).toFixed(0)}% of the Sun covered
+              </Text>
+            </View>
+          ) : null}
+        </LinearGradient>
+      ) : null}
+
+      <View style={styles.list}>
+        {events.length === 0 ? (
+          <EmptyState>No observances on this day.</EmptyState>
+        ) : (
+          events.map((event) => (
+            <EventRow key={event.id} event={event} onPress={onOpenFullDay} />
+          ))
+        )}
+      </View>
+
+      {events.some((e) => e.description) ? (
+        <View
+          style={[
+            styles.notesCard,
+            shadow.card,
+            { backgroundColor: colors.card, borderColor: colors.rule },
+          ]}
+        >
+          <Text style={[type.micro, styles.panelHead, { color: colors.inkFaint }]}>
+            Notes & Significance
+          </Text>
+          {events
+            .filter((e) => e.description)
+            .map((event, idx) => (
+              <View
+                key={event.id}
+                style={[
+                  styles.note,
+                  idx > 0 && {
+                    borderTopWidth: StyleSheet.hairlineWidth,
+                    borderTopColor: colors.rule,
+                    paddingTop: space.md,
+                  },
+                ]}
+              >
+                <View style={[styles.noteRule, { backgroundColor: colors.accent }]} />
+                <View style={styles.noteBody}>
+                  <Text style={[type.bodyStrong, { color: colors.ink }]}>{event.title}</Text>
+                  <Text style={[type.body, { color: colors.inkSoft }]}>{event.description}</Text>
+                </View>
+              </View>
+            ))}
+        </View>
+      ) : null}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  wrap: { gap: space.md + 2 },
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: space.md,
+    paddingHorizontal: 2,
+  },
+  headerCopy: { flex: 1, gap: 2 },
+  expandBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    paddingHorizontal: space.md,
+    paddingVertical: 7,
+    borderRadius: radius.pill,
+    borderWidth: 1,
+  },
+  panel: {
+    borderWidth: 1,
+    borderRadius: radius.xl,
+    padding: space.lg,
+    gap: space.sm + 2,
+  },
+  panelHead: { textTransform: 'uppercase' },
+  pairingBlock: { gap: space.md },
+  jumpPill: {
+    alignSelf: 'flex-start',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    paddingHorizontal: space.md,
+    paddingVertical: 8,
+    borderRadius: radius.pill,
+    borderWidth: 1,
+  },
+  cosmicCard: {
+    borderRadius: radius.xl,
+    padding: space.lg,
+    gap: space.md + 2,
+  },
+  cosmicHead: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: space.sm,
+  },
+  cosmicEyebrow: {
+    color: 'rgba(255, 248, 239, 0.72)',
+    textTransform: 'uppercase',
+  },
+  cosmicPill: {
+    paddingHorizontal: 9,
+    paddingVertical: 4,
+    borderRadius: radius.pill,
+    backgroundColor: 'rgba(255, 255, 255, 0.14)',
+  },
+  cosmicPillText: {
+    color: '#FFF9F2',
+    textTransform: 'uppercase',
+  },
+  eclipseRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingVertical: 4,
+  },
+  eclipseCell: { alignItems: 'center', flex: 1, gap: 4 },
+  eclipseLabel: {
+    fontFamily: font.semibold,
+    fontSize: 12,
+    color: 'rgba(255, 248, 239, 0.65)',
+  },
+  eclipseTime: {
+    fontFamily: font.extrabold,
+    fontSize: 17,
+    letterSpacing: -0.4,
+    color: '#FFF9F2',
+  },
+  obscurationWrap: { gap: 6 },
+  obscurationTrack: {
+    height: 6,
+    borderRadius: radius.pill,
+    backgroundColor: 'rgba(255, 255, 255, 0.16)',
+    overflow: 'hidden',
+  },
+  obscurationFill: {
+    height: '100%',
+    borderRadius: radius.pill,
+    backgroundColor: '#F7C96B',
+  },
+  obscurationText: {
+    fontFamily: font.medium,
+    fontSize: 12.5,
+    color: 'rgba(255, 248, 239, 0.78)',
+  },
+  list: { gap: space.sm + 2 },
+  notesCard: {
+    borderRadius: radius.xl,
+    borderWidth: 1,
+    padding: space.lg,
+    gap: space.md,
+  },
+  note: { flexDirection: 'row', gap: space.md },
+  noteRule: { width: 3, borderRadius: 2, opacity: 0.7 },
+  noteBody: { flex: 1, gap: 3 },
+});

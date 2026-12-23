@@ -5,16 +5,21 @@
  * Output is plain JSON so it can be reviewed by eye, corrected by hand, and
  * loaded into Supabase (or bundled with the app before the backend exists).
  */
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { NEW_DELHI, moonDaysBetween } from '../../src/lib/panchang';
 import { festivalsBetween, type FestivalOccurrence } from '../../src/lib/festivals';
 import { eclipsesBetween } from '../../src/lib/eclipses';
 import { parseCabellaFeed, cabellaFeedUrl, type CabellaPuja } from '../../src/lib/cabella';
 import { localPujasBetween } from '../../src/lib/sahaja-pujas';
+import {
+  CALENDAR_MAX_DATE,
+  CALENDAR_MIN_DATE,
+  CALENDAR_YEARS,
+} from '../../src/lib/dates';
 
-const FROM = '2026-01-01';
-const TO = '2030-12-31';
+const FROM = CALENDAR_MIN_DATE;
+const TO = CALENDAR_MAX_DATE;
 const OUT_DIR = join(process.cwd(), 'src/data/seed');
 
 /**
@@ -30,6 +35,7 @@ const PUJA_TO_FESTIVAL: Record<string, string> = {
   'Shri Ganesha Puja': 'ganesh-chaturthi',
   'Navaratri': 'navaratri',
   'Diwali': 'diwali',
+  'Christmas Puja': 'christmas',
 };
 
 async function fetchYear(year: number): Promise<CabellaPuja[]> {
@@ -54,11 +60,35 @@ async function main() {
   mkdirSync(OUT_DIR, { recursive: true });
 
   console.log('Fetching Cabella puja calendar...');
-  const years = [2026, 2027, 2028, 2029, 2030];
+  const years = CALENDAR_YEARS;
   const pujaLists = await Promise.all(years.map(fetchYear));
-  const pujas = pujaLists.flat();
-  // The foundation publishes each year late, so later years are simply absent.
-  const yearsPublished = years.filter((y, i) => pujaLists[i].length > 0);
+  const byUid = new Map<string, CabellaPuja>();
+
+  // Start with existing pujas.json (if present) and any exported .ics files in
+  // docs/source-material/, then let live network results overwrite by UID.
+  const existingPujasPath = join(OUT_DIR, 'pujas.json');
+  if (existsSync(existingPujasPath)) {
+    for (const p of JSON.parse(readFileSync(existingPujasPath, 'utf8')) as CabellaPuja[]) {
+      byUid.set(p.uid, p);
+    }
+  }
+  const sourceDir = join(process.cwd(), 'docs/source-material');
+  if (existsSync(sourceDir)) {
+    const icsFiles = readdirSync(sourceDir).filter((f) => f.endsWith('.ics')).sort();
+    for (const file of icsFiles) {
+      const parsed = parseCabellaFeed(readFileSync(join(sourceDir, file), 'utf8')).filter(
+        (p) => p.pujaDate >= FROM && p.pujaDate <= TO,
+      );
+      for (const p of parsed) byUid.set(p.uid, p);
+      console.log(`  local ICS (${file}): ${parsed.length} pujas`);
+    }
+  }
+  for (const p of pujaLists.flat()) {
+    byUid.set(p.uid, p);
+  }
+
+  const pujas = [...byUid.values()].sort((a, b) => a.pujaDate.localeCompare(b.pujaDate));
+  const yearsPublished = [...new Set(pujas.map((p) => Number(p.pujaDate.slice(0, 4))))].sort();
 
   console.log('\nComputing festivals...');
   const festivals = festivalsBetween(NEW_DELHI, FROM, TO);
@@ -69,7 +99,12 @@ async function main() {
   console.log(`  ${moonDays.length} moon days`);
 
   console.log('Computing local pujas (not published by Cabella)...');
-  const localPujas = localPujasBetween(festivals, FROM, TO);
+  const cabellaKeys = new Set(
+    pujas.map((p) => `${p.pujaDate}:${p.title.toLowerCase().trim()}`),
+  );
+  const localPujas = localPujasBetween(festivals, FROM, TO).filter(
+    (lp) => !cabellaKeys.has(`${lp.date}:${lp.name.toLowerCase().trim()}`),
+  );
   console.log(`  ${localPujas.length} local pujas`);
 
   console.log('Computing eclipses...');

@@ -8,6 +8,29 @@ import type { IsoDate } from '../domain/types';
 
 export const ZONE = 'America/Toronto';
 
+/**
+ * Single source of truth for the calendar's supported year span.
+ * Extending the calendar to 2031+ only requires bumping `CALENDAR_END_YEAR`
+ * here and re-running `npm run review`.
+ */
+export const CALENDAR_START_YEAR = 2026;
+export const CALENDAR_END_YEAR = 2030;
+export const CALENDAR_MIN_DATE: IsoDate = `${CALENDAR_START_YEAR}-01-01`;
+export const CALENDAR_MAX_DATE: IsoDate = `${CALENDAR_END_YEAR}-12-31`;
+export const CALENDAR_YEARS: number[] = Array.from(
+  { length: CALENDAR_END_YEAR - CALENDAR_START_YEAR + 1 },
+  (_, i) => CALENDAR_START_YEAR + i,
+);
+
+export const isWithinCalendarRange = (iso: IsoDate): boolean =>
+  iso >= CALENDAR_MIN_DATE && iso <= CALENDAR_MAX_DATE;
+
+export function clampToCalendarRange(iso: IsoDate): IsoDate {
+  if (iso < CALENDAR_MIN_DATE) return CALENDAR_MIN_DATE;
+  if (iso > CALENDAR_MAX_DATE) return CALENDAR_MAX_DATE;
+  return iso;
+}
+
 export const todayIso = (): IsoDate => formatInTimeZone(new Date(), ZONE, 'yyyy-MM-dd');
 
 export const toDate = (iso: IsoDate): Date => new Date(`${iso}T12:00:00Z`);

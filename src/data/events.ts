@@ -71,12 +71,15 @@ function buildEvents(): CalendarEvent[] {
 
   for (const festival of festivalsSeed) {
     const isMultiDay = typeof festival.totalDays === 'number' && festival.totalDays > 1;
+    const dayLabel = 'dayLabel' in festival && typeof festival.dayLabel === 'string'
+      ? festival.dayLabel
+      : undefined;
     events.push({
       id: `festival:${festival.key}:${festival.date}`,
       category: 'religious_festival',
       feed: TRADITION_FEED[festival.tradition] ?? 'festivals-hindu',
       title: festival.name,
-      subtitle: isMultiDay ? `Day ${festival.dayNumber} of ${festival.totalDays}` : undefined,
+      subtitle: dayLabel ?? (isMultiDay ? `Day ${festival.dayNumber} of ${festival.totalDays}` : undefined),
       description: festival.note,
       eventDate: festival.date,
       allDay: true,

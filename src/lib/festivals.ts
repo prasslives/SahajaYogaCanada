@@ -46,7 +46,7 @@ type Rule = BaseRule &
   (
     | { kind: 'lunar'; month: LunarMonth; tithi: number; window?: ObservanceWindow }
     | { kind: 'lunarRange'; month: LunarMonth; fromTithi: number; toTithi: number;
-        fromWindow?: ObservanceWindow; toWindow?: ObservanceWindow }
+        fromWindow?: ObservanceWindow; toWindow?: ObservanceWindow; dayLabels?: readonly string[] }
     | { kind: 'solarIngress'; degrees: number }
     | { kind: 'gregorian'; month: number; day: number }
     | { kind: 'easterOffset'; offsetDays: number }
@@ -54,14 +54,31 @@ type Rule = BaseRule &
     | { kind: 'relative'; toKey: string; offsetDays: number }
   );
 
+/** The nine forms of Maa Durga honoured across the nine nights of Navaratri. */
+const NAVADURGA_NIGHTS = [
+  'Ghatasthapana · Maa Shailaputri',
+  'Maa Brahmacharini',
+  'Maa Chandraghanta',
+  'Maa Kushmanda',
+  'Maa Skandamata',
+  'Maa Katyayani',
+  'Maa Kalaratri',
+  'Maa Mahagauri',
+  'Maa Siddhidatri',
+] as const;
+
 /**
  * Tithi numbering used below is the 1..30 scheme from panchang.ts:
  * 1..15 shukla (15 = Purnima), 16..30 krishna (30 = Amavasya).
  */
 export const FESTIVAL_RULES: Rule[] = [
   // --- Hindu, solar --------------------------------------------------------
-  { kind: 'solarIngress', degrees: 270, key: 'makar-sankranti', name: 'Makar Sankranti', tradition: 'hindu',
-    note: 'Sun enters Makara (Capricorn).' },
+  { kind: 'solarIngress', degrees: 270, key: 'makar-sankranti', name: 'Makar Sankranti / Pongal', tradition: 'hindu',
+    note: 'Sun enters Makara (Capricorn). Celebrated as Makar Sankranti, Pongal, and Uttarayan.' },
+  { kind: 'gregorian', month: 1, day: 13, key: 'lohri', name: 'Lohri', tradition: 'sikh',
+    note: 'Harvest bonfire festival celebrated on the eve of Makar Sankranti / Maghi.' },
+  { kind: 'lunar', month: 'Pausha', tithi: 7, key: 'guru-gobind-singh-jayanti', name: 'Guru Gobind Singh Jayanti', tradition: 'sikh',
+    note: 'Birth anniversary of Shri Guru Gobind Singh Ji (Pausha Shukla Saptami).' },
   { kind: 'solarIngress', degrees: 0, key: 'vaisakhi', name: 'Vaisakhi / Mesha Sankranti', tradition: 'sikh',
     note: 'Sun enters Mesha (Aries).' },
 
@@ -75,6 +92,10 @@ export const FESTIVAL_RULES: Rule[] = [
     note: 'Celebrated in Sahaja Yoga though it is not a puja day.' },
   { kind: 'lunar', month: 'Chaitra', tithi: 1, window: 'madhyahna', key: 'ugadi', name: 'Ugadi / Gudi Padwa', tradition: 'hindu',
     note: 'Hindu new year.' },
+  { kind: 'lunarRange', month: 'Chaitra', fromTithi: 1, toTithi: 9, toWindow: 'madhyahna',
+    key: 'chaitra-navaratri', name: 'Chaitra Navaratri', tradition: 'hindu',
+    note: 'Nine spring nights of Shri Durga, concluding with Shri Rama Navami.',
+    dayLabels: NAVADURGA_NIGHTS },
   { kind: 'lunar', month: 'Chaitra', tithi: 9, window: 'madhyahna', key: 'rama-navami', name: 'Shri Rama Navami', tradition: 'hindu',
     note: 'Shri Rama was born at madhyahna (midday).' },
   { kind: 'lunar', month: 'Chaitra', tithi: 15, key: 'hanuman-jayanti', name: 'Hanuman Jayanti', tradition: 'hindu' },
@@ -85,15 +106,23 @@ export const FESTIVAL_RULES: Rule[] = [
     note: 'Shri Krishna was born at nishita (midnight).' },
   { kind: 'lunar', month: 'Bhadrapada', tithi: 4, window: 'madhyahna', key: 'ganesh-chaturthi', name: 'Shri Ganesha Chaturthi', tradition: 'hindu',
     note: 'Determined by the madhyahna (midday) period.' },
+  { kind: 'lunar', month: 'Bhadrapada', tithi: 30, key: 'sarva-pitru-amavasya', name: 'Sarva Pitru Amavasya', tradition: 'hindu',
+    note: 'Closing day of Pitru Paksha, on the eve of Sharad Navaratri.' },
   // Ends on Maha Navami, so the closing tithi is reckoned by the same aparahna
   // window that fixes Maha Navami itself -- otherwise the span runs a day long
   // and overlaps Dussehra.
   { kind: 'lunarRange', month: 'Ashwina', fromTithi: 1, toTithi: 9, toWindow: 'aparahna',
-    key: 'navaratri', name: 'Navaratri', tradition: 'hindu', note: 'All nine nights of Shri Durga.' },
+    key: 'navaratri', name: 'Sharad Navaratri', tradition: 'hindu',
+    note: 'All nine nights of Shri Durga.',
+    dayLabels: NAVADURGA_NIGHTS },
   { kind: 'lunar', month: 'Ashwina', tithi: 8, key: 'durga-ashtami', name: 'Durga Ashtami', tradition: 'hindu' },
   { kind: 'lunar', month: 'Ashwina', tithi: 9, window: 'aparahna', key: 'maha-navami', name: 'Maha Navami', tradition: 'hindu' },
   { kind: 'lunar', month: 'Ashwina', tithi: 10, window: 'aparahna', key: 'dussehra', name: 'Dussehra / Vijayadashami', tradition: 'hindu',
     note: 'Observed in the aparahna (afternoon) period.' },
+  { kind: 'lunar', month: 'Ashwina', tithi: 15, window: 'pradosh', key: 'sharad-purnima', name: 'Sharad / Kojagiri Purnima', tradition: 'hindu',
+    note: 'Autumn full moon night dedicated to Maa Lakshmi.' },
+  { kind: 'lunar', month: 'Ashwina', tithi: 28, window: 'pradosh', key: 'dhanteras', name: 'Dhanteras', tradition: 'hindu',
+    note: 'Opening day of Diwali celebrations, observed during pradosh (evening).' },
   { kind: 'lunar', month: 'Ashwina', tithi: 30, window: 'pradosh', key: 'diwali', name: 'Diwali / Lakshmi Puja', tradition: 'hindu',
     note: 'Lakshmi Puja falls in the pradosh (evening) period of Amavasya.' },
   { kind: 'lunar', month: 'Kartika', tithi: 1, key: 'govardhan-puja', name: 'Govardhan Puja', tradition: 'hindu' },
@@ -104,10 +133,14 @@ export const FESTIVAL_RULES: Rule[] = [
   // --- Buddhist ------------------------------------------------------------
   { kind: 'lunar', month: 'Vaishakha', tithi: 15, key: 'buddha-purnima', name: 'Buddha Purnima (Vesak)', tradition: 'buddhist',
     note: "Shri Buddha's birth, enlightenment and parinirvana." },
+  { kind: 'gregorian', month: 12, day: 8, key: 'bodhi-day', name: 'Bodhi Day', tradition: 'buddhist',
+    note: "Commemorates Shri Buddha's enlightenment under the Bodhi tree." },
 
   // --- Christian -----------------------------------------------------------
   { kind: 'easterOffset', offsetDays: -2, key: 'good-friday', name: 'Good Friday', tradition: 'christian' },
   { kind: 'easterOffset', offsetDays: 0, key: 'easter', name: 'Easter Sunday', tradition: 'christian' },
+  { kind: 'easterOffset', offsetDays: 1, key: 'easter-monday', name: 'Easter Monday', tradition: 'christian' },
+  { kind: 'gregorian', month: 12, day: 24, key: 'christmas-eve', name: 'Christmas Eve', tradition: 'christian' },
   { kind: 'gregorian', month: 12, day: 25, key: 'christmas', name: 'Christmas', tradition: 'christian' },
 
   // --- Islamic -------------------------------------------------------------
@@ -127,6 +160,8 @@ export interface FestivalOccurrence {
   /** For multi-day festivals such as Navaratri, 1-based. */
   dayNumber?: number;
   totalDays?: number;
+  /** Optional descriptive subtitle for a specific day (e.g. Navadurga night). */
+  dayLabel?: string;
   note?: string;
   needsVerification: boolean;
 }
@@ -353,7 +388,31 @@ export function festivalsBetween(
           }
 
           dates.forEach((date, index) => {
-            push(rule, date, { dayNumber: index + 1, totalDays: dates.length });
+            const labels = rule.dayLabels;
+            let dayLabel: string | undefined;
+            if (labels && labels.length > 0) {
+              if (dates.length === labels.length) {
+                dayLabel = `Night ${index + 1} of ${labels.length} · ${labels[index]}`;
+              } else {
+                // Handle kshaya (8-day) or vriddhi (10-day) spans using each day's sunrise tithi.
+                const tithi = byDate.get(date)?.tithi;
+                const clamped = tithi && tithi >= rule.fromTithi && tithi <= rule.toTithi
+                  ? tithi - rule.fromTithi
+                  : Math.min(index, labels.length - 1);
+                const nextTithi = index < dates.length - 1 ? byDate.get(dates[index + 1])?.tithi : undefined;
+                const skipped =
+                  tithi && nextTithi && nextTithi - tithi === 2 && clamped + 1 < labels.length;
+                const form = skipped
+                  ? `${labels[clamped]} & ${labels[clamped + 1]}`
+                  : labels[clamped];
+                dayLabel = `Night ${index + 1} of ${dates.length} · ${form}`;
+              }
+            }
+            push(rule, date, {
+              dayNumber: index + 1,
+              totalDays: dates.length,
+              ...(dayLabel ? { dayLabel } : {}),
+            });
           });
         }
         break;

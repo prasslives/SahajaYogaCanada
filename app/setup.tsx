@@ -1,74 +1,218 @@
 import { useMemo } from 'react';
-import { View, Text, Pressable, ScrollView, Switch, StyleSheet, Platform } from 'react-native';
+import { View, Text, Pressable, ScrollView, StyleSheet } from 'react-native';
 import { useRouter } from 'expo-router';
+import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Masthead, MastheadBack } from '../src/components/Masthead';
-import { FEED_GROUPS, feedsInGroup, type Feed } from '../src/domain/feeds';
-import { usePreferences } from '../src/state/preferences';
+import {
+  Masthead,
+  MastheadBack,
+  MastheadThemeToggle,
+} from '../src/components/Masthead';
+import { ScreenColumn } from '../src/components/ScreenShell';
+import { TogglePill } from '../src/components/TogglePill';
+import { CategoryGlyph } from '../src/components/Glyph';
+import {
+  DEFAULT_FEED_IDS,
+  FEEDS,
+  FEED_GROUPS,
+  feedsInGroup,
+  type Feed,
+} from '../src/domain/feeds';
+import type { FeedId } from '../src/domain/types';
+import { usePreferences, type ThemeChoice } from '../src/state/preferences';
 import { ALL_EVENTS } from '../src/data/events';
-import { useTheme, useCategoryColor } from '../src/theme/useTheme';
-import { radius, space, type } from '../src/theme/tokens';
+import { useTheme, useCategoryColor, useCategorySoft } from '../src/theme/useTheme';
+import { font, radius, space, type } from '../src/theme/tokens';
 import { addDays, todayIso } from '../src/lib/dates';
 
-/** The window the running total is quoted over. */
 const PREVIEW_DAYS = 365;
 
+const PRESETS: { id: string; label: string; feeds: FeedId[] }[] = [
+  { id: 'pujas', label: 'Pujas only', feeds: DEFAULT_FEED_IDS },
+  {
+    id: 'festivals',
+    label: 'Pujas & Festivals',
+    feeds: FEEDS.filter((f) => f.group !== 'sky').map((f) => f.id),
+  },
+  { id: 'all', label: 'Everything', feeds: FEEDS.map((f) => f.id) },
+];
+
+const APPEARANCE_OPTIONS: { id: ThemeChoice; label: string }[] = [
+  { id: 'light', label: 'Sunlit Pearl' },
+  { id: 'dark', label: 'Sacred Midnight' },
+  { id: 'system', label: 'Auto' },
+];
+
 export default function SetupScreen() {
-  const { enabled, isOn, toggle, configured, markConfigured, restoreDefaults } = usePreferences();
+  const {
+    enabled,
+    isOn,
+    toggle,
+    setEnabled,
+    configured,
+    markConfigured,
+    themeChoice,
+    setThemeChoice,
+  } = usePreferences();
   const { colors, shadow } = useTheme();
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const today = todayIso();
 
-  /**
-   * A live count of what the current selection actually puts on the calendar.
-   * The whole reason for this screen is that the unfiltered figure is ~125 a
-   * year, so the number has to be visible while you choose.
-   */
-  const total = useMemo(() => {
+  const { total, countsByFeed } = useMemo(() => {
     const horizon = addDays(today, PREVIEW_DAYS);
-    return ALL_EVENTS.filter(
-      (e) => e.eventDate >= today && e.eventDate <= horizon && enabled.has(e.feed),
-    ).length;
+    const map = new Map<FeedId, number>();
+    let sum = 0;
+    for (const event of ALL_EVENTS) {
+      if (event.eventDate < today || event.eventDate > horizon) continue;
+      map.set(event.feed, (map.get(event.feed) ?? 0) + 1);
+      if (enabled.has(event.feed)) sum += 1;
+    }
+    return { total: sum, countsByFeed: map };
   }, [enabled, today]);
+
+  const activePreset = useMemo(() => {
+    for (const preset of PRESETS) {
+      if (
+        preset.feeds.length === enabled.size &&
+        preset.feeds.every((id) => enabled.has(id))
+      ) {
+        return preset.id;
+      }
+    }
+    return null;
+  }, [enabled]);
+
+  const goBackOrHome = () => {
+    if (router.canGoBack()) router.back();
+    else router.replace('/(tabs)');
+  };
 
   const finish = () => {
     markConfigured();
-    if (configured) router.back();
+    if (configured) goBackOrHome();
     else router.replace('/(tabs)');
   };
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.paper }}>
       <ScrollView
-        contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + 108 }]}
+        contentContainerStyle={{ paddingBottom: insets.bottom + 112 }}
         showsVerticalScrollIndicator={false}
       >
         <Masthead
           date={today}
           eyebrow={configured ? 'Calendar settings' : 'Welcome'}
-          title="What to show"
-          meta="You can change this at any time."
-          leading={configured ? <MastheadBack onPress={() => router.back()} /> : undefined}
-          height={188}
+          title="Personalise"
+          meta="Choose your theme, pujas, festivals, and sky events."
+          leading={configured ? <MastheadBack onPress={goBackOrHome} /> : undefined}
+          action={<MastheadThemeToggle />}
+          height={186}
         />
 
-        <View style={styles.body}>
-          <View style={[styles.tally, { backgroundColor: colors.accentSoft }]}>
-            <Text style={[type.title, { color: colors.accentInk }]}>{total}</Text>
-            <Text style={[type.caption, styles.tallyText, { color: colors.accentInk }]}>
-              {total === 1 ? 'entry' : 'entries'} on your calendar over the next year
+        <ScreenColumn style={styles.body}>
+          {/* Appearance selector */}
+          <View
+            style={[
+              styles.summaryCard,
+              shadow.card,
+              { backgroundColor: colors.card, borderColor: colors.rule },
+            ]}
+          >
+            <Text style={[type.micro, { color: colors.accentInk, textTransform: 'uppercase' }]}>
+              Appearance
             </Text>
+            <View style={[styles.themeTrack, { backgroundColor: colors.paperSunken }]}>
+              {APPEARANCE_OPTIONS.map((opt) => {
+                const active = themeChoice === opt.id;
+                return (
+                  <Pressable
+                    key={opt.id}
+                    onPress={() => setThemeChoice(opt.id)}
+                    style={[
+                      styles.themeOption,
+                      active && [shadow.subtle, { backgroundColor: colors.card }],
+                    ]}
+                  >
+                    <Text
+                      style={[
+                        styles.themeOptionText,
+                        { color: active ? colors.ink : colors.inkSoft },
+                      ]}
+                    >
+                      {opt.label}
+                    </Text>
+                  </Pressable>
+                );
+              })}
+            </View>
+          </View>
+
+          {/* Live tally + quick presets */}
+          <View
+            style={[
+              styles.summaryCard,
+              shadow.card,
+              { backgroundColor: colors.card, borderColor: colors.rule },
+            ]}
+          >
+            <View style={styles.tallyRow}>
+              <LinearGradient
+                colors={[colors.pujaGradStart, colors.pujaGradEnd]}
+                style={styles.tallyBadge}
+              >
+                <Text style={styles.tallyNum}>{total}</Text>
+              </LinearGradient>
+              <View style={styles.tallyCopy}>
+                <Text style={[type.bodyStrong, { color: colors.ink }]}>
+                  {total === 1 ? '1 upcoming entry' : `${total} upcoming entries`}
+                </Text>
+                <Text style={[type.caption, { color: colors.inkSoft }]}>
+                  Over the next 12 months · {enabled.size} of {FEEDS.length} feeds active
+                </Text>
+              </View>
+            </View>
+
+            <View style={[styles.presetRow, { borderTopColor: colors.rule }]}>
+              {PRESETS.map((preset) => {
+                const selected = activePreset === preset.id;
+                return (
+                  <Pressable
+                    key={preset.id}
+                    onPress={() => setEnabled(preset.feeds)}
+                    accessibilityRole="button"
+                    accessibilityState={{ selected }}
+                    style={({ pressed }) => [
+                      styles.presetChip,
+                      {
+                        backgroundColor: selected ? colors.ink : colors.paperSunken,
+                        borderColor: selected ? colors.ink : colors.rule,
+                      },
+                      pressed && { opacity: 0.78 },
+                    ]}
+                  >
+                    <Text
+                      style={[
+                        styles.presetLabel,
+                        { color: selected ? colors.paper : colors.inkSoft },
+                      ]}
+                    >
+                      {preset.label}
+                    </Text>
+                  </Pressable>
+                );
+              })}
+            </View>
           </View>
 
           {FEED_GROUPS.map((group) => (
             <View key={group.id} style={styles.group}>
-              <Text style={[type.micro, styles.groupTitle, { color: colors.inkFaint }]}>
-                {group.title}
-              </Text>
-              <Text style={[type.caption, styles.groupCaption, { color: colors.inkSoft }]}>
-                {group.caption}
-              </Text>
+              <View style={styles.groupHead}>
+                <Text style={[type.micro, styles.groupTitle, { color: colors.accentInk }]}>
+                  {group.title}
+                </Text>
+                <Text style={[type.caption, { color: colors.inkSoft }]}>{group.caption}</Text>
+              </View>
 
               <View
                 style={[
@@ -82,6 +226,7 @@ export default function SetupScreen() {
                     key={feed.id}
                     feed={feed}
                     on={isOn(feed.id)}
+                    count={countsByFeed.get(feed.id) ?? 0}
                     onToggle={() => toggle(feed.id)}
                     first={index === 0}
                   />
@@ -89,43 +234,41 @@ export default function SetupScreen() {
               </View>
             </View>
           ))}
-
-          <Pressable
-            onPress={restoreDefaults}
-            style={({ pressed }) => [styles.reset, pressed && { opacity: 0.6 }]}
-          >
-            <Text style={[type.caption, styles.resetText, { color: colors.inkFaint }]}>
-              Restore defaults
-            </Text>
-          </Pressable>
-        </View>
+        </ScreenColumn>
       </ScrollView>
 
-      {/* Pinned, so the count and the way out are reachable without scrolling back. */}
       <View
         style={[
           styles.footer,
           {
-            paddingBottom: insets.bottom + space.md,
-            backgroundColor: colors.paper,
+            paddingBottom: Math.max(insets.bottom, space.md),
+            backgroundColor: colors.dockBg,
             borderTopColor: colors.rule,
           },
         ]}
       >
-        <Pressable
-          onPress={finish}
-          accessibilityRole="button"
-          style={({ pressed }) => [
-            styles.primary,
-            shadow.card,
-            { backgroundColor: colors.accent },
-            pressed && { opacity: 0.85 },
-          ]}
-        >
-          <Text style={[type.bodyStrong, { color: colors.onAccent }]}>
-            {configured ? 'Done' : 'Show my calendar'}
-          </Text>
-        </Pressable>
+        <ScreenColumn>
+          <Pressable
+            onPress={finish}
+            accessibilityRole="button"
+            style={({ pressed }) => [
+              styles.primaryWrap,
+              shadow.card,
+              pressed && { opacity: 0.88, transform: [{ scale: 0.992 }] },
+            ]}
+          >
+            <LinearGradient
+              colors={[colors.pujaGradStart, colors.pujaGradEnd]}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 1 }}
+              style={styles.primary}
+            >
+              <Text style={[type.bodyStrong, styles.primaryText]}>
+                {configured ? 'Save calendar' : 'Open my calendar'}
+              </Text>
+            </LinearGradient>
+          </Pressable>
+        </ScreenColumn>
       </View>
     </View>
   );
@@ -134,17 +277,21 @@ export default function SetupScreen() {
 function FeedSwitch({
   feed,
   on,
+  count,
   onToggle,
   first,
 }: {
   feed: Feed;
   on: boolean;
+  count: number;
   onToggle: () => void;
   first: boolean;
 }) {
   const { colors } = useTheme();
   const colorFor = useCategoryColor();
+  const softFor = useCategorySoft();
   const accent = colorFor(feed.category);
+  const soft = softFor(feed.category);
 
   return (
     <Pressable
@@ -158,40 +305,124 @@ function FeedSwitch({
         pressed && { backgroundColor: colors.cardSunken },
       ]}
     >
-      <View style={[styles.rowDot, { backgroundColor: accent, opacity: on ? 1 : 0.35 }]} />
+      <View
+        style={[
+          styles.rowMedallion,
+          { backgroundColor: on ? soft : colors.paperSunken },
+        ]}
+      >
+        <CategoryGlyph
+          category={feed.category}
+          color={on ? accent : colors.inkFaint}
+          size={15}
+        />
+      </View>
+
       <View style={styles.rowBody}>
-        <Text style={[type.bodyStrong, { color: colors.ink }]}>{feed.title}</Text>
+        <View style={styles.rowTitleLine}>
+          <Text style={[type.bodyStrong, { color: colors.ink }]}>{feed.title}</Text>
+          {count > 0 ? (
+            <View
+              style={[
+                styles.countPill,
+                { backgroundColor: on ? soft : colors.paperSunken },
+              ]}
+            >
+              <Text
+                style={[
+                  styles.countText,
+                  { color: on ? accent : colors.inkFaint },
+                ]}
+              >
+                {count}/yr
+              </Text>
+            </View>
+          ) : null}
+        </View>
         <Text style={[type.caption, { color: colors.inkSoft }]}>{feed.detail}</Text>
       </View>
-      <Switch
+
+      <TogglePill
         value={on}
-        onValueChange={onToggle}
-        trackColor={{ false: colors.rule, true: accent }}
-        thumbColor={Platform.OS === 'android' ? colors.card : undefined}
-        ios_backgroundColor={colors.rule}
+        onToggle={onToggle}
+        activeColor={accent}
+        accessibilityLabel={feed.title}
       />
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
-  content: {},
-  body: { paddingHorizontal: space.lg, paddingTop: space.xl, gap: space.xl },
-  tally: {
+  body: {
+    paddingHorizontal: space.md,
+    paddingTop: space.lg,
+    gap: space.lg,
+  },
+  summaryCard: {
+    borderRadius: radius.xl,
+    borderWidth: 1,
+    padding: space.md + 2,
+    gap: space.md,
+  },
+  themeTrack: {
+    flexDirection: 'row',
+    borderRadius: radius.lg,
+    padding: 4,
+    gap: 4,
+  },
+  themeOption: {
+    flex: 1,
+    alignItems: 'center',
+    paddingVertical: 9,
+    borderRadius: radius.md,
+  },
+  themeOptionText: {
+    fontFamily: font.bold,
+    fontSize: 12.5,
+  },
+  tallyRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: space.md,
-    borderRadius: radius.lg,
-    paddingVertical: space.md,
-    paddingHorizontal: space.lg,
   },
-  tallyText: { flex: 1 },
-  group: { gap: 2 },
+  tallyBadge: {
+    minWidth: 54,
+    height: 48,
+    paddingHorizontal: space.sm,
+    borderRadius: radius.md,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  tallyNum: {
+    fontFamily: font.extrabold,
+    fontSize: 22,
+    letterSpacing: -0.6,
+    color: '#FFFBF5',
+  },
+  tallyCopy: { flex: 1, gap: 2 },
+  presetRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: space.sm,
+    paddingTop: space.md,
+    borderTopWidth: StyleSheet.hairlineWidth,
+  },
+  presetChip: {
+    paddingHorizontal: space.md,
+    paddingVertical: 7,
+    borderRadius: radius.pill,
+    borderWidth: 1,
+  },
+  presetLabel: {
+    fontFamily: font.semibold,
+    fontSize: 12.5,
+  },
+  group: { gap: space.sm },
+  groupHead: { paddingHorizontal: 4, gap: 2 },
   groupTitle: { textTransform: 'uppercase' },
-  groupCaption: { marginBottom: space.sm + 2 },
   card: {
-    borderRadius: radius.lg,
-    borderWidth: StyleSheet.hairlineWidth,
+    borderRadius: radius.xl,
+    borderWidth: 1,
     overflow: 'hidden',
   },
   row: {
@@ -199,24 +430,54 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: space.md,
     paddingVertical: space.md + 2,
-    paddingHorizontal: space.lg,
+    paddingHorizontal: space.md + 2,
   },
-  rowDot: { width: 8, height: 8, borderRadius: 4 },
-  rowBody: { flex: 1, gap: 2 },
-  reset: { alignSelf: 'center', paddingVertical: space.sm },
-  resetText: { textDecorationLine: 'underline' },
+  rowMedallion: {
+    width: 36,
+    height: 36,
+    borderRadius: radius.md,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  rowBody: { flex: 1, gap: 3 },
+  rowTitleLine: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.sm,
+    flexWrap: 'wrap',
+  },
+  countPill: {
+    paddingHorizontal: 7,
+    paddingVertical: 2,
+    borderRadius: radius.pill,
+  },
+  countText: {
+    fontFamily: font.bold,
+    fontSize: 10.5,
+    letterSpacing: 0.2,
+  },
   footer: {
     position: 'absolute',
     left: 0,
     right: 0,
     bottom: 0,
-    paddingHorizontal: space.lg,
+    paddingHorizontal: space.md,
     paddingTop: space.md,
     borderTopWidth: StyleSheet.hairlineWidth,
   },
-  primary: {
+  primaryWrap: {
     borderRadius: radius.lg,
-    paddingVertical: space.md + 3,
+    overflow: 'hidden',
+  },
+  primary: {
+    paddingVertical: space.md + 4,
     alignItems: 'center',
+    justifyContent: 'center',
+  },
+  primaryText: {
+    fontFamily: font.bold,
+    fontSize: 15.5,
+    letterSpacing: -0.1,
+    color: '#FFFBF5',
   },
 });

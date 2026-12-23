@@ -7,12 +7,17 @@ import type { FeedId } from '../domain/types';
 
 const FEEDS_KEY = 'syc.feeds.v1';
 const CONFIGURED_KEY = 'syc.configured.v1';
+const THEME_KEY = 'syc.theme.v1';
+
+export type ThemeChoice = 'system' | 'light' | 'dark';
 
 export interface PreferencesState {
   /** False until the stored selection has been read back. */
   ready: boolean;
   /** True once the user has been through the setup screen at least once. */
   configured: boolean;
+  themeChoice: ThemeChoice;
+  setThemeChoice: (choice: ThemeChoice) => void;
   enabled: Set<FeedId>;
   isOn: (feed: FeedId) => boolean;
   toggle: (feed: FeedId) => void;
@@ -26,20 +31,25 @@ const PreferencesContext = createContext<PreferencesState | null>(null);
 export function PreferencesProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
   const [configured, setConfigured] = useState(false);
+  const [themeChoice, setThemeChoiceState] = useState<ThemeChoice>('system');
   const [enabled, setEnabledState] = useState<Set<FeedId>>(new Set(DEFAULT_FEED_IDS));
 
   useEffect(() => {
     let cancelled = false;
     (async () => {
       try {
-        const [[, storedFeeds], [, storedConfigured]] = await AsyncStorage.multiGet([
+        const [[, storedFeeds], [, storedConfigured], [, storedTheme]] = await AsyncStorage.multiGet([
           FEEDS_KEY,
           CONFIGURED_KEY,
+          THEME_KEY,
         ]);
         if (cancelled) return;
         const parsed = storedFeeds ? sanitiseFeedIds(JSON.parse(storedFeeds)) : null;
         if (parsed) setEnabledState(new Set(parsed));
         if (storedConfigured === 'true') setConfigured(true);
+        if (storedTheme === 'light' || storedTheme === 'dark' || storedTheme === 'system') {
+          setThemeChoiceState(storedTheme);
+        }
       } catch {
         // A corrupt or unreadable store just means first-run defaults.
       } finally {
@@ -72,10 +82,17 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
     AsyncStorage.setItem(CONFIGURED_KEY, 'true').catch(() => {});
   }, []);
 
+  const setThemeChoice = useCallback((choice: ThemeChoice) => {
+    setThemeChoiceState(choice);
+    AsyncStorage.setItem(THEME_KEY, choice).catch(() => {});
+  }, []);
+
   const value = useMemo<PreferencesState>(
     () => ({
       ready,
       configured,
+      themeChoice,
+      setThemeChoice,
       enabled,
       isOn: (feed) => enabled.has(feed),
       toggle,
@@ -83,7 +100,7 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
       restoreDefaults: () => setEnabledState(new Set(DEFAULT_FEED_IDS)),
       markConfigured,
     }),
-    [ready, configured, enabled, toggle, markConfigured],
+    [ready, configured, themeChoice, setThemeChoice, enabled, toggle, markConfigured],
   );
 
   return <PreferencesContext.Provider value={value}>{children}</PreferencesContext.Provider>;

@@ -1,59 +1,141 @@
-import { useEffect } from 'react';
+import { useEffect, type ComponentProps } from 'react';
+import { View, Text, Pressable, StyleSheet } from 'react-native';
 import { Tabs, useRouter } from 'expo-router';
-import { Platform, StyleSheet, type ColorValue } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { TabIcon, type TabIconName } from '../../src/components/TabIcon';
 import { usePreferences } from '../../src/state/preferences';
 import { useTheme } from '../../src/theme/useTheme';
-import { font } from '../../src/theme/tokens';
+import { font, radius, space } from '../../src/theme/tokens';
+
+type DockProps = Parameters<NonNullable<ComponentProps<typeof Tabs>['tabBar']>>[0];
+
+const TAB_META: Record<string, { icon: TabIconName; label: string; href: '/' | '/week' | '/agenda' }> = {
+  index: { icon: 'month', label: 'Month', href: '/' },
+  week: { icon: 'week', label: 'Week', href: '/week' },
+  agenda: { icon: 'agenda', label: 'Agenda', href: '/agenda' },
+};
+
+function FloatingDock({ state }: DockProps) {
+  const { colors, shadow } = useTheme();
+  const insets = useSafeAreaInsets();
+  const router = useRouter();
+
+  return (
+    <View
+      pointerEvents="box-none"
+      style={[styles.dockHost, { paddingBottom: Math.max(insets.bottom, space.md) }]}
+    >
+      <View
+        style={[
+          styles.dock,
+          shadow.lifted,
+          {
+            backgroundColor: colors.dockBg,
+            borderColor: colors.dockBorder,
+          },
+        ]}
+      >
+        {state.routes.map((route, index) => {
+          const meta = TAB_META[route.name];
+          if (!meta) return null;
+          const focused = state.index === index;
+
+          const onPress = () => {
+            if (!focused) router.navigate(meta.href);
+          };
+
+          const tint = focused ? colors.accent : colors.inkFaint;
+
+          return (
+            <Pressable
+              key={route.key}
+              onPress={onPress}
+              accessibilityRole="tab"
+              accessibilityState={{ selected: focused }}
+              accessibilityLabel={meta.label}
+              style={({ pressed }) => [
+                styles.tabButton,
+                focused && { backgroundColor: colors.accentSoft },
+                pressed && { opacity: 0.78 },
+              ]}
+            >
+              <TabIcon name={meta.icon} color={tint} focused={focused} />
+              <Text
+                style={[
+                  styles.tabLabel,
+                  {
+                    color: focused ? colors.accentInk : colors.inkFaint,
+                    fontFamily: focused ? font.bold : font.semibold,
+                  },
+                ]}
+              >
+                {meta.label}
+              </Text>
+            </Pressable>
+          );
+        })}
+      </View>
+    </View>
+  );
+}
 
 export default function TabsLayout() {
   const { colors } = useTheme();
   const { ready, configured } = usePreferences();
   const router = useRouter();
 
-  // First run drops straight into setup rather than into a calendar carrying
-  // every tithi and every tradition at once.
   useEffect(() => {
     if (ready && !configured) router.replace('/setup');
   }, [ready, configured, router]);
 
-  // Holding the tabs back until storage has been read avoids a flash of the
-  // default selection before a returning user's own choices land.
   if (!ready) return null;
-
-  const screen = (name: TabIconName, title: string) => ({
-    title,
-    tabBarIcon: ({ color, focused }: { color: ColorValue; focused: boolean }) => (
-      <TabIcon name={name} color={color} focused={focused} />
-    ),
-  });
 
   return (
     <Tabs
+      tabBar={(props) => <FloatingDock {...props} />}
       screenOptions={{
         headerShown: false,
-        tabBarStyle: {
-          backgroundColor: colors.card,
-          borderTopColor: colors.rule,
-          borderTopWidth: StyleSheet.hairlineWidth,
-          height: Platform.OS === 'ios' ? 86 : 66,
-          paddingTop: 8,
-        },
-        tabBarActiveTintColor: colors.accent,
-        tabBarInactiveTintColor: colors.inkFaint,
-        tabBarLabelStyle: {
-          fontFamily: font.semibold,
-          fontSize: 11,
-          letterSpacing: 0.1,
-          marginTop: 4,
-        },
-        tabBarItemStyle: { paddingVertical: 2 },
         sceneStyle: { backgroundColor: colors.paper },
       }}
     >
-      <Tabs.Screen name="index" options={screen('month', 'Month')} />
-      <Tabs.Screen name="week" options={screen('week', 'Week')} />
-      <Tabs.Screen name="agenda" options={screen('agenda', 'Agenda')} />
+      <Tabs.Screen name="index" options={{ title: 'Month' }} />
+      <Tabs.Screen name="week" options={{ title: 'Week' }} />
+      <Tabs.Screen name="agenda" options={{ title: 'Agenda' }} />
     </Tabs>
   );
 }
+
+const styles = StyleSheet.create({
+  dockHost: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    bottom: 0,
+    alignItems: 'center',
+    paddingHorizontal: space.lg,
+  },
+  dock: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    padding: 6,
+    borderRadius: radius.pill,
+    borderWidth: 1,
+    width: '100%',
+    maxWidth: 336,
+  },
+  tabButton: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 7,
+    paddingVertical: 11,
+    paddingHorizontal: space.md,
+    borderRadius: radius.pill,
+  },
+  tabLabel: {
+    fontSize: 12.5,
+    letterSpacing: -0.1,
+  },
+});

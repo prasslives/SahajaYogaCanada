@@ -49,7 +49,7 @@
     "pujaTitle": "Navaratri",
     "pujaDate": "2026-10-18",
     "festivalKey": "navaratri",
-    "festivalName": "Navaratri",
+    "festivalName": "Sharad Navaratri",
     "festivalDate": "2026-10-11",
     "dayGap": 7
   },
@@ -60,6 +60,87 @@
     "festivalKey": "diwali",
     "festivalName": "Diwali / Lakshmi Puja",
     "festivalDate": "2026-11-08",
+    "dayGap": 0
+  },
+  {
+    "pujaUid": "6343-1797984000-1798243199@shrimatajifoundation.org",
+    "pujaTitle": "Christmas Puja",
+    "pujaDate": "2026-12-25",
+    "festivalKey": "christmas",
+    "festivalName": "Christmas",
+    "festivalDate": "2026-12-25",
+    "dayGap": 0
+  },
+  {
+    "pujaUid": "5805-1804204800-1804463999@shrimatajifoundation.org",
+    "pujaTitle": "Mahashivaratri Puja",
+    "pujaDate": "2027-03-06",
+    "festivalKey": "mahashivaratri",
+    "festivalName": "Mahashivaratri",
+    "festivalDate": "2027-03-06",
+    "dayGap": 0
+  },
+  {
+    "pujaUid": "6314-1806019200-1806278399@shrimatajifoundation.org",
+    "pujaTitle": "Easter Puja",
+    "pujaDate": "2027-03-28",
+    "festivalKey": "easter",
+    "festivalName": "Easter Sunday",
+    "festivalDate": "2027-03-28",
+    "dayGap": 0
+  },
+  {
+    "pujaUid": "6325-1815696000-1815955199@shrimatajifoundation.org",
+    "pujaTitle": "Shri Adi Guru Puja",
+    "pujaDate": "2027-07-18",
+    "festivalKey": "guru-purnima",
+    "festivalName": "Guru Purnima",
+    "festivalDate": "2027-07-18",
+    "dayGap": 0
+  },
+  {
+    "pujaUid": "6328-1819324800-1819583999@shrimatajifoundation.org",
+    "pujaTitle": "Shri Krishna Puja",
+    "pujaDate": "2027-08-29",
+    "festivalKey": "janmashtami",
+    "festivalName": "Shri Krishna Janmashtami",
+    "festivalDate": "2027-08-24",
+    "dayGap": 5
+  },
+  {
+    "pujaUid": "6331-1819929600-1820188799@shrimatajifoundation.org",
+    "pujaTitle": "Shri Ganesha Puja",
+    "pujaDate": "2027-09-04",
+    "festivalKey": "ganesh-chaturthi",
+    "festivalName": "Shri Ganesha Chaturthi",
+    "festivalDate": "2027-09-04",
+    "dayGap": 0
+  },
+  {
+    "pujaUid": "6334-1822348800-1822607999@shrimatajifoundation.org",
+    "pujaTitle": "Navaratri",
+    "pujaDate": "2027-10-03",
+    "festivalKey": "navaratri",
+    "festivalName": "Sharad Navaratri",
+    "festivalDate": "2027-09-30",
+    "dayGap": 3
+  },
+  {
+    "pujaUid": "6337-1824768000-1825027199@shrimatajifoundation.org",
+    "pujaTitle": "Diwali",
+    "pujaDate": "2027-10-31",
+    "festivalKey": "diwali",
+    "festivalName": "Diwali / Lakshmi Puja",
+    "festivalDate": "2027-10-29",
+    "dayGap": 2
+  },
+  {
+    "pujaUid": "100248-1829606400-1829865599@shrimatajifoundation.org",
+    "pujaTitle": "Christmas Puja",
+    "pujaDate": "2027-12-25",
+    "festivalKey": "christmas",
+    "festivalName": "Christmas",
+    "festivalDate": "2027-12-25",
     "dayGap": 0
   }
 ]

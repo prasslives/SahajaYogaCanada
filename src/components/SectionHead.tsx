@@ -48,7 +48,7 @@ const styles = StyleSheet.create({
   },
   title: { flexShrink: 1 },
   badge: {
-    paddingHorizontal: space.sm + 1,
+    paddingHorizontal: 10,
     paddingVertical: 4,
     borderRadius: radius.pill,
     marginLeft: 'auto',

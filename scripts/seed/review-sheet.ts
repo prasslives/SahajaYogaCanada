@@ -10,6 +10,7 @@ import { formatInTimeZone } from 'date-fns-tz';
 import type { FestivalOccurrence } from '../../src/lib/festivals';
 import type { CabellaPuja } from '../../src/lib/cabella';
 import type { Eclipse, MoonDay } from '../../src/domain/types';
+import { CALENDAR_YEARS } from '../../src/lib/dates';
 import type { LocalPuja } from '../../src/lib/sahaja-pujas';
 
 const SEED = join(process.cwd(), 'src/data/seed');
@@ -23,7 +24,7 @@ const links = read<any[]>('puja-festival-links.json');
 const localPujas = read<LocalPuja[]>('local-pujas.json');
 const meta = read<any>('meta.json');
 
-const YEARS = ['2026', '2027', '2028', '2029', '2030'];
+const YEARS = CALENDAR_YEARS.map(String);
 const esc = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -43,14 +44,14 @@ const DRIK_VERIFIED = new Set([
 ]);
 
 const festivalRows = festivals
-  .filter((f) => !(f.key === 'navaratri' && (f.dayNumber ?? 1) > 1))
+  .filter((f) => !((f.key === 'navaratri' || f.key === 'chaitra-navaratri') && (f.dayNumber ?? 1) > 1))
   .map((f) => {
     const status = f.needsVerification
       ? 'check'
       : DRIK_VERIFIED.has(f.key) && f.date.startsWith('2026')
         ? 'verified'
         : 'computed';
-    const label = f.key === 'navaratri'
+    const label = f.key === 'navaratri' || f.key === 'chaitra-navaratri'
       ? `${f.name} <span class="sub">${f.totalDays} days from here</span>`
       : esc(f.name);
     return `<tr data-year="${f.date.slice(0, 4)}" data-status="${status}" data-name="${esc(f.name.toLowerCase())}">
@@ -297,8 +298,8 @@ const html = `<title>Panchang Seed Review</title>
   <section>
     <div class="section-head"><div class="eyebrow">Cabella</div><h2>Puja calendar, and the years that are missing</h2></div>
     <div class="callout flag">
-      <h3>Only 2026 is published</h3>
-      <p>The Shri Mataji Foundation feed returns pujas for 2026 only; 2027 onward are not out yet. The app syncs monthly and will pick each year up automatically as it is published, so the calendar will show festivals and moon days for all five years but pujas only as far ahead as Cabella has announced them.</p>
+      <h3>Published years: ${meta.cabellaYearsPublished.join(', ')}</h3>
+      <p>The Shri Mataji Foundation feed currently covers ${meta.cabellaYearsPublished.join(' and ')}; later years are not out yet. The app syncs monthly and will pick each year up automatically as it is published, so the calendar shows festivals and moon days for all five years and pujas as far ahead as Cabella has announced them.</p>
     </div>
     <div class="scroll"><table>
       <thead><tr><th>Puja date</th><th></th><th>Puja</th><th>Source</th><th>Gathering</th><th>Celebrates / note</th></tr></thead>

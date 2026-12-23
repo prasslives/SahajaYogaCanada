@@ -19,8 +19,30 @@ import { font } from '../src/theme/tokens';
 
 SplashScreen.preventAutoHideAsync();
 
-export default function RootLayout() {
+function RootNavigator() {
   const { colors, scheme } = useTheme();
+
+  return (
+    <>
+      <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
+      <Stack
+        screenOptions={{
+          headerStyle: { backgroundColor: colors.paper },
+          headerTintColor: colors.accent,
+          headerTitleStyle: { fontFamily: font.bold, color: colors.ink, fontSize: 16 },
+          headerShadowVisible: false,
+          contentStyle: { backgroundColor: colors.paper },
+        }}
+      >
+        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Screen name="day/[date]" options={{ headerShown: false, presentation: 'card' }} />
+        <Stack.Screen name="setup" options={{ headerShown: false }} />
+      </Stack>
+    </>
+  );
+}
+
+export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts({
     Manrope_300Light,
     Manrope_400Regular,
@@ -31,7 +53,6 @@ export default function RootLayout() {
   });
 
   useEffect(() => {
-    // Show the app once the type is ready, but never hang on a font failure.
     if (fontsLoaded || fontError) SplashScreen.hideAsync();
   }, [fontsLoaded, fontError]);
 
@@ -41,20 +62,7 @@ export default function RootLayout() {
     <SafeAreaProvider>
       <PreferencesProvider>
         <FilterProvider>
-          <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
-          <Stack
-            screenOptions={{
-              headerStyle: { backgroundColor: colors.paper },
-              headerTintColor: colors.accent,
-              headerTitleStyle: { fontFamily: font.bold, color: colors.ink, fontSize: 16 },
-              headerShadowVisible: false,
-              contentStyle: { backgroundColor: colors.paper },
-            }}
-          >
-            <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-            <Stack.Screen name="day/[date]" options={{ headerShown: false, presentation: 'card' }} />
-            <Stack.Screen name="setup" options={{ headerShown: false }} />
-          </Stack>
+          <RootNavigator />
         </FilterProvider>
       </PreferencesProvider>
     </SafeAreaProvider>

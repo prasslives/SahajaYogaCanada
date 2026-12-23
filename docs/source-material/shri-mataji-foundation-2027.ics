@@ -1,0 +1,215 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Shri Mataji Foundation - ECPv6.18.7//NONSGML v1.0//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-ORIGINAL-URL:https://shrimatajifoundation.org
+X-WR-CALDESC:Events for Shri Mataji Foundation
+REFRESH-INTERVAL;VALUE=DURATION:PT1H
+X-Robots-Tag:noindex
+X-PUBLISHED-TTL:PT1H
+BEGIN:VTIMEZONE
+TZID:UTC
+BEGIN:STANDARD
+TZOFFSETFROM:+0000
+TZOFFSETTO:+0000
+TZNAME:UTC
+DTSTART:20250101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261226
+DTSTAMP:20261206T150455Z
+CREATED:20261206T135316Z
+LAST-MODIFIED:20261206T150455Z
+UID:6343-1797984000-1798243199@shrimatajifoundation.org
+SUMMARY:Christmas Puja
+DESCRIPTION:Puja date: Friday 25 December 2026Hosting countries: India \nPanchang calendar: (Amavasya 9/12 Wed\, Purnima 24/12 Wed)Dates may vary slightly in different time zones.
+URL:https://shrimatajifoundation.org/event/christmas-puja/
+LOCATION:India
+CATEGORIES:Puja Calendar
+ATTACH;FMTTYPE=image/jpeg:https://shrimatajifoundation.org/wp-content/uploads/2024/03/Christmas_Puja.jpg
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;VALUE=DATE:20270305
+DTEND;VALUE=DATE:20270308
+DTSTAMP:20261206T150509Z
+CREATED:20261206T135326Z
+LAST-MODIFIED:20261206T150509Z
+UID:5805-1804204800-1804463999@shrimatajifoundation.org
+SUMMARY:Mahashivaratri Puja
+DESCRIPTION:Puja date: Saturday 6 March 2027Hosting countries: Brazil; South American Countries \nPanchang calendar: (Amavasya 8/3 Mon\, Purnima 22/3 Mon)Dates may vary slightly in different time zones.
+URL:https://shrimatajifoundation.org/event/mahashivaratri-puja/
+LOCATION:Brazil
+CATEGORIES:Puja Calendar
+ATTACH;FMTTYPE=image/jpeg:https://shrimatajifoundation.org/wp-content/uploads/2022/12/JAN_Smol-scaled.jpg
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;VALUE=DATE:20270320
+DTEND;VALUE=DATE:20270323
+DTSTAMP:20261206T150511Z
+CREATED:20261206T135327Z
+LAST-MODIFIED:20261206T150511Z
+UID:6311-1805500800-1805759999@shrimatajifoundation.org
+SUMMARY:Birthday Puja
+DESCRIPTION:Puja date: Sunday 21 March 2027Hosting countries: India \nPanchang calendar: (Amavasya 8/3 Mon\, Purnima 22/3 Mon)Dates may vary slightly in different time zones.
+URL:https://shrimatajifoundation.org/event/birthday-puja/
+LOCATION:India
+CATEGORIES:Puja Calendar
+ATTACH;FMTTYPE=image/jpeg:https://shrimatajifoundation.org/wp-content/uploads/2024/03/Birthday_Puja.jpg
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;VALUE=DATE:20270326
+DTEND;VALUE=DATE:20270329
+DTSTAMP:20261206T150512Z
+CREATED:20261206T135329Z
+LAST-MODIFIED:20261206T150512Z
+UID:6314-1806019200-1806278399@shrimatajifoundation.org
+SUMMARY:Easter Puja
+DESCRIPTION:Puja date: Sunday 28 March 2027Hosting countries: UAE/Turkiye \nThe Easter seminar is planned for the UAE as security conditions allow. \nPanchang calendar: (Amavasya 8/3 Mon\, Purnima 22/3 Mon)Dates may vary slightly in different time zones.
+URL:https://shrimatajifoundation.org/event/easter-puja/
+LOCATION:UAE (as security conditions allow)\, United Arab Emirates
+CATEGORIES:Puja Calendar
+ATTACH;FMTTYPE=image/jpeg:https://shrimatajifoundation.org/wp-content/uploads/2024/03/Easter_Puja.jpg
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;VALUE=DATE:20270507
+DTEND;VALUE=DATE:20270510
+DTSTAMP:20261206T150514Z
+CREATED:20261206T135330Z
+LAST-MODIFIED:20261206T150514Z
+UID:6319-1809648000-1809907199@shrimatajifoundation.org
+SUMMARY:Sahasrara Puja
+DESCRIPTION:Puja date: Sunday 9 May 2027Hosting countries: Austria; Czech Republic\, Germany\, Hungary\, Slovakia\, Slovenia \nPanchang calendar: (Amavasya 6/5 Thurs\, Purnima 21/4 Wed) Sahasrara day 5/5 WedDates may vary slightly in different time zones.
+URL:https://shrimatajifoundation.org/event/sahasrara-puja/
+LOCATION:Cabella\, Italy\, Cabella Ligure\, Italy
+CATEGORIES:Puja Calendar
+ATTACH;FMTTYPE=image/jpeg:https://shrimatajifoundation.org/wp-content/uploads/2024/03/Sahasrara_Puja.jpg
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;VALUE=DATE:20270514
+DTEND;VALUE=DATE:20270518
+DTSTAMP:20261206T150515Z
+CREATED:20261206T135331Z
+LAST-MODIFIED:20261206T150515Z
+UID:100238-1810252800-1810598399@shrimatajifoundation.org
+SUMMARY:Shri Gruha Lakshmi Puja
+DESCRIPTION:Puja date: Sunday 16 May 2027Hosting countries: Malaysia/Asian Countries \nPanchang calendar: (Amavasya 6/5 Thurs\, Purnima 20/5 Thurs)Dates may vary slightly in different time zones.
+URL:https://shrimatajifoundation.org/event/shri-gruha-lakshmi-puja/
+LOCATION:Penang\, Malaysia\, Malaysia
+CATEGORIES:Puja Calendar
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;VALUE=DATE:20270618
+DTEND;VALUE=DATE:20270621
+DTSTAMP:20261206T150516Z
+CREATED:20261206T135332Z
+LAST-MODIFIED:20261206T150516Z
+UID:6322-1813276800-1813535999@shrimatajifoundation.org
+SUMMARY:Shri Adi Shakti Puja
+DESCRIPTION:Puja date: Sunday 20 June 2027Hosting countries: Baltics\, Belgium\, Finland\, France\, Iceland\, Luxembourg\, Nederlands\, Scandinavian Countries\, Spain \nPanchang calendar: (Amavasya 4/6 Fri\, Purnima 19/6 Sat)Dates may vary slightly in different time zones.
+URL:https://shrimatajifoundation.org/event/adi-shakti-puja/
+LOCATION:Cabella\, Italy\, Cabella Ligure\, Italy
+CATEGORIES:Puja Calendar
+ATTACH;FMTTYPE=image/jpeg:https://shrimatajifoundation.org/wp-content/uploads/2024/03/Adi-Shakti_Puja.jpg
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;VALUE=DATE:20270716
+DTEND;VALUE=DATE:20270719
+DTSTAMP:20261206T150518Z
+CREATED:20261206T135333Z
+LAST-MODIFIED:20261206T150518Z
+UID:6325-1815696000-1815955199@shrimatajifoundation.org
+SUMMARY:Shri Adi Guru Puja
+DESCRIPTION:Puja date: Sunday 18 July 2027Hosting countries: Italy; Bulgaria\, Israel\, Lebanon\, Oman\, Portugal\, Romania\, Russia\, Turkiye\, UAE and other Middle Eastern countries. \nPanchang calendar: (Amavasya 4/7 Sun\, Purnima 18/7 Sun)Dates may vary slightly in different time zones.
+URL:https://shrimatajifoundation.org/event/adi-guru-puja/
+LOCATION:Cabella\, Italy\, Cabella Ligure\, Italy
+CATEGORIES:Puja Calendar
+ATTACH;FMTTYPE=image/jpeg:https://shrimatajifoundation.org/wp-content/uploads/2024/03/Guru_Puja.jpg
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;VALUE=DATE:20270827
+DTEND;VALUE=DATE:20270830
+DTSTAMP:20261206T150519Z
+CREATED:20261206T135335Z
+LAST-MODIFIED:20261206T150519Z
+UID:6328-1819324800-1819583999@shrimatajifoundation.org
+SUMMARY:Shri Krishna Puja
+DESCRIPTION:Puja date: Sunday 29 August 2027Hosting countries: North\, Central & South America; Albania\, Belgium\, Czech\, Croatia\, Luxembourg\, Macedonia\, Poland\, Romania \nPanchang calendar: (Amavasya 2/8 Mon\, Purnima 17/8 Tues)Dates may vary slightly in different time zones.
+URL:https://shrimatajifoundation.org/event/krishna-puja/
+LOCATION:Cabella\, Italy\, Cabella Ligure\, Italy
+CATEGORIES:Puja Calendar
+ATTACH;FMTTYPE=image/jpeg:https://shrimatajifoundation.org/wp-content/uploads/2024/03/Krishna_Puja.jpg
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;VALUE=DATE:20270903
+DTEND;VALUE=DATE:20270906
+DTSTAMP:20261206T150520Z
+CREATED:20261206T135335Z
+LAST-MODIFIED:20261206T150520Z
+UID:6331-1819929600-1820188799@shrimatajifoundation.org
+SUMMARY:Shri Ganesha Puja
+DESCRIPTION:Puja date: Saturday 4 September 2027Hosting countries: Italy\, Andorra\, Australia\, China\, Hong Kong\, India\, Indonesia\, Japan\, Malaysia\, New Zealand\, Philippines\, Russia\, Singapore\, Spain\, Taiwan\, Thailand\, Vietnam \nPanchang calendar: (Amavasya 31/8 Tues\, Purnima 16/9 Thurs) Marriages 5/9 SunDates may vary slightly in different time zones.
+URL:https://shrimatajifoundation.org/event/ganesha-puja/
+LOCATION:Cabella\, Italy\, Cabella Ligure\, Italy
+CATEGORIES:Puja Calendar
+ATTACH;FMTTYPE=image/jpeg:https://shrimatajifoundation.org/wp-content/uploads/2024/03/Ganesha_Puja.jpg
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;VALUE=DATE:20271001
+DTEND;VALUE=DATE:20271004
+DTSTAMP:20261206T150522Z
+CREATED:20261206T135336Z
+LAST-MODIFIED:20261206T150522Z
+UID:6334-1822348800-1822607999@shrimatajifoundation.org
+SUMMARY:Navaratri
+DESCRIPTION:Puja date: Sunday 3 October 2027Hosting countries: UK\, Belarus\, Cyprus\, Israel\, Switzerland\, Ukraine \nPanchang calendar: (Amavasya 29/10 Fri\, Purnima 15/10 Fri) Ghat Sthapana 30/9 Thurs Dassehra 9/10 SatDates may vary slightly in different time zones.
+URL:https://shrimatajifoundation.org/event/navaratri/
+LOCATION:Cabella\, Italy\, Cabella Ligure\, Italy
+CATEGORIES:Puja Calendar
+ATTACH;FMTTYPE=image/png:https://shrimatajifoundation.org/wp-content/uploads/2024/03/Navaratri_Puja.png
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;VALUE=DATE:20271029
+DTEND;VALUE=DATE:20271101
+DTSTAMP:20261206T150523Z
+CREATED:20261206T135338Z
+LAST-MODIFIED:20261206T150523Z
+UID:6337-1824768000-1825027199@shrimatajifoundation.org
+SUMMARY:Diwali
+DESCRIPTION:Puja date: Sunday 31 October 2027Hosting countries: Austria\, France\, Portugal\, Switzerland \nPanchang calendar: (Amavasya 29/10 Fri\, Purnima 14/11 Sun) Panchang Lakshmi Puja 29/10 FriDates may vary slightly in different time zones.
+URL:https://shrimatajifoundation.org/event/diwali/
+LOCATION:Vienna\, Austria\, Vienna\, Austria
+CATEGORIES:Puja Calendar
+ATTACH;FMTTYPE=image/jpeg:https://shrimatajifoundation.org/wp-content/uploads/2024/03/Diwali_Puja.jpg
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;VALUE=DATE:20271119
+DTEND;VALUE=DATE:20271122
+DTSTAMP:20261206T150524Z
+CREATED:20261206T135340Z
+LAST-MODIFIED:20261206T150524Z
+UID:5843-1826582400-1826841599@shrimatajifoundation.org
+SUMMARY:Shri Bhairavnath Puja
+DESCRIPTION:Puja date: Sunday 21 November 2027Hosting countries: African Countries \nPanchang calendar: (Amavasya 28/11 Sun\, Purnima 14/11 Sun)Dates may vary slightly in different time zones.
+URL:https://shrimatajifoundation.org/event/shri-bhairava-puja/
+LOCATION:Cameroon\, Africa\, Cameroon
+CATEGORIES:Puja Calendar
+ATTACH;FMTTYPE=image/jpeg:https://shrimatajifoundation.org/wp-content/uploads/2022/12/Bhairava_Puja.jpg
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;VALUE=DATE:20271224
+DTEND;VALUE=DATE:20271227
+DTSTAMP:20261206T150526Z
+CREATED:20261206T135340Z
+LAST-MODIFIED:20261206T150526Z
+UID:100248-1829606400-1829865599@shrimatajifoundation.org
+SUMMARY:Christmas Puja
+DESCRIPTION:Puja date: Saturday 25 December 2027Hosting countries: India \nPanchang calendar: (Amavasya 27/12 Mon\, Purnima 13/12 Mon)Dates may vary slightly in different time zones.
+URL:https://shrimatajifoundation.org/event/christmas-puja-2027/
+LOCATION:India
+CATEGORIES:Puja Calendar
+ATTACH;FMTTYPE=image/jpeg:https://shrimatajifoundation.org/wp-content/uploads/2024/03/Christmas_Puja.jpg
+END:VEVENT
+END:VCALENDAR
