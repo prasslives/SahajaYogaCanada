@@ -44,8 +44,6 @@ const CATEGORIES: { id: CommunityCategory; label: string }[] = [
   { id: 'puja', label: 'Local Puja' },
 ];
 
-const ONTARIO_CITIES = ['Toronto', 'Brampton', 'Mississauga', 'Ottawa', 'Hamilton', 'Waterloo'];
-
 interface FormState {
   id?: string;
   category: CommunityCategory;
@@ -651,40 +649,19 @@ export default function AdminScreen() {
                   <View style={[styles.divider, { backgroundColor: colors.rule }]} />
 
                   {/* Section 2: Location & Contact */}
-                  <View style={styles.field}>
-                    <Text style={[type.micro, styles.label, { color: colors.inkSoft }]}>
-                      Ontario City
-                    </Text>
-                    <View style={styles.chipWrap}>
-                      {ONTARIO_CITIES.map((city) => {
-                        const active = form.city === city;
-                        return (
-                          <Pressable
-                            key={city}
-                            onPress={() => setForm((p) => ({ ...p, city }))}
-                            style={[
-                              styles.chip,
-                              {
-                                backgroundColor: active ? colors.ink : colors.paperSunken,
-                                borderColor: active ? colors.ink : colors.rule,
-                              },
-                            ]}
-                          >
-                            <Text
-                              style={[
-                                styles.chipText,
-                                { color: active ? colors.paper : colors.inkSoft },
-                              ]}
-                            >
-                              {city}
-                            </Text>
-                          </Pressable>
-                        );
-                      })}
-                    </View>
-                  </View>
-
                   <View style={styles.twoCol}>
+                    <View style={styles.halfCol}>
+                      <Text style={[type.micro, styles.label, { color: colors.inkSoft }]}>
+                        City
+                      </Text>
+                      <TextInput
+                        value={form.city}
+                        onChangeText={(city) => setForm((p) => ({ ...p, city }))}
+                        placeholder="e.g. Barrie, Brampton, Toronto"
+                        placeholderTextColor={colors.inkFaint}
+                        style={inputStyle}
+                      />
+                    </View>
                     <View style={styles.halfCol}>
                       <Text style={[type.micro, styles.label, { color: colors.inkSoft }]}>
                         Venue Name
@@ -697,18 +674,19 @@ export default function AdminScreen() {
                         style={inputStyle}
                       />
                     </View>
-                    <View style={styles.halfCol}>
-                      <Text style={[type.micro, styles.label, { color: colors.inkSoft }]}>
-                        Street Address
-                      </Text>
-                      <TextInput
-                        value={form.address}
-                        onChangeText={(address) => setForm((p) => ({ ...p, address }))}
-                        placeholder="Optional address"
-                        placeholderTextColor={colors.inkFaint}
-                        style={inputStyle}
-                      />
-                    </View>
+                  </View>
+
+                  <View style={styles.field}>
+                    <Text style={[type.micro, styles.label, { color: colors.inkSoft }]}>
+                      Street Address
+                    </Text>
+                    <TextInput
+                      value={form.address}
+                      onChangeText={(address) => setForm((p) => ({ ...p, address }))}
+                      placeholder="Optional street address"
+                      placeholderTextColor={colors.inkFaint}
+                      style={inputStyle}
+                    />
                   </View>
 
                   <View style={styles.twoCol}>
