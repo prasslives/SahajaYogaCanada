@@ -30,11 +30,7 @@ export type FeedId =
   | 'ontario-seminars'
   | 'ontario-workshops'
   | 'ontario-other'
-  | 'festivals-hindu'
-  | 'festivals-christian'
-  | 'festivals-buddhist'
-  | 'festivals-islamic'
-  | 'festivals-sikh'
+  | 'religious-festivals'
   | 'moon-phases'
   | 'moon-tithis'
   | 'eclipses';

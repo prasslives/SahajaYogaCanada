@@ -39,7 +39,7 @@ export const FEED_GROUPS: FeedGroup[] = [
   {
     id: 'festivals',
     title: 'Religious festivals',
-    caption: 'Sahaja Yoga celebrates across traditions. Pick the ones you follow.',
+    caption: 'Sahaja Yoga celebrates across all traditions together.',
   },
   {
     id: 'sky',
@@ -100,44 +100,12 @@ export const FEEDS: Feed[] = [
   },
 
   {
-    id: 'festivals-hindu',
+    id: 'religious-festivals',
     group: 'festivals',
-    title: 'Hindu',
-    detail: 'Mahashivaratri, Holi, Chaitra & Sharad Navaratri (9 nights), Dhanteras, Diwali and more.',
+    title: 'Sahaja Religious Festivals',
+    detail: 'Hindu, Christian, Buddhist, Sikh and Islamic festivals celebrated across Sahaja Yoga.',
     category: 'religious_festival',
-    defaultOn: false,
-  },
-  {
-    id: 'festivals-christian',
-    group: 'festivals',
-    title: 'Christian',
-    detail: 'Good Friday, Easter Sunday, Easter Monday, Christmas Eve and Christmas.',
-    category: 'religious_festival',
-    defaultOn: false,
-  },
-  {
-    id: 'festivals-buddhist',
-    group: 'festivals',
-    title: 'Buddhist',
-    detail: 'Buddha Purnima (Vesak) and Bodhi Day.',
-    category: 'religious_festival',
-    defaultOn: false,
-  },
-  {
-    id: 'festivals-islamic',
-    group: 'festivals',
-    title: 'Islamic',
-    detail: "Eid al-Fitr (Ramzan), Eid al-Adha (Bakrid) and Prophet Muhammad's Birthday.",
-    category: 'religious_festival',
-    defaultOn: false,
-  },
-  {
-    id: 'festivals-sikh',
-    group: 'festivals',
-    title: 'Sikh',
-    detail: 'Lohri, Guru Gobind Singh Jayanti, Vaisakhi and Guru Nanak Jayanti.',
-    category: 'religious_festival',
-    defaultOn: false,
+    defaultOn: true,
   },
 
   {
@@ -173,9 +141,25 @@ export const DEFAULT_FEED_IDS: FeedId[] = FEEDS.filter((f) => f.defaultOn).map((
 export const feedsInGroup = (group: FeedGroupId): Feed[] =>
   FEEDS.filter((feed) => feed.group === group);
 
-/** Drops ids from an older build so a stored selection never wedges the app. */
+const LEGACY_FESTIVAL_IDS = new Set([
+  'festivals-hindu',
+  'festivals-christian',
+  'festivals-buddhist',
+  'festivals-islamic',
+  'festivals-sikh',
+]);
+
+/** Drops unknown ids and migrates legacy per-tradition festival ids to `religious-festivals`. */
 export function sanitiseFeedIds(stored: unknown): FeedId[] | null {
   if (!Array.isArray(stored)) return null;
-  const known = stored.filter((id): id is FeedId => FEEDS_BY_ID.has(id as FeedId));
-  return known.length > 0 ? known : null;
+  const out = new Set<FeedId>();
+  for (const id of stored) {
+    if (typeof id !== 'string') continue;
+    if (LEGACY_FESTIVAL_IDS.has(id)) {
+      out.add('religious-festivals');
+    } else if (FEEDS_BY_ID.has(id as FeedId)) {
+      out.add(id as FeedId);
+    }
+  }
+  return out.size > 0 ? [...out] : null;
 }

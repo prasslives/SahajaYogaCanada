@@ -58,14 +58,6 @@ export interface CalendarDataset {
 
 const titleCase = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
-const TRADITION_FEED: Record<string, FeedId> = {
-  hindu: 'festivals-hindu',
-  christian: 'festivals-christian',
-  buddhist: 'festivals-buddhist',
-  islamic: 'festivals-islamic',
-  sikh: 'festivals-sikh',
-};
-
 const MOON_LABEL: Record<string, string> = {
   purnima: 'Purnima — full moon',
   amavasya: 'Amavasya — no moon',
@@ -191,7 +183,7 @@ function buildDataset(
     events.push({
       id: `festival:${festival.key}:${festival.date}`,
       category: 'religious_festival',
-      feed: TRADITION_FEED[festival.tradition] ?? 'festivals-hindu',
+      feed: 'religious-festivals',
       title: festival.name,
       subtitle:
         dayLabel ?? (isMultiDay ? `Day ${festival.dayNumber} of ${festival.totalDays}` : undefined),

@@ -31,7 +31,7 @@ import { addDays, todayIso } from '../src/lib/dates';
 const PREVIEW_DAYS = 365;
 
 const PRESETS: { id: string; label: string; feeds: FeedId[] }[] = [
-  { id: 'pujas', label: 'Pujas only', feeds: DEFAULT_FEED_IDS },
+  { id: 'pujas', label: 'Pujas only', feeds: ['sahaja-pujas', 'sahaja-local'] },
   {
     id: 'festivals',
     label: 'Pujas & Festivals',
