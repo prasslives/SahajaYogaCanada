@@ -51,6 +51,7 @@ interface FormState {
   category: CommunityCategory;
   title: string;
   event_date: string;
+  end_date: string;
   all_day: boolean;
   start_time: string;
   end_time: string;
@@ -65,23 +66,27 @@ interface FormState {
   published: boolean;
 }
 
-const emptyForm = (): FormState => ({
-  category: 'public_program',
-  title: '',
-  event_date: todayIso(),
-  all_day: false,
-  start_time: '10:00',
-  end_time: '13:00',
-  venue_name: '',
-  address: '',
-  city: 'Toronto',
-  contact_name: '',
-  contact_phone: '',
-  contact_email: '',
-  description: '',
-  image_url: '',
-  published: true,
-});
+const emptyForm = (): FormState => {
+  const today = todayIso();
+  return {
+    category: 'public_program',
+    title: '',
+    event_date: today,
+    end_date: today,
+    all_day: false,
+    start_time: '10:00',
+    end_time: '13:00',
+    venue_name: '',
+    address: '',
+    city: 'Toronto',
+    contact_name: '',
+    contact_phone: '',
+    contact_email: '',
+    description: '',
+    image_url: '',
+    published: true,
+  };
+};
 
 export default function AdminScreen() {
   const { colors, scheme, shadow } = useTheme();
@@ -170,14 +175,26 @@ export default function AdminScreen() {
       return;
     }
     if (!/^\d{4}-\d{2}-\d{2}$/.test(form.event_date.trim())) {
-      setStatusMessage({ kind: 'err', text: 'Date must be formatted as YYYY-MM-DD (e.g. 2027-01-17).' });
+      setStatusMessage({ kind: 'err', text: 'Start date must be formatted as YYYY-MM-DD.' });
       return;
     }
+    const startDate = form.event_date.trim();
+    const rawEnd = form.end_date.trim();
+    if (rawEnd && !/^\d{4}-\d{2}-\d{2}$/.test(rawEnd)) {
+      setStatusMessage({ kind: 'err', text: 'End date must be formatted as YYYY-MM-DD.' });
+      return;
+    }
+    if (rawEnd && rawEnd < startDate) {
+      setStatusMessage({ kind: 'err', text: 'End date cannot be earlier than start date.' });
+      return;
+    }
+    const endDate = rawEnd && rawEnd > startDate ? rawEnd : null;
 
     const input: CommunityEventInput = {
       category: form.category,
       title: form.title.trim(),
-      event_date: form.event_date.trim(),
+      event_date: startDate,
+      end_date: endDate,
       all_day: form.all_day,
       start_time: form.all_day ? null : form.start_time.trim() || null,
       end_time: form.all_day ? null : form.end_time.trim() || null,
@@ -214,6 +231,7 @@ export default function AdminScreen() {
       category: row.category,
       title: row.title,
       event_date: row.event_date,
+      end_date: row.end_date ?? row.event_date,
       all_day: row.all_day,
       start_time: row.start_time ?? '',
       end_time: row.end_time ?? '',
@@ -548,14 +566,40 @@ export default function AdminScreen() {
                     />
                   </View>
 
-                  <View style={styles.field}>
-                    <Text style={[type.micro, styles.label, { color: colors.inkSoft }]}>
-                      Event Date *
-                    </Text>
-                    <DatePickerField
-                      value={form.event_date}
-                      onChange={(event_date) => setForm((p) => ({ ...p, event_date }))}
-                    />
+                  <View style={styles.twoCol}>
+                    <View style={styles.halfCol}>
+                      <Text style={[type.micro, styles.label, { color: colors.inkSoft }]}>
+                        Start Date *
+                      </Text>
+                      <DatePickerField
+                        value={form.event_date}
+                        onChange={(nextStart) =>
+                          setForm((p) => ({
+                            ...p,
+                            event_date: nextStart,
+                            end_date:
+                              !p.end_date || p.end_date < nextStart || p.end_date === p.event_date
+                                ? nextStart
+                                : p.end_date,
+                          }))
+                        }
+                      />
+                    </View>
+                    <View style={styles.halfCol}>
+                      <Text style={[type.micro, styles.label, { color: colors.inkSoft }]}>
+                        End Date
+                      </Text>
+                      <DatePickerField
+                        value={form.end_date || form.event_date}
+                        minDate={form.event_date}
+                        onChange={(nextEnd) =>
+                          setForm((p) => ({
+                            ...p,
+                            end_date: nextEnd < p.event_date ? p.event_date : nextEnd,
+                          }))
+                        }
+                      />
+                    </View>
                   </View>
 
                   {/* Clean dedicated toggle row — never collides with inputs */}
@@ -819,6 +863,9 @@ export default function AdminScreen() {
                                   ]}
                                 >
                                   {row.event_date}
+                                  {row.end_date && row.end_date > row.event_date
+                                    ? ` – ${row.end_date}`
+                                    : ''}
                                   {row.start_time ? ` · ${row.start_time}` : ''}
                                 </Text>
                                 {!row.published ? (
@@ -934,7 +981,9 @@ export default function AdminScreen() {
                 {form.title.trim() || (form.id ? 'Editing event' : 'New Ontario event')}
               </Text>
               <Text style={[type.caption, { color: colors.inkSoft }]} numberOfLines={1}>
-                {form.event_date} · {form.city} · {form.published ? 'Live' : 'Draft'}
+                {form.event_date}
+                {form.end_date && form.end_date > form.event_date ? ` – ${form.end_date}` : ''} ·{' '}
+                {form.city} · {form.published ? 'Live' : 'Draft'}
               </Text>
             </View>
             <Pressable

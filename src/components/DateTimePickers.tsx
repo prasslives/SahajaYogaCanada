@@ -38,9 +38,11 @@ function formatTimeDisplay(hhmm: string): string {
 export function DatePickerField({
   value,
   onChange,
+  minDate = CALENDAR_MIN_DATE,
 }: {
   value: string;
   onChange: (iso: string) => void;
+  minDate?: string;
 }) {
   const { colors, scheme } = useTheme();
   const [open, setOpen] = useState(false);
@@ -59,7 +61,7 @@ export function DatePickerField({
         {createElement('input', {
           type: 'date',
           value,
-          min: CALENDAR_MIN_DATE,
+          min: minDate,
           max: CALENDAR_MAX_DATE,
           onChange: (e: { target: { value: string } }) => {
             if (e.target.value) onChange(e.target.value);

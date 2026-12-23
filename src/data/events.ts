@@ -26,7 +26,7 @@ import {
 import { festivalsBetween, type FestivalOccurrence } from '../lib/festivals';
 import { eclipsesForLocation } from '../lib/eclipses';
 import { localPujasBetween, type LocalPuja } from '../lib/sahaja-pujas';
-import { CALENDAR_MAX_DATE, CALENDAR_MIN_DATE } from '../lib/dates';
+import { CALENDAR_MAX_DATE, CALENDAR_MIN_DATE, addDays, shortDate } from '../lib/dates';
 import { usePreferences } from '../state/preferences';
 import { useCommunityEvents } from '../state/community-events';
 
@@ -324,16 +324,56 @@ export function useCalendarData(): CalendarDataset {
     const base = getCalendarData(locationId);
     if (liveEvents.length === 0) return base;
 
-    const merged = [...base.events, ...liveEvents].sort((a, b) =>
+    const merged = [...base.events, ...liveEvents.map((e) => {
+      if (e.endDate && e.endDate > e.eventDate) {
+        const span = `${shortDate(e.eventDate)} – ${shortDate(e.endDate)}`;
+        return {
+          ...e,
+          subtitle: e.subtitle ? `${span} · ${e.subtitle}` : span,
+        };
+      }
+      return e;
+    })].sort((a, b) =>
       a.eventDate === b.eventDate
         ? categoryRank(a.category) - categoryRank(b.category)
         : a.eventDate.localeCompare(b.eventDate),
     );
+
     const byDate = new Map<IsoDate, CalendarEvent[]>();
+    const pushDay = (d: IsoDate, ev: CalendarEvent) => {
+      const list = byDate.get(d);
+      if (list) list.push(ev);
+      else byDate.set(d, [ev]);
+    };
+
     for (const event of merged) {
-      const list = byDate.get(event.eventDate);
-      if (list) list.push(event);
-      else byDate.set(event.eventDate, [event]);
+      if (event.endDate && event.endDate > event.eventDate) {
+        // Expand multi-day events across every calendar day in [eventDate..endDate].
+        const days: IsoDate[] = [];
+        let cursor = event.eventDate;
+        const limit = event.endDate <= CALENDAR_MAX_DATE ? event.endDate : CALENDAR_MAX_DATE;
+        while (cursor <= limit && days.length < 31) {
+          days.push(cursor);
+          cursor = addDays(cursor, 1);
+        }
+        days.forEach((d, idx) => {
+          const dayTag = `Day ${idx + 1} of ${days.length}`;
+          const baseSub = event.venueName
+            ? [event.venueName, event.city].filter(Boolean).join(' · ')
+            : event.subtitle;
+          pushDay(d, {
+            ...event,
+            id: idx === 0 ? event.id : `${event.id}:d${idx + 1}`,
+            subtitle: baseSub ? `${dayTag} · ${baseSub}` : dayTag,
+          });
+        });
+      } else {
+        pushDay(event.eventDate, event);
+      }
+    }
+
+    for (const list of byDate.values()) {
+      list.sort((a, b) => categoryRank(a.category) - categoryRank(b.category));
     }
     return {
       ...base,

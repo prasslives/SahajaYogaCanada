@@ -273,6 +273,11 @@ export function DayInspector({
                 <View style={[styles.noteRule, { backgroundColor: colors.accent }]} />
                 <View style={styles.noteBody}>
                   <Text style={[type.bodyStrong, { color: colors.ink }]}>{event.title}</Text>
+                  {event.endDate && event.endDate > event.eventDate ? (
+                    <Text style={[type.caption, { color: colors.accentInk, fontFamily: font.bold }]}>
+                      {shortDate(event.eventDate)} – {shortDate(event.endDate)}
+                    </Text>
+                  ) : null}
                   {event.venueName || event.address ? (
                     <Text style={[type.caption, { color: colors.accentInk }]}>
                       {[event.venueName, event.address, event.city].filter(Boolean).join(' · ')}
