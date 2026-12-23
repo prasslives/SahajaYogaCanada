@@ -102,8 +102,8 @@ export default function MonthScreen() {
           wide={isDesktop}
           date={month}
           eyebrow="Sahaja Yoga Canada"
-          title={format(month, 'MMMM yyyy')}
-          meta={`${monthCount} ${monthCount === 1 ? 'observance' : 'observances'} · ${location.name}`}
+          title={format(month, 'MMMM')}
+          meta={`${format(month, 'yyyy')} · ${monthCount} ${monthCount === 1 ? 'event' : 'events'} · ${location.name}`}
           onTitlePress={!isDesktop ? () => setPickerOpen((o) => !o) : undefined}
           titleCaret={!isDesktop}
           onPrev={() => step(-1)}
