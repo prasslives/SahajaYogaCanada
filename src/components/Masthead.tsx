@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { View, Text, Pressable, StyleSheet } from 'react-native';
+import { View, Text, Pressable, StyleSheet, useWindowDimensions } from 'react-native';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -14,9 +14,9 @@ const ON_PHOTO = '#FFFDF9';
 const ON_PHOTO_SOFT = 'rgba(255, 251, 244, 0.80)';
 
 /**
- * Compact, jewel-like atmospheric header. Keeps Shri Mataji's rotating monthly
- * photography radiant inside a slim royal burgundy-saffron banner so the
- * calendar fits above the fold on phones with zero wasted scroll space.
+ * Compact burgundy-saffron header. Shri Mataji's photograph appears only in the
+ * round portrait, which opens it whole; the banner itself is far too short and
+ * wide to hold a face without cutting across it.
  */
 export function Masthead({
   date,
@@ -51,6 +51,7 @@ export function Masthead({
   const { colors, shadow } = useTheme();
   const { openPhoto } = usePhotoLightbox();
   const photo = photoOverride ?? mastheadFor(date);
+  const compact = useWindowDimensions().width < 360;
 
   return (
     <ScreenColumn
@@ -67,28 +68,31 @@ export function Masthead({
           { backgroundColor: colors.headerGradStart },
         ]}
       >
-        {/* Subtle full-bleed atmospheric photograph */}
-        <Image
-          source={photo.source}
-          style={StyleSheet.absoluteFill}
-          contentFit="cover"
-          contentPosition={photo.position}
-          transition={280}
-          cachePolicy="memory-disk"
-        />
-
-        {/* Warm royal burgundy-to-saffron glass wash letting Shri Mataji's portrait glow */}
         <LinearGradient
-          colors={[
-            'rgba(58, 18, 30, 0.72)',
-            'rgba(104, 38, 24, 0.44)',
-            'rgba(48, 16, 24, 0.80)',
-          ]}
+          colors={[colors.headerGradStart, colors.headerGradEnd]}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
           style={StyleSheet.absoluteFill}
           pointerEvents="none"
         />
+
+        {/* Quiet halo behind the portrait, in place of a cropped photograph */}
+        {[116, 184, 260].map((size) => (
+          <View
+            key={size}
+            pointerEvents="none"
+            style={[
+              styles.halo,
+              {
+                width: size,
+                height: size,
+                borderRadius: size / 2,
+                left: 40 - size / 2,
+                bottom: 38 - size / 2,
+              },
+            ]}
+          />
+        ))}
 
         <View style={styles.innerRing} pointerEvents="none" />
 
@@ -107,13 +111,14 @@ export function Masthead({
           </View>
 
           {/* Compact main title row with tappable circular photo medallion + stepper */}
-          <View style={styles.mainRow}>
+          <View style={[styles.mainRow, compact && { gap: space.sm }]}>
             <Pressable
               onPress={() => openPhoto(photo)}
               accessibilityRole="button"
               accessibilityLabel={`View photograph: ${photo.title}`}
               style={({ pressed }) => [
                 styles.medallionRing,
+                compact && styles.medallionCompact,
                 pressed && { opacity: 0.82, transform: [{ scale: 0.96 }] },
               ]}
             >
@@ -133,13 +138,15 @@ export function Masthead({
               accessibilityRole={onTitlePress ? 'button' : undefined}
             >
               <View style={styles.titleLine}>
-                <Text style={styles.title} numberOfLines={1} adjustsFontSizeToFit>
+                <Text
+                  style={[styles.title, compact && styles.titleCompact]}
+                  numberOfLines={1}
+                  adjustsFontSizeToFit
+                >
                   {title}
                 </Text>
                 {titleCaret ? (
-                  <View style={styles.caretPill}>
-                    <Text style={styles.caretGlyph}>▾</Text>
-                  </View>
+                  <Text style={styles.caretGlyph}>▾</Text>
                 ) : null}
               </View>
               {meta ? (
@@ -190,6 +197,11 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     borderRadius: radius.xl,
   },
+  halo: {
+    position: 'absolute',
+    borderWidth: 1,
+    borderColor: 'rgba(251, 194, 82, 0.16)',
+  },
   innerRing: {
     position: 'absolute',
     top: 0,
@@ -203,7 +215,7 @@ const styles = StyleSheet.create({
   content: {
     paddingHorizontal: space.md + 2,
     paddingVertical: space.md,
-    gap: space.sm + 2,
+    gap: space.xs + 2,
   },
   contentTall: {
     paddingVertical: space.lg,
@@ -219,6 +231,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
+    flexShrink: 1,
     paddingHorizontal: 9,
     paddingVertical: 4,
     borderRadius: radius.pill,
@@ -233,6 +246,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#FBC252',
   },
   eyebrow: {
+    flexShrink: 1,
     color: ON_PHOTO,
     textTransform: 'uppercase',
     letterSpacing: 1.2,
@@ -244,13 +258,14 @@ const styles = StyleSheet.create({
     gap: space.md,
   },
   medallionRing: {
-    width: 46,
-    height: 46,
+    width: 52,
+    height: 52,
     borderRadius: radius.pill,
     borderWidth: 1.8,
     borderColor: 'rgba(251, 194, 82, 0.82)',
     overflow: 'hidden',
   },
+  medallionCompact: { width: 44, height: 44 },
   medallionImg: {
     width: '100%',
     height: '100%',
@@ -269,18 +284,11 @@ const styles = StyleSheet.create({
     letterSpacing: -0.7,
     flexShrink: 1,
   },
-  caretPill: {
-    width: 20,
-    height: 20,
-    borderRadius: radius.pill,
-    backgroundColor: 'rgba(255, 240, 218, 0.18)',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
+  titleCompact: { fontSize: 19, lineHeight: 24, letterSpacing: -0.6 },
   caretGlyph: {
     color: '#FBC252',
-    fontSize: 12,
-    lineHeight: 14,
+    fontSize: 14,
+    lineHeight: 18,
   },
   meta: {
     color: ON_PHOTO_SOFT,
@@ -303,8 +311,8 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(255, 224, 178, 0.30)',
   },
   navButton: {
-    width: 34,
-    height: 32,
+    width: 44,
+    height: 44,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -317,6 +325,7 @@ export function MastheadPill({ label, onPress }: { label: string; onPress: () =>
   return (
     <Pressable
       onPress={onPress}
+      hitSlop={4}
       accessibilityRole="button"
       style={({ pressed }) => [pillStyles.pill, pressed && pillStyles.pressed]}
     >
@@ -327,8 +336,9 @@ export function MastheadPill({ label, onPress }: { label: string; onPress: () =>
 
 const pillStyles = StyleSheet.create({
   pill: {
-    paddingHorizontal: 10,
-    paddingVertical: 6,
+    minHeight: 36,
+    justifyContent: 'center',
+    paddingHorizontal: 12,
     borderRadius: radius.pill,
     backgroundColor: 'rgba(251, 194, 82, 0.24)',
     borderWidth: 1,
@@ -342,20 +352,23 @@ export function MastheadBack({ onPress }: { onPress: () => void }) {
   return (
     <Pressable
       onPress={onPress}
-      hitSlop={8}
       accessibilityRole="button"
       accessibilityLabel="Back"
-      style={({ pressed }) => [backStyles.button, pressed && backStyles.pressed]}
+      style={({ pressed }) => [backStyles.touch, pressed && { opacity: 0.7 }]}
     >
-      <Chevron direction="left" color={ON_PHOTO} size={8} weight={2} />
+      <View style={backStyles.button}>
+        <Chevron direction="left" color={ON_PHOTO} size={8} weight={2} />
+      </View>
     </Pressable>
   );
 }
 
 const backStyles = StyleSheet.create({
+  /** 44pt target; the visible button inside is smaller. */
+  touch: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   button: {
-    width: 32,
-    height: 32,
+    width: 36,
+    height: 36,
     borderRadius: radius.pill,
     alignItems: 'center',
     justifyContent: 'center',
@@ -363,7 +376,6 @@ const backStyles = StyleSheet.create({
     borderWidth: 1,
     borderColor: 'rgba(255, 224, 178, 0.28)',
   },
-  pressed: { backgroundColor: 'rgba(255, 240, 218, 0.30)' },
 });
 
 export function MastheadThemeToggle() {
@@ -373,11 +385,11 @@ export function MastheadThemeToggle() {
   return (
     <Pressable
       onPress={toggleScheme}
-      hitSlop={8}
       accessibilityRole="button"
       accessibilityLabel={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-      style={({ pressed }) => [backStyles.button, pressed && backStyles.pressed]}
+      style={({ pressed }) => [backStyles.touch, pressed && { opacity: 0.7 }]}
     >
+      <View style={backStyles.button}>
       {isDark ? (
         <View style={themeIconStyles.sunWrap}>
           <View style={themeIconStyles.sunCore} />
@@ -388,6 +400,7 @@ export function MastheadThemeToggle() {
           <View style={themeIconStyles.moonCut} />
         </View>
       )}
+      </View>
     </Pressable>
   );
 }
@@ -425,11 +438,11 @@ export function MastheadSettings({ onPress }: { onPress: () => void }) {
   return (
     <Pressable
       onPress={onPress}
-      hitSlop={8}
       accessibilityRole="button"
       accessibilityLabel="Choose what to show"
-      style={({ pressed }) => [backStyles.button, pressed && backStyles.pressed]}
+      style={({ pressed }) => [backStyles.touch, pressed && { opacity: 0.7 }]}
     >
+      <View style={backStyles.button}>
       <View style={settingsStyles.glyph}>
         {[8, 2].map((knobLeft, index) => (
           <View key={index} style={settingsStyles.track}>
@@ -437,6 +450,7 @@ export function MastheadSettings({ onPress }: { onPress: () => void }) {
             <View style={[settingsStyles.knob, { left: knobLeft }]} />
           </View>
         ))}
+      </View>
       </View>
     </Pressable>
   );

@@ -2,7 +2,6 @@ import { useMemo, useState } from 'react';
 import { View, Text, TextInput, Pressable, SectionList, ScrollView, StyleSheet } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Image } from 'expo-image';
-import { LinearGradient } from 'expo-linear-gradient';
 import {
   Masthead,
   MastheadSettings,
@@ -150,8 +149,8 @@ export default function AgendaScreen() {
                       style={({ pressed }) => [
                         styles.yearChip,
                         {
-                          backgroundColor: active ? colors.hot : colors.card,
-                          borderColor: active ? colors.hot : colors.rule,
+                          backgroundColor: active ? colors.pujaGradStart : colors.card,
+                          borderColor: active ? colors.pujaGradStart : colors.rule,
                         },
                         pressed && { opacity: 0.78 },
                       ]}
@@ -190,7 +189,7 @@ export default function AgendaScreen() {
                 onPress={() => (query ? setQuery('') : router.push('/setup'))}
                 style={({ pressed }) => [
                   styles.emptyButton,
-                  { backgroundColor: colors.hot },
+                  { backgroundColor: colors.pujaGradStart },
                   pressed && { opacity: 0.85 },
                 ]}
               >
@@ -211,28 +210,8 @@ export default function AgendaScreen() {
                   onPress={() => openPhoto(monthPhoto)}
                   accessibilityRole="button"
                   accessibilityLabel={`View ${section.monthLabel} photograph`}
-                  style={({ pressed }) => [
-                    styles.monthBanner,
-                    shadow.card,
-                    { backgroundColor: monthPhoto.tint },
-                    pressed && { opacity: 0.9, transform: [{ scale: 0.992 }] },
-                  ]}
+                  style={({ pressed }) => [pressed && { opacity: 0.8 }]}
                 >
-                  <Image
-                    source={monthPhoto.source}
-                    style={StyleSheet.absoluteFill}
-                    contentFit="cover"
-                    contentPosition={monthPhoto.position}
-                    transition={200}
-                    cachePolicy="memory-disk"
-                  />
-                  <LinearGradient
-                    colors={['rgba(54, 16, 28, 0.78)', 'rgba(92, 32, 24, 0.42)', 'rgba(42, 14, 22, 0.72)']}
-                    start={{ x: 0, y: 0 }}
-                    end={{ x: 1, y: 0 }}
-                    style={StyleSheet.absoluteFill}
-                    pointerEvents="none"
-                  />
                   <View style={styles.monthBannerRow}>
                     <View style={styles.monthThumbRing}>
                       <Image
@@ -243,17 +222,13 @@ export default function AgendaScreen() {
                         cachePolicy="memory-disk"
                       />
                     </View>
-                    <View style={{ flex: 1, minWidth: 0 }}>
-                      <Text style={styles.monthBannerTitle} numberOfLines={1}>
-                        {section.monthLabel}
-                      </Text>
-                      <Text style={styles.monthBannerSub} numberOfLines={1}>
-                        {monthPhoto.title}
-                      </Text>
-                    </View>
-                    <View style={styles.monthBannerPill}>
-                      <Text style={styles.monthBannerPillText}>View</Text>
-                    </View>
+                    <Text
+                      style={[styles.monthBannerTitle, { color: colors.ink }]}
+                      numberOfLines={1}
+                    >
+                      {section.monthLabel}
+                    </Text>
+                    <View style={[styles.monthRule, { backgroundColor: colors.ruleStrong }]} />
                   </View>
                 </Pressable>
               ) : null}
@@ -277,7 +252,7 @@ export default function AgendaScreen() {
 
 const styles = StyleSheet.create({
   content: { paddingBottom: layout.dockClearance },
-  actions: { flexDirection: 'row', alignItems: 'center', gap: space.xs + 2 },
+  actions: { flexDirection: 'row', alignItems: 'center' },
   tools: {
     paddingHorizontal: space.md,
     paddingTop: space.sm + 2,
@@ -301,8 +276,9 @@ const styles = StyleSheet.create({
   searchInput: { flex: 1, padding: 0 },
   yearRow: { gap: 6 },
   yearChip: {
-    paddingHorizontal: 12,
-    paddingVertical: 6,
+    minHeight: 40,
+    justifyContent: 'center',
+    paddingHorizontal: 14,
     borderRadius: radius.pill,
     borderWidth: 1,
   },
@@ -311,56 +287,24 @@ const styles = StyleSheet.create({
     paddingHorizontal: space.md,
     paddingTop: space.md,
   },
-  monthBanner: {
-    borderRadius: radius.lg,
-    overflow: 'hidden',
-    marginTop: 4,
-    marginBottom: space.sm + 4,
-    borderWidth: 1,
-    borderColor: 'rgba(251, 194, 82, 0.34)',
-  },
   monthBannerRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: space.sm + 2,
-    paddingVertical: 8,
-    paddingHorizontal: space.md - 2,
+    minHeight: 44,
+    marginBottom: space.sm,
   },
   monthThumbRing: {
-    width: 34,
-    height: 34,
-    borderRadius: 17,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
     overflow: 'hidden',
     borderWidth: 1.4,
     borderColor: 'rgba(251, 194, 82, 0.8)',
   },
   monthThumb: { width: '100%', height: '100%' },
-  monthBannerTitle: {
-    color: '#FFFDF9',
-    fontFamily: font.extrabold,
-    fontSize: 15,
-    letterSpacing: -0.2,
-  },
-  monthBannerSub: {
-    color: 'rgba(255, 244, 228, 0.78)',
-    fontFamily: font.medium,
-    fontSize: 11,
-  },
-  monthBannerPill: {
-    paddingHorizontal: 9,
-    paddingVertical: 4,
-    borderRadius: radius.pill,
-    backgroundColor: 'rgba(255, 240, 218, 0.16)',
-    borderWidth: StyleSheet.hairlineWidth,
-    borderColor: 'rgba(251, 194, 82, 0.4)',
-  },
-  monthBannerPillText: {
-    color: '#FFFDF9',
-    fontFamily: font.bold,
-    fontSize: 10,
-    letterSpacing: 0.6,
-    textTransform: 'uppercase',
-  },
+  monthBannerTitle: { fontFamily: font.extrabold, fontSize: 18, letterSpacing: -0.4 },
+  monthRule: { flex: 1, height: 1 },
   item: {
     paddingHorizontal: space.md,
     marginBottom: space.sm,

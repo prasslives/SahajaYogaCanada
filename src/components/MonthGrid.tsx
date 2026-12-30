@@ -54,7 +54,7 @@ export function MonthStrip({
                 }
                 style={[
                   stripStyles.yearPill,
-                  active && { backgroundColor: colors.hot },
+                  active && { backgroundColor: colors.pujaGradStart },
                 ]}
               >
                 <Text
@@ -216,7 +216,7 @@ export function MonthGrid({
                       styles.spaciousCell,
                       {
                         backgroundColor: isSelected
-                          ? colors.hot
+                          ? colors.pujaGradStart
                           : hasPuja && inMonth
                             ? colors.hotSoft
                             : hasFestival && inMonth

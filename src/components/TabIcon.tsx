@@ -1,6 +1,6 @@
 import { View, StyleSheet, type ColorValue } from 'react-native';
 
-export type TabIconName = 'month' | 'week' | 'agenda';
+export type TabIconName = 'month' | 'pujas' | 'agenda';
 
 /**
  * Refined geometric navigation icons built from crisp Views.
@@ -29,22 +29,18 @@ export function TabIcon({
     );
   }
 
-  if (name === 'week') {
+  // The puja year: dates strung along one line
+  if (name === 'pujas') {
     return (
       <View style={[styles.box, { opacity }]}>
-        <View style={[styles.calFrame, { borderColor: color }]}>
-          <View style={[styles.calBar, { backgroundColor: color }]} />
-          <View style={styles.weekCols}>
-            {[0, 1, 2].map((i) => (
-              <View
-                key={i}
-                style={[
-                  styles.weekPill,
-                  { backgroundColor: color, opacity: i === 1 ? 1 : 0.5 },
-                ]}
-              />
-            ))}
-          </View>
+        <View style={[styles.yearLine, { backgroundColor: color }]} />
+        <View style={styles.yearNodes}>
+          {[5, 8, 5].map((size, index) => (
+            <View
+              key={index}
+              style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: color }}
+            />
+          ))}
         </View>
       </View>
     );
@@ -90,16 +86,12 @@ const styles = StyleSheet.create({
   },
   row: { flexDirection: 'row', gap: 2.5 },
   dot: { width: 2.8, height: 2.8, borderRadius: 1.4 },
-  weekCols: {
-    flex: 1,
+  yearLine: { position: 'absolute', width: 18, height: 1.8, borderRadius: 1 },
+  yearNodes: {
+    width: 22,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 2.5,
-  },
-  weekPill: {
-    width: 3,
-    height: 7.5,
-    borderRadius: 1.5,
+    justifyContent: 'space-between',
   },
   line: { flexDirection: 'row', alignItems: 'center', gap: 3.5, height: 5.5 },
   bullet: { width: 3.2, height: 3.2, borderRadius: 1.6 },

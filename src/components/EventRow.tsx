@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { View, Text, Pressable, StyleSheet } from 'react-native';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -74,6 +75,8 @@ export function EventRow({
   const accent = colorFor(event.category);
   const soft = softFor(event.category);
   const clock = clockLabel(event);
+  // Offline, or if the picture has moved, fall back to what ships with the app.
+  const [failedImage, setFailedImage] = useState<string | null>(null);
 
   const isPuja = event.category === 'puja';
   const isEclipse = event.feed === 'eclipses';
@@ -159,10 +162,11 @@ export function EventRow({
         style={styles.accentBar}
       />
 
-      {event.imageUrl ? (
+      {event.imageUrl && event.imageUrl !== failedImage ? (
         <View style={[styles.artworkWrap, { backgroundColor: soft }]}>
           <Image
             source={{ uri: event.imageUrl }}
+            onError={() => setFailedImage(event.imageUrl ?? null)}
             style={styles.artwork}
             contentFit="cover"
             transition={200}

@@ -21,7 +21,7 @@ export const palette = {
     cardSunken: '#F8EFE3',
     ink: '#29151B',
     inkSoft: '#6C4F57',
-    inkFaint: '#A3878E',
+    inkFaint: '#7A5D65',
     rule: 'rgba(138, 82, 42, 0.13)',
     ruleStrong: 'rgba(138, 82, 42, 0.24)',
 
@@ -41,11 +41,11 @@ export const palette = {
     dockBg: 'rgba(255, 252, 247, 0.95)',
     dockBorder: 'rgba(166, 98, 44, 0.18)',
 
-    /** Rich gradient stops */
+    /** Rich gradient stops. Every stop that carries white text clears 4.5:1. */
     pujaGradStart: '#C6283B',
-    pujaGradEnd: '#E67A22',
+    pujaGradEnd: '#BF4E10',
     upNextGradStart: '#0F6B5E',
-    upNextGradEnd: '#1E8E7A',
+    upNextGradEnd: '#17806D',
     festivalGradStart: '#D96B18',
     festivalGradEnd: '#EFA932',
     cosmicStart: '#1D2F59',
@@ -64,7 +64,7 @@ export const palette = {
     cardSunken: '#231D36',
     ink: '#FDF6EE',
     inkSoft: '#C3B4C9',
-    inkFaint: '#83758D',
+    inkFaint: '#A092AC',
     rule: 'rgba(247, 190, 106, 0.12)',
     ruleStrong: 'rgba(247, 190, 106, 0.22)',
 
@@ -83,7 +83,7 @@ export const palette = {
     dockBorder: 'rgba(247, 190, 106, 0.18)',
 
     pujaGradStart: '#B82339',
-    pujaGradEnd: '#DD6D1B',
+    pujaGradEnd: '#B9500F',
     upNextGradStart: '#0D5249',
     upNextGradEnd: '#1A7B6A',
     festivalGradStart: '#BA5812',
@@ -99,11 +99,11 @@ export type Palette = typeof palette.light;
 
 export const categoryColor = {
   puja: { light: '#C8293A', dark: '#F55D71' },
-  religious_festival: { light: '#D96B18', dark: '#F7A83B' },
+  religious_festival: { light: '#A84A0A', dark: '#F7A83B' },
   astronomical: { light: '#3554A8', dark: '#8AA8FF' },
-  public_program: { light: '#0F7A6A', dark: '#45D0B5' },
+  public_program: { light: '#0D6F60', dark: '#45D0B5' },
   seminar: { light: '#92367E', dark: '#E28CD0' },
-  workshop: { light: '#A8740D', dark: '#F0C04E' },
+  workshop: { light: '#855905', dark: '#F0C04E' },
   other: { light: '#7A5E69', dark: '#B79DA8' },
 } as const;
 

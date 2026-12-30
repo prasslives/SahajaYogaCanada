@@ -1,7 +1,6 @@
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Image } from 'expo-image';
-import { LinearGradient } from 'expo-linear-gradient';
 import {
   Masthead,
   MastheadBack,
@@ -13,7 +12,7 @@ import { usePhotoLightbox } from '../../src/components/PhotoLightbox';
 import { useCalendarData } from '../../src/data/events';
 import { photoForDay } from '../../src/theme/mastheads';
 import { useTheme } from '../../src/theme/useTheme';
-import { font, radius, space, type } from '../../src/theme/tokens';
+import { radius, space, type } from '../../src/theme/tokens';
 import {
   CALENDAR_MAX_DATE,
   CALENDAR_MIN_DATE,
@@ -27,12 +26,49 @@ export default function DayScreen() {
   const { date } = useLocalSearchParams<{ date: string }>();
   const { eventsOn, location } = useCalendarData();
   const { openPhoto } = usePhotoLightbox();
-  const { shadow } = useTheme();
+  const { colors, shadow } = useTheme();
   const router = useRouter();
 
   const events = eventsOn(date);
   const relative = relativeLabel(date, todayIso());
   const dayPhoto = photoForDay(events, date);
+  const isPujaDay = events.some((e) => e.category === 'puja');
+  const landscape = dayPhoto.aspect >= 1;
+
+  const photograph = (
+    <Pressable
+      onPress={() => openPhoto(dayPhoto)}
+      accessibilityRole="button"
+      accessibilityLabel={`Open full-screen photograph: ${dayPhoto.title}`}
+      style={({ pressed }) => [
+        styles.photoCard,
+        shadow.card,
+        { backgroundColor: colors.card, borderColor: colors.rule },
+        pressed && { opacity: 0.92 },
+      ]}
+    >
+      {/* Always whole: the frame takes the photograph's own shape. */}
+      <Image
+        source={dayPhoto.source}
+        style={[
+          styles.photo,
+          { aspectRatio: dayPhoto.aspect },
+          landscape ? { width: '100%' } : { height: 330 },
+        ]}
+        contentFit="contain"
+        transition={220}
+        cachePolicy="memory-disk"
+      />
+      <View style={styles.photoCopy}>
+        <Text style={[type.bodyStrong, styles.centred, { color: colors.ink }]}>
+          {dayPhoto.title}
+        </Text>
+        <Text style={[type.caption, styles.centred, { color: colors.inkSoft }]}>
+          {dayPhoto.caption}
+        </Text>
+      </View>
+    </Pressable>
+  );
 
   return (
     <AppBackdrop>
@@ -66,52 +102,15 @@ export default function DayScreen() {
         />
 
         <ScreenColumn style={styles.body}>
-          {/* Featured Darshan Photograph Card — matched to today's Puja or month */}
-          <Pressable
-            onPress={() => openPhoto(dayPhoto)}
-            accessibilityRole="button"
-            accessibilityLabel={`Open full-screen photograph: ${dayPhoto.title}`}
-            style={({ pressed }) => [
-              styles.darshanCard,
-              shadow.card,
-              { backgroundColor: dayPhoto.tint },
-              pressed && { opacity: 0.92, transform: [{ scale: 0.994 }] },
-            ]}
-          >
-            <Image
-              source={dayPhoto.source}
-              style={StyleSheet.absoluteFill}
-              contentFit="cover"
-              contentPosition={dayPhoto.position}
-              transition={220}
-              cachePolicy="memory-disk"
-            />
-            <LinearGradient
-              colors={['transparent', 'rgba(26, 9, 14, 0.14)', 'rgba(26, 9, 14, 0.82)']}
-              locations={[0, 0.55, 1]}
-              style={StyleSheet.absoluteFill}
-              pointerEvents="none"
-            />
-            <View style={styles.darshanFooter}>
-              <View style={{ flex: 1, minWidth: 0 }}>
-                <Text style={styles.darshanTitle} numberOfLines={1}>
-                  {dayPhoto.title}
-                </Text>
-                <Text style={styles.darshanSub} numberOfLines={1}>
-                  {dayPhoto.caption}
-                </Text>
-              </View>
-              <View style={styles.darshanPill}>
-                <Text style={[type.micro, styles.darshanPillText]}>Full Photo</Text>
-              </View>
-            </View>
-          </Pressable>
+          {isPujaDay ? photograph : null}
 
           <DayInspector
             date={date}
             events={events}
             onSelectDate={(next) => router.replace(`/day/${next}`)}
           />
+
+          {isPujaDay ? null : photograph}
         </ScreenColumn>
       </ScrollView>
     </AppBackdrop>
@@ -121,43 +120,14 @@ export default function DayScreen() {
 const styles = StyleSheet.create({
   content: { paddingBottom: space.xxl + 16 },
   body: { paddingHorizontal: space.md, paddingTop: space.md, gap: space.md },
-  darshanCard: {
-    height: 196,
+  photoCard: {
     borderRadius: radius.xl,
-    overflow: 'hidden',
-    justifyContent: 'flex-end',
     borderWidth: 1,
-    borderColor: 'rgba(251, 194, 82, 0.36)',
+    padding: space.sm + 2,
+    gap: space.sm + 2,
+    alignItems: 'center',
   },
-  darshanFooter: {
-    flexDirection: 'row',
-    alignItems: 'flex-end',
-    gap: space.sm,
-    paddingHorizontal: space.md,
-    paddingVertical: space.sm + 4,
-  },
-  darshanTitle: {
-    color: '#FFFDF9',
-    fontFamily: font.extrabold,
-    fontSize: 15,
-    letterSpacing: -0.2,
-  },
-  darshanSub: {
-    color: 'rgba(255, 244, 228, 0.8)',
-    fontFamily: font.medium,
-    fontSize: 11.5,
-  },
-  darshanPill: {
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-    borderRadius: radius.pill,
-    backgroundColor: 'rgba(255, 240, 218, 0.2)',
-    borderWidth: StyleSheet.hairlineWidth,
-    borderColor: 'rgba(251, 194, 82, 0.5)',
-  },
-  darshanPillText: {
-    color: '#FFFDF9',
-    textTransform: 'uppercase',
-    fontSize: 9.5,
-  },
+  photo: { borderRadius: radius.md },
+  photoCopy: { gap: 1, paddingBottom: 2 },
+  centred: { textAlign: 'center' },
 });

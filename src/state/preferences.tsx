@@ -11,6 +11,7 @@ const ONTARIO_MIGRATED_KEY = 'syc.feeds.ontario.v1';
 const CONFIGURED_KEY = 'syc.configured.v1';
 const THEME_KEY = 'syc.theme.v1';
 const LOCATION_KEY = 'syc.location.v1';
+const RAGAS_KEY = 'syc.ragas.v1';
 
 const ONTARIO_DEFAULTS: FeedId[] = [
   'ontario-public',
@@ -31,6 +32,9 @@ export interface PreferencesState {
   /** Global Panchang reckoning location for festivals, moon days, and timings. */
   locationId: LocationId;
   setLocationId: (location: LocationId) => void;
+  /** Whether the month screen suggests ragas for the time of day. On at first. */
+  showRagas: boolean;
+  setShowRagas: (show: boolean) => void;
   enabled: Set<FeedId>;
   isOn: (feed: FeedId) => boolean;
   toggle: (feed: FeedId) => void;
@@ -46,6 +50,7 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
   const [configured, setConfigured] = useState(false);
   const [themeChoice, setThemeChoiceState] = useState<ThemeChoice>('system');
   const [locationId, setLocationIdState] = useState<LocationId>(DEFAULT_LOCATION_ID);
+  const [showRagas, setShowRagasState] = useState(true);
   const [enabled, setEnabledState] = useState<Set<FeedId>>(new Set(DEFAULT_FEED_IDS));
 
   useEffect(() => {
@@ -58,12 +63,14 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
           [, storedTheme],
           [, storedLocation],
           [, ontarioMigrated],
+          [, storedRagas],
         ] = await AsyncStorage.multiGet([
           FEEDS_KEY,
           CONFIGURED_KEY,
           THEME_KEY,
           LOCATION_KEY,
           ONTARIO_MIGRATED_KEY,
+          RAGAS_KEY,
         ]);
         if (cancelled) return;
         const parsed = storedFeeds ? sanitiseFeedIds(JSON.parse(storedFeeds)) : null;
@@ -78,6 +85,7 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
         } else {
           AsyncStorage.setItem(ONTARIO_MIGRATED_KEY, 'true').catch(() => {});
         }
+        if (storedRagas === 'off') setShowRagasState(false);
         if (storedConfigured === 'true') setConfigured(true);
         if (storedTheme === 'light' || storedTheme === 'dark' || storedTheme === 'system') {
           setThemeChoiceState(storedTheme);
@@ -126,6 +134,11 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
     AsyncStorage.setItem(LOCATION_KEY, next).catch(() => {});
   }, []);
 
+  const setShowRagas = useCallback((show: boolean) => {
+    setShowRagasState(show);
+    AsyncStorage.setItem(RAGAS_KEY, show ? 'on' : 'off').catch(() => {});
+  }, []);
+
   const value = useMemo<PreferencesState>(
     () => ({
       ready,
@@ -134,6 +147,8 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
       setThemeChoice,
       locationId,
       setLocationId,
+      showRagas,
+      setShowRagas,
       enabled,
       isOn: (feed) => enabled.has(feed),
       toggle,
@@ -141,7 +156,7 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
       restoreDefaults: () => setEnabledState(new Set(DEFAULT_FEED_IDS)),
       markConfigured,
     }),
-    [ready, configured, themeChoice, setThemeChoice, locationId, setLocationId, enabled, toggle, markConfigured],
+    [ready, configured, themeChoice, setThemeChoice, locationId, setLocationId, showRagas, setShowRagas, enabled, toggle, markConfigured],
   );
 
   return <PreferencesContext.Provider value={value}>{children}</PreferencesContext.Provider>;

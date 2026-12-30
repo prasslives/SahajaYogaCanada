@@ -3,14 +3,16 @@ import type { CalendarEvent } from '../domain/types';
 
 /**
  * Curated Shri Mataji photographs from divinecoolbreeze.com/photos (plus the
- * original bundled classics). Every photo carries a hand-tuned `position` so
- * Shri Mataji's face is always framed gracefully in headers, medallions, and
- * Darshan cards.
+ * original bundled classics). `position` is only for small
+ * round or square portraits. Anything larger must show the photograph whole
+ * (`contentFit="contain"`), never as a wide strip that cuts across the face.
  */
 export interface Masthead {
   id: string;
   source: ImageSource | number;
   position: ImageContentPosition;
+  /** Width / height of the file, so the photograph can be framed whole. */
+  aspect: number;
   /** Sampled warm tone shown while the JPEG decodes. */
   tint: string;
   title: string;
@@ -24,6 +26,7 @@ export const PHOTOS = {
   wide: {
     id: 'wide',
     source: require('../../assets/photos/wide.jpg'),
+    aspect: 1.499,
     position: { top: '16%', left: '54%' },
     tint: '#7A4C22',
     title: 'Golden Sunlight Portrait',
@@ -33,6 +36,7 @@ export const PHOTOS = {
   prime: {
     id: 'prime',
     source: require('../../assets/photos/prime.jpg'),
+    aspect: 1.463,
     position: { top: '14%', left: '44%' },
     tint: '#8C3B30',
     title: 'Joyful Namaste',
@@ -42,6 +46,7 @@ export const PHOTOS = {
   red: {
     id: 'red',
     source: require('../../assets/photos/red.jpg'),
+    aspect: 1.504,
     position: { top: '18%', left: '56%' },
     tint: '#9E1E38',
     title: 'Crimson Silk Portrait',
@@ -51,6 +56,7 @@ export const PHOTOS = {
   classic: {
     id: 'classic',
     source: require('../../assets/photos/classic.jpg'),
+    aspect: 1.499,
     position: { top: '14%', left: '54%' },
     tint: '#992A2A',
     title: 'Blessing in Crimson & Gold',
@@ -60,6 +66,7 @@ export const PHOTOS = {
   sankranti: {
     id: 'sankranti',
     source: require('../../assets/photos/sankranti.jpg'),
+    aspect: 1.333,
     position: { top: '16%', left: '42%' },
     tint: '#7B212E',
     title: 'Makar Sankranti',
@@ -69,6 +76,7 @@ export const PHOTOS = {
   shivaratri: {
     id: 'shivaratri',
     source: require('../../assets/photos/shivaratri.jpg'),
+    aspect: 0.667,
     position: { top: '20%', left: '50%' },
     tint: '#5E4B56',
     title: 'Shri Shivaratri Puja',
@@ -78,6 +86,7 @@ export const PHOTOS = {
   birthday: {
     id: 'birthday',
     source: require('../../assets/photos/birthday.jpg'),
+    aspect: 0.665,
     position: { top: '22%', left: '50%' },
     tint: '#A62B22',
     title: 'Shri Mataji’s Birthday Puja',
@@ -87,6 +96,7 @@ export const PHOTOS = {
   easter: {
     id: 'easter',
     source: require('../../assets/photos/easter.jpg'),
+    aspect: 0.917,
     position: { top: '18%', left: '46%' },
     tint: '#9E3124',
     title: 'Easter Puja',
@@ -96,6 +106,7 @@ export const PHOTOS = {
   sahasrara: {
     id: 'sahasrara',
     source: require('../../assets/photos/sahasrara.jpg'),
+    aspect: 0.733,
     position: { top: '22%', left: '50%' },
     tint: '#9B4819',
     title: 'Sahasrara Day Puja',
@@ -105,6 +116,7 @@ export const PHOTOS = {
   adishakti: {
     id: 'adishakti',
     source: require('../../assets/photos/adishakti.jpg'),
+    aspect: 0.673,
     position: { top: '16%', left: '50%' },
     tint: '#6C284B',
     title: 'Shri Adi Shakti Puja',
@@ -114,6 +126,7 @@ export const PHOTOS = {
   guru: {
     id: 'guru',
     source: require('../../assets/photos/guru.jpg'),
+    aspect: 0.655,
     position: { top: '22%', left: '50%' },
     tint: '#8D4334',
     title: 'Shri Adi Guru Puja',
@@ -123,6 +136,7 @@ export const PHOTOS = {
   krishna: {
     id: 'krishna',
     source: require('../../assets/photos/krishna.jpg'),
+    aspect: 0.667,
     position: { top: '42%', left: '50%' },
     tint: '#7A461C',
     title: 'Shri Krishna Puja',
@@ -132,6 +146,7 @@ export const PHOTOS = {
   ganesha: {
     id: 'ganesha',
     source: require('../../assets/photos/ganesha.jpg'),
+    aspect: 1.500,
     position: { top: '18%', left: '50%' },
     tint: '#7A352A',
     title: 'Shri Ganesha Puja',
@@ -141,6 +156,7 @@ export const PHOTOS = {
   navaratri: {
     id: 'navaratri',
     source: require('../../assets/photos/navaratri.jpg'),
+    aspect: 0.668,
     position: { top: '18%', left: '54%' },
     tint: '#5C2C42',
     title: 'Navaratri Puja',
@@ -150,6 +166,7 @@ export const PHOTOS = {
   diwali: {
     id: 'diwali',
     source: require('../../assets/photos/diwali.jpg'),
+    aspect: 1.457,
     position: { top: '14%', left: '38%' },
     tint: '#2A5B5A',
     title: 'Diwali Puja',
@@ -159,6 +176,7 @@ export const PHOTOS = {
   christmas: {
     id: 'christmas',
     source: require('../../assets/photos/christmas.jpg'),
+    aspect: 1.484,
     position: { top: '12%', left: '62%' },
     tint: '#8E3622',
     title: 'Christmas Puja',
@@ -168,6 +186,7 @@ export const PHOTOS = {
   mahakali: {
     id: 'mahakali',
     source: require('../../assets/photos/mahakali.jpg'),
+    aspect: 0.662,
     position: { top: '22%', left: '46%' },
     tint: '#5E3828',
     title: 'Shri Mahakali Puja',
@@ -177,6 +196,7 @@ export const PHOTOS = {
   buddha: {
     id: 'buddha',
     source: require('../../assets/photos/buddha.jpg'),
+    aspect: 1.556,
     position: { top: '16%', left: '48%' },
     tint: '#784A1E',
     title: 'Shri Buddha Purnima',
@@ -186,6 +206,7 @@ export const PHOTOS = {
   palms: {
     id: 'palms',
     source: require('../../assets/masthead/palms.jpg'),
+    aspect: 1.549,
     position: { top: '12%', left: '46%' },
     tint: '#3E6242',
     title: 'Amidst the Palms',
@@ -195,6 +216,7 @@ export const PHOTOS = {
   arrival: {
     id: 'arrival',
     source: require('../../assets/masthead/arrival.jpg'),
+    aspect: 1.549,
     position: { top: '8%', right: '18%' },
     tint: '#8C4632',
     title: 'Warm Greeting',
@@ -204,6 +226,7 @@ export const PHOTOS = {
   rose: {
     id: 'rose',
     source: require('../../assets/masthead/rose.jpg'),
+    aspect: 1.548,
     position: { top: '10%', left: '50%' },
     tint: '#8B3828',
     title: 'Rose Offering',
@@ -262,11 +285,11 @@ export function mastheadFor(isoDate: string): Masthead {
 
 /** Distinct curated portrait for non-month top-level screens so each tab feels fresh. */
 export function photoForScreen(
-  screen: 'week' | 'agenda' | 'setup' | 'admin',
+  screen: 'pujas' | 'agenda' | 'setup' | 'admin',
   isoDate?: string,
 ): Masthead {
   switch (screen) {
-    case 'week':
+    case 'pujas':
       return PHOTOS.red;
     case 'agenda':
       return PHOTOS.prime;

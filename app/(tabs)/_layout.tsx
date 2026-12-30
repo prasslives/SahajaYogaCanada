@@ -10,9 +10,9 @@ import { font, radius, space } from '../../src/theme/tokens';
 
 type DockProps = Parameters<NonNullable<ComponentProps<typeof Tabs>['tabBar']>>[0];
 
-const TAB_META: Record<string, { icon: TabIconName; label: string; href: '/' | '/week' | '/agenda' }> = {
+const TAB_META: Record<string, { icon: TabIconName; label: string; href: '/' | '/pujas' | '/agenda' }> = {
   index: { icon: 'month', label: 'Month', href: '/' },
-  week: { icon: 'week', label: 'Week', href: '/week' },
+  pujas: { icon: 'pujas', label: 'Pujas', href: '/pujas' },
   agenda: { icon: 'agenda', label: 'Agenda', href: '/agenda' },
 };
 
@@ -120,7 +120,7 @@ export default function TabsLayout() {
       }}
     >
       <Tabs.Screen name="index" options={{ title: 'Month' }} />
-      <Tabs.Screen name="week" options={{ title: 'Week' }} />
+      <Tabs.Screen name="pujas" options={{ title: 'Puja year' }} />
       <Tabs.Screen name="agenda" options={{ title: 'Agenda' }} />
     </Tabs>
   );
@@ -155,7 +155,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: 6,
-    paddingVertical: 10,
+    minHeight: 44,
     paddingHorizontal: space.sm + 2,
   },
   tabInactive: {
@@ -163,7 +163,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: 6,
-    paddingVertical: 10,
+    minHeight: 44,
     paddingHorizontal: space.sm + 2,
   },
   tabLabel: {

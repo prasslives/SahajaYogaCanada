@@ -104,3 +104,9 @@ export function relativeLabel(iso: IsoDate, from: IsoDate = todayIso()): string 
   if (days < 0) return `${Math.abs(days)} days ago`;
   return '';
 }
+
+/** Like `relativeLabel`, but always counts, for the next puja: "In 15 days". */
+export function countdownLabel(iso: IsoDate, from: IsoDate = todayIso()): string {
+  const days = Math.round((toDate(iso).getTime() - toDate(from).getTime()) / 86400000);
+  return days >= 7 ? `In ${days} days` : relativeLabel(iso, from);
+}

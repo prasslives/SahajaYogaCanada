@@ -27,6 +27,7 @@ export function CategoryFilter({ wide = false }: { wide?: boolean }) {
             <Pressable
               key={category}
               onPress={() => toggle(category)}
+              hitSlop={{ top: 6, bottom: 4 }}
               accessibilityRole="button"
               accessibilityState={{ selected: on }}
               style={({ pressed }) => [
@@ -35,7 +36,7 @@ export function CategoryFilter({ wide = false }: { wide?: boolean }) {
                 {
                   backgroundColor: on ? soft : colors.card,
                   borderColor: on ? `${accent}66` : colors.rule,
-                  opacity: pressed ? 0.72 : on ? 1 : 0.62,
+                  opacity: pressed ? 0.72 : 1,
                 },
               ]}
             >
@@ -71,8 +72,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    paddingHorizontal: 11,
-    paddingVertical: 6,
+    minHeight: 36,
+    paddingHorizontal: 12,
     borderRadius: radius.pill,
     borderWidth: 1,
   },

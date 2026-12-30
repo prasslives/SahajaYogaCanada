@@ -4,6 +4,7 @@ import { QueryClient, useMutation, useQuery, useQueryClient } from '@tanstack/re
 import { PersistQueryClientProvider } from '@tanstack/react-query-persist-client';
 import { createAsyncStoragePersister } from '@tanstack/query-async-storage-persister';
 import { isSupabaseConfigured, supabase } from '../lib/supabase';
+import { useAuth } from './auth';
 import type { CalendarEvent, EventCategory, FeedId } from '../domain/types';
 
 export type CommunityCategory = 'public_program' | 'seminar' | 'workshop' | 'other' | 'puja';
@@ -129,14 +130,16 @@ const CommunityContext = createContext<CommunityContextValue>({
 });
 
 function CommunityEventsLoader({ children }: { children: ReactNode }) {
+  const { isAdmin } = useAuth();
   const query = useQuery<CommunityEventRow[]>({
-    queryKey: COMMUNITY_QUERY_KEY,
+    // Kept apart, so signing out never leaves an admin's drafts in the public list.
+    queryKey: [...COMMUNITY_QUERY_KEY, isAdmin ? 'admin' : 'public'],
     enabled: isSupabaseConfigured,
     queryFn: async () => {
       if (!supabase) return [];
-      const { data, error } = await supabase
-        .from('community_events')
-        .select('*')
+      // Only admins ask for drafts. The database rules must enforce this too.
+      const all = supabase.from('community_events').select('*');
+      const { data, error } = await (isAdmin ? all : all.eq('published', true))
         .order('event_date', { ascending: true })
         .order('start_time', { ascending: true, nullsFirst: true });
       if (error) throw new Error(error.message);

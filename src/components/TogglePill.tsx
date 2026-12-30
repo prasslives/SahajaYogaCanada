@@ -25,7 +25,7 @@ export function TogglePill({
       onPress={onToggle}
       hitSlop={8}
       accessibilityRole="switch"
-      accessibilityState={{ checked: value }}
+      aria-checked={value}
       accessibilityLabel={accessibilityLabel}
       style={({ pressed }) => [
         styles.track,

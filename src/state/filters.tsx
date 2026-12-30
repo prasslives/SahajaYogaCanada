@@ -1,5 +1,5 @@
 import { createContext, useContext, useMemo, useState, type ReactNode } from 'react';
-import { FEEDS_BY_ID } from '../domain/feeds';
+import { useCalendarData } from '../data/events';
 import { usePreferences } from './preferences';
 import type { CalendarEvent, EventCategory } from '../domain/types';
 
@@ -10,8 +10,8 @@ const RANK: EventCategory[] = [
 
 interface FilterState {
   /**
-   * The categories the user has subscribed to, in display order. Driven by the
-   * setup screen, so a category with no enabled feed never appears at all.
+   * Categories that are switched on in setup and have at least one event, in
+   * display order. An empty category would only be a chip that does nothing.
    */
   available: EventCategory[];
   /** Whether the chip strip is worth rendering. One chip filters nothing. */
@@ -25,6 +25,7 @@ const FilterContext = createContext<FilterState | null>(null);
 
 export function FilterProvider({ children }: { children: ReactNode }) {
   const { enabled } = usePreferences();
+  const { events } = useCalendarData();
 
   /**
    * Muted rather than active, so a category the user switches on in setup shows
@@ -34,12 +35,11 @@ export function FilterProvider({ children }: { children: ReactNode }) {
 
   const available = useMemo(() => {
     const categories = new Set<EventCategory>();
-    for (const id of enabled) {
-      const feed = FEEDS_BY_ID.get(id);
-      if (feed) categories.add(feed.category);
+    for (const event of events) {
+      if (enabled.has(event.feed)) categories.add(event.category);
     }
     return RANK.filter((category) => categories.has(category));
-  }, [enabled]);
+  }, [enabled, events]);
 
   const value = useMemo<FilterState>(
     () => ({

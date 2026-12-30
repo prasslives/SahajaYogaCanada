@@ -10,6 +10,7 @@ import {
   MastheadThemeToggle,
 } from '../src/components/Masthead';
 import { AppBackdrop, ScreenColumn } from '../src/components/ScreenShell';
+import { TogglePill } from '../src/components/TogglePill';
 import { usePhotoLightbox } from '../src/components/PhotoLightbox';
 import { CategoryGlyph } from '../src/components/Glyph';
 import { Chevron } from '../src/components/Chevron';
@@ -59,6 +60,8 @@ export default function SetupScreen() {
     setThemeChoice,
     locationId,
     setLocationId,
+    showRagas,
+    setShowRagas,
   } = usePreferences();
   const { events: allEvents, location } = useCalendarData();
   const { openPhoto, openGallery } = usePhotoLightbox();
@@ -152,8 +155,8 @@ export default function SetupScreen() {
                       style={({ pressed }) => [
                         styles.cityPill,
                         {
-                          backgroundColor: selected ? colors.hot : colors.paperSunken,
-                          borderColor: selected ? colors.hot : colors.rule,
+                          backgroundColor: selected ? colors.pujaGradStart : colors.paperSunken,
+                          borderColor: selected ? colors.pujaGradStart : colors.rule,
                         },
                         pressed && { opacity: 0.78 },
                       ]}
@@ -237,6 +240,23 @@ export default function SetupScreen() {
                   </Pressable>
                 );
               })}
+            </View>
+
+            <View style={[styles.divider, { backgroundColor: colors.rule }]} />
+
+            <View style={styles.ragaRow}>
+              <View style={{ flex: 1, minWidth: 0 }}>
+                <Text style={[type.bodyStrong, { color: colors.ink }]}>Ragas for the time of day</Text>
+                <Text style={[type.caption, { color: colors.inkSoft }]}>
+                  Shown under the month, with music on YouTube
+                </Text>
+              </View>
+              <TogglePill
+                value={showRagas}
+                onToggle={() => setShowRagas(!showRagas)}
+                activeColor={colors.pujaGradStart}
+                accessibilityLabel="Show ragas for the time of day"
+              />
             </View>
           </View>
 
@@ -485,8 +505,9 @@ const styles = StyleSheet.create({
   },
   hStrip: { gap: 6 },
   cityPill: {
-    paddingHorizontal: 11,
-    paddingVertical: 6,
+    minHeight: 40,
+    justifyContent: 'center',
+    paddingHorizontal: 13,
     borderRadius: radius.pill,
     borderWidth: 1,
   },
@@ -507,10 +528,12 @@ const styles = StyleSheet.create({
   themeOption: {
     flex: 1,
     alignItems: 'center',
-    paddingVertical: 6,
+    justifyContent: 'center',
+    minHeight: 38,
     borderRadius: radius.pill,
   },
   themeOptionText: { fontFamily: font.bold, fontSize: 11.5 },
+  ragaRow: { flexDirection: 'row', alignItems: 'center', gap: space.md },
   presetRow: {
     flexDirection: 'row',
     gap: 6,
@@ -518,7 +541,8 @@ const styles = StyleSheet.create({
   presetChip: {
     flex: 1,
     alignItems: 'center',
-    paddingVertical: 7,
+    justifyContent: 'center',
+    minHeight: 40,
     borderRadius: radius.pill,
     borderWidth: 1,
   },

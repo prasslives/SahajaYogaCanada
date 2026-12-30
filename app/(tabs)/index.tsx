@@ -14,6 +14,7 @@ import { CategoryFilter } from '../../src/components/CategoryFilter';
 import { EventRow } from '../../src/components/EventRow';
 import { SectionHead } from '../../src/components/SectionHead';
 import { EmptyState } from '../../src/components/EmptyState';
+import { RagaCard } from '../../src/components/RagaCard';
 import { DayInspector } from '../../src/components/DayInspector';
 import { AppBackdrop, ScreenColumn, useIsDesktop } from '../../src/components/ScreenShell';
 import { CategoryGlyph } from '../../src/components/Glyph';
@@ -28,6 +29,7 @@ import {
   CALENDAR_MIN_DATE,
   addMonths,
   clampToCalendarRange,
+  countdownLabel,
   format,
   isSameMonth,
   longDate,
@@ -135,7 +137,7 @@ export default function MonthScreen() {
             />
           ) : null}
 
-          {/* Mobile: ultra-compact 1-line Next Puja gradient ticker so calendar stays above the fold! */}
+          {/* Mobile: one compact Next Puja row, so the calendar stays above the fold */}
           {!isDesktop && nextPuja ? (
             <Pressable
               onPress={() => jumpToDate(nextPuja.eventDate)}
@@ -161,14 +163,14 @@ export default function MonthScreen() {
                     cachePolicy="memory-disk"
                   />
                 </View>
-                <View style={styles.tickerBadge}>
-                  <Text style={styles.tickerBadgeText}>
-                    {relativeLabel(nextPuja.eventDate, today) || shortDate(nextPuja.eventDate)}
+                <View style={styles.tickerCopy}>
+                  <Text style={styles.tickerEyebrow} numberOfLines={1}>
+                    Next puja · {countdownLabel(nextPuja.eventDate, today)}
+                  </Text>
+                  <Text style={styles.tickerTitle} numberOfLines={1}>
+                    {nextPuja.title}
                   </Text>
                 </View>
-                <Text style={styles.tickerTitle} numberOfLines={1}>
-                  {nextPuja.title}
-                </Text>
                 <Text style={styles.tickerDate}>{shortDate(nextPuja.eventDate)}</Text>
                 <Chevron direction="right" color="#FFFDF9" size={7} weight={2} />
               </LinearGradient>
@@ -194,28 +196,11 @@ export default function MonthScreen() {
                     end={{ x: 1, y: 1 }}
                     style={styles.bentoCard}
                   >
-                    <Image
-                      source={photoForEvent(nextPuja).source}
-                      style={styles.bentoBackdropPhoto}
-                      contentFit="cover"
-                      contentPosition={photoForEvent(nextPuja).position}
-                      cachePolicy="memory-disk"
-                    />
-                    <LinearGradient
-                      colors={[colors.pujaGradStart, 'rgba(181, 24, 66, 0.86)', 'rgba(181, 24, 66, 0.35)']}
-                      start={{ x: 0, y: 0 }}
-                      end={{ x: 1, y: 0 }}
-                      style={StyleSheet.absoluteFill}
-                      pointerEvents="none"
-                    />
                     <View style={styles.bentoTop}>
                       <View style={styles.bentoBadge}>
                         <Text style={[type.micro, styles.bentoBadgeText]}>
-                          Next Puja · {relativeLabel(nextPuja.eventDate, today) || shortDate(nextPuja.eventDate)}
+                          Next Puja · {countdownLabel(nextPuja.eventDate, today)}
                         </Text>
-                      </View>
-                      <View style={styles.bentoGlyph}>
-                        <CategoryGlyph category="puja" color="#FFFDF9" size={15} />
                       </View>
                     </View>
                     <Text style={styles.bentoTitle} numberOfLines={1}>
@@ -225,6 +210,13 @@ export default function MonthScreen() {
                       {longDate(nextPuja.eventDate)}
                       {nextPuja.subtitle ? ` · ${nextPuja.subtitle}` : ''}
                     </Text>
+                    <Image
+                      source={photoForEvent(nextPuja).source}
+                      style={styles.bentoPortrait}
+                      contentFit="cover"
+                      contentPosition={photoForEvent(nextPuja).position}
+                      cachePolicy="memory-disk"
+                    />
                   </LinearGradient>
                 </Pressable>
               ) : null}
@@ -247,12 +239,12 @@ export default function MonthScreen() {
                   >
                     <View style={styles.bentoTop}>
                       <View style={styles.bentoBadge}>
-                        <Text style={[type.micro, { color: '#FBC252', textTransform: 'uppercase' }]}>
-                          Up Next · {relativeLabel(nextOther.eventDate, today) || shortDate(nextOther.eventDate)}
+                        <Text style={[type.micro, { color: '#FFFDF9', textTransform: 'uppercase' }]}>
+                          Up Next · {countdownLabel(nextOther.eventDate, today)}
                         </Text>
                       </View>
                       <View style={styles.bentoGlyph}>
-                        <CategoryGlyph category={nextOther.category} color="#FBC252" size={14} />
+                        <CategoryGlyph category={nextOther.category} color="#FFFDF9" size={14} />
                       </View>
                     </View>
                     <Text style={styles.bentoTitle} numberOfLines={1}>
@@ -280,20 +272,23 @@ export default function MonthScreen() {
                   spacious
                 />
               </View>
-              <View
-                style={[
-                  styles.splitRight,
-                  shadow.card,
-                  { backgroundColor: colors.card, borderColor: colors.rule },
-                ]}
-              >
-                <DayInspector
-                  date={selected}
-                  events={selectedEvents}
-                  showHeader
-                  onSelectDate={jumpToDate}
-                  onOpenFullDay={() => router.push(`/day/${selected}`)}
-                />
+              <View style={styles.splitRight}>
+                <View
+                  style={[
+                    styles.dayPanel,
+                    shadow.card,
+                    { backgroundColor: colors.card, borderColor: colors.rule },
+                  ]}
+                >
+                  <DayInspector
+                    date={selected}
+                    events={selectedEvents}
+                    showHeader
+                    onSelectDate={jumpToDate}
+                    onOpenFullDay={() => router.push(`/day/${selected}`)}
+                  />
+                </View>
+                <RagaCard />
               </View>
             </View>
           ) : (
@@ -326,6 +321,8 @@ export default function MonthScreen() {
                   )}
                 </View>
               </View>
+
+              <RagaCard />
             </>
           )}
         </ScreenColumn>
@@ -336,7 +333,7 @@ export default function MonthScreen() {
 
 const styles = StyleSheet.create({
   content: { paddingBottom: layout.dockClearance },
-  actions: { flexDirection: 'row', alignItems: 'center', gap: space.xs + 2 },
+  actions: { flexDirection: 'row', alignItems: 'center' },
   main: {
     paddingHorizontal: space.md,
     paddingTop: space.sm + 2,
@@ -355,9 +352,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: space.md - 2,
   },
   tickerAvatarRing: {
-    width: 28,
-    height: 28,
-    borderRadius: 14,
+    width: 40,
+    height: 40,
+    borderRadius: 20,
     overflow: 'hidden',
     borderWidth: 1.4,
     borderColor: 'rgba(255, 232, 186, 0.85)',
@@ -366,30 +363,10 @@ const styles = StyleSheet.create({
     width: '100%',
     height: '100%',
   },
-  tickerBadge: {
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-    borderRadius: radius.pill,
-    backgroundColor: 'rgba(255, 255, 255, 0.22)',
-  },
-  tickerBadgeText: {
-    fontFamily: font.extrabold,
-    fontSize: 9.5,
-    letterSpacing: 0.8,
-    textTransform: 'uppercase',
-    color: '#FFFDF9',
-  },
-  tickerTitle: {
-    flex: 1,
-    fontFamily: font.bold,
-    fontSize: 13.5,
-    color: '#FFFDF9',
-  },
-  tickerDate: {
-    fontFamily: font.semibold,
-    fontSize: 11.5,
-    color: 'rgba(255, 253, 249, 0.85)',
-  },
+  tickerCopy: { flex: 1, minWidth: 0 },
+  tickerEyebrow: { fontFamily: font.semibold, fontSize: 12, lineHeight: 16, color: '#FFFDF9' },
+  tickerTitle: { fontFamily: font.bold, fontSize: 15, lineHeight: 19, color: '#FFFDF9' },
+  tickerDate: { fontFamily: font.bold, fontSize: 13, color: '#FFFDF9' },
   // Desktop Bento cards
   bentoRow: {
     flexDirection: 'row',
@@ -407,32 +384,35 @@ const styles = StyleSheet.create({
     gap: 4,
     overflow: 'hidden',
   },
-  bentoBackdropPhoto: {
+  bentoPortrait: {
     position: 'absolute',
-    right: 0,
-    top: 0,
-    bottom: 0,
-    width: '48%',
-    opacity: 0.72,
+    right: space.lg,
+    top: 14,
+    width: 76,
+    height: 76,
+    borderRadius: 38,
+    borderWidth: 2,
+    borderColor: 'rgba(255, 232, 186, 0.85)',
   },
   bentoTop: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+    minHeight: 28,
     marginBottom: 2,
   },
   bentoBadge: {
     paddingHorizontal: 9,
     paddingVertical: 3,
     borderRadius: radius.pill,
-    backgroundColor: 'rgba(255, 255, 255, 0.18)',
+    backgroundColor: 'rgba(0, 0, 0, 0.16)',
   },
   bentoBadgeText: { color: '#FFFDF9', textTransform: 'uppercase' },
   bentoGlyph: {
     width: 28,
     height: 28,
     borderRadius: radius.pill,
-    backgroundColor: 'rgba(255, 255, 255, 0.16)',
+    backgroundColor: 'rgba(0, 0, 0, 0.16)',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -446,7 +426,7 @@ const styles = StyleSheet.create({
   bentoSub: {
     fontFamily: font.medium,
     fontSize: 12.5,
-    color: 'rgba(255, 253, 249, 0.85)',
+    color: '#FFFDF9',
   },
   splitRow: {
     flexDirection: 'row',
@@ -457,6 +437,9 @@ const styles = StyleSheet.create({
   splitRight: {
     flex: 1,
     minWidth: 0,
+    gap: space.md + 2,
+  },
+  dayPanel: {
     borderRadius: radius.xl,
     borderWidth: 1,
     padding: space.lg,

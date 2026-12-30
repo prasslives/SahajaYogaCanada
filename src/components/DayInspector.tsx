@@ -4,6 +4,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { formatInTimeZone } from 'date-fns-tz';
 import type { CalendarEvent, IsoDate } from '../domain/types';
 import { useCalendarData } from '../data/events';
+import { EventActions } from './EventActions';
 import { EventRow } from './EventRow';
 import { EmptyState } from './EmptyState';
 import { Chevron } from './Chevron';
@@ -35,6 +36,9 @@ export function DayInspector({
     events.some((e) => e.id === `moon:${m.kind}:${m.date}`),
   );
   const relative = relativeLabel(date, todayIso());
+  // Moon days are looked at rather than attended, so they only get a note.
+  const canAct = (e: CalendarEvent) => e.category !== 'astronomical' || e.feed === 'eclipses';
+  const detailed = events.filter((e) => e.description || canAct(e));
   const pairings = pujaLinks.filter(
     (link) => link.pujaDate === date || link.festivalDate === date,
   );
@@ -135,27 +139,29 @@ export function DayInspector({
             <Text style={[type.micro, styles.cosmicEyebrow]}>
               {phase.kind === 'purnima' ? 'Full Moon (Purnima)' : 'No Moon (Amavasya)'} · {location.name}
             </Text>
-            {phase.kshaya ? (
-              <View style={styles.cosmicPill}>
-                <Text style={[type.micro, styles.cosmicPillText]}>Kshaya</Text>
-              </View>
-            ) : null}
           </View>
 
           <View style={styles.moonGrid}>
             <View style={styles.moonCell}>
-              <Text style={styles.eclipseLabel}>Tithi Begins</Text>
+              <Text style={styles.eclipseLabel}>Lunar day begins</Text>
               <Text style={styles.moonTime}>{dateTime(phase.startsAt)}</Text>
             </View>
             <View style={styles.moonCell}>
               <Text style={styles.eclipseLabel}>
-                {phase.kind === 'purnima' ? 'Exact Full Moon (Ends)' : 'Exact New Moon (Ends)'}
+                {phase.kind === 'purnima' ? 'Exact full moon' : 'Exact new moon'}
               </Text>
-              <Text style={[styles.moonTime, { color: '#F7C96B' }]}>
+              <Text style={[styles.moonTime, { color: '#FFE9B8' }]}>
                 {dateTime(phase.endsAt)}
               </Text>
             </View>
           </View>
+
+          {phase.kshaya ? (
+            <Text style={styles.moonNote}>
+              A kshaya (skipped) tithi: this lunar day starts after sunrise and ends before the
+              next, so no sunrise falls within it.
+            </Text>
+          ) : null}
         </LinearGradient>
       ))}
 
@@ -227,16 +233,7 @@ export function DayInspector({
         )}
       </View>
 
-      {events.some(
-        (e) =>
-          e.description ||
-          e.venueName ||
-          e.address ||
-          e.contactName ||
-          e.contactPhone ||
-          e.contactEmail ||
-          (e.source === 'manual' && e.imageUrl),
-      ) ? (
+      {detailed.length > 0 ? (
         <View
           style={[
             styles.notesCard,
@@ -245,20 +242,9 @@ export function DayInspector({
           ]}
         >
           <Text style={[type.micro, styles.panelHead, { color: colors.inkFaint }]}>
-            Details & Significance
+            Details
           </Text>
-          {events
-            .filter(
-              (e) =>
-                e.description ||
-                e.venueName ||
-                e.address ||
-                e.contactName ||
-                e.contactPhone ||
-                e.contactEmail ||
-                (e.source === 'manual' && e.imageUrl),
-            )
-            .map((event, idx) => (
+          {detailed.map((event, idx) => (
               <View
                 key={event.id}
                 style={[
@@ -298,10 +284,11 @@ export function DayInspector({
                     <Image
                       source={{ uri: event.imageUrl }}
                       style={styles.flyerImage}
-                      contentFit="cover"
+                      contentFit="contain"
                       transition={220}
                     />
                   ) : null}
+                  {canAct(event) ? <EventActions event={event} /> : null}
                 </View>
               </View>
             ))}
@@ -326,7 +313,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 6,
     paddingHorizontal: space.md,
-    paddingVertical: 7,
+    minHeight: 40,
     borderRadius: radius.pill,
     borderWidth: 1,
   },
@@ -345,6 +332,7 @@ const styles = StyleSheet.create({
     gap: 8,
     paddingHorizontal: space.md,
     paddingVertical: 8,
+    minHeight: 44,
     borderRadius: radius.pill,
     borderWidth: 1,
   },
@@ -360,7 +348,7 @@ const styles = StyleSheet.create({
     gap: space.sm,
   },
   cosmicEyebrow: {
-    color: 'rgba(255, 248, 239, 0.72)',
+    color: 'rgba(255, 248, 239, 0.95)',
     textTransform: 'uppercase',
   },
   cosmicPill: {
@@ -382,7 +370,7 @@ const styles = StyleSheet.create({
   eclipseLabel: {
     fontFamily: font.semibold,
     fontSize: 12,
-    color: 'rgba(255, 248, 239, 0.65)',
+    color: 'rgba(255, 248, 239, 0.95)',
   },
   eclipseTime: {
     fontFamily: font.extrabold,
@@ -397,7 +385,7 @@ const styles = StyleSheet.create({
   moonCell: {
     flex: 1,
     gap: 4,
-    backgroundColor: 'rgba(255, 255, 255, 0.09)',
+    backgroundColor: 'rgba(0, 0, 0, 0.14)',
     borderRadius: radius.md,
     padding: space.md,
   },
@@ -406,6 +394,12 @@ const styles = StyleSheet.create({
     fontSize: 13.5,
     lineHeight: 19,
     color: '#FFF9F2',
+  },
+  moonNote: {
+    fontFamily: font.medium,
+    fontSize: 13,
+    lineHeight: 18,
+    color: 'rgba(255, 248, 239, 0.95)',
   },
   obscurationWrap: { gap: 6 },
   obscurationTrack: {

@@ -115,20 +115,20 @@ export function formatMoonTimingNote(moonDay: MoonDay, loc: PanchangLocation): s
   }
   if (moonDay.kshaya) {
     parts.push(
-      `Kshaya tithi — begins after sunrise and completes before the next sunrise in ${loc.name}.`,
+      `This is a kshaya (skipped) tithi: the lunar day starts after sunrise and ends before the next sunrise in ${loc.name}, so no sunrise falls within it.`,
     );
   }
   return parts.length > 0 ? parts.join(' ') : undefined;
 }
 
 function formatMoonSubtitle(moonDay: MoonDay, loc: PanchangLocation): string {
-  const paksha = `${titleCase(moonDay.paksha)} paksha`;
+  const paksha = `${titleCase(moonDay.paksha)} paksha (${moonDay.paksha === 'shukla' ? 'waxing' : 'waning'} moon)`;
   if ((moonDay.kind === 'purnima' || moonDay.kind === 'amavasya') && moonDay.endsAt) {
     const peak = formatInTimeZone(new Date(moonDay.endsAt), loc.timeZone, 'h:mm a zzz');
     const peakTag = moonDay.kind === 'purnima' ? `Peak ${peak}` : `New moon ${peak}`;
     return `${paksha} · ${peakTag}`;
   }
-  return moonDay.kshaya ? `${paksha} · Kshaya` : paksha;
+  return paksha;
 }
 
 function buildDataset(
