@@ -6,6 +6,7 @@
 import { Linking, Platform, Share } from 'react-native';
 import { fromZonedTime } from 'date-fns-tz';
 import type { CalendarEvent } from '../domain/types';
+import { HOME_CENTER } from './centers';
 import { ZONE, addDays, longDate, toDate } from './dates';
 
 const HOUR = 3600000;
@@ -36,6 +37,8 @@ export function directionsUrl(event: CalendarEvent): string | null {
   // The worldwide calendar only names a host country, which is not a place
   // anyone can be directed to.
   if (event.source !== 'manual' || !(event.address || event.venueName)) return null;
+  // Collective members know where this is; a map search by name alone may not.
+  if (event.venueName === HOME_CENTER.name && !(event.address || HOME_CENTER.address)) return null;
   const place = [event.venueName, event.address, event.city, event.province]
     .filter(Boolean)
     .join(', ');
@@ -145,11 +148,12 @@ export function buildIcs(event: CalendarEvent, now: Date = new Date()): string {
     .concat('\r\n');
 }
 
-function downloadIcs(event: CalendarEvent) {
-  const url = URL.createObjectURL(new browser.Blob([buildIcs(event)], { type: 'text/calendar' }));
+/** Web only. */
+export function downloadText(name: string, text: string, mime: string) {
+  const url = URL.createObjectURL(new browser.Blob([text], { type: mime }));
   const link = browser.document.createElement('a');
   link.href = url;
-  link.download = `${event.title.replace(/[^\p{L}\p{N}]+/gu, '-')}-${event.eventDate}.ics`;
+  link.download = name;
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
@@ -162,7 +166,11 @@ function downloadIcs(event: CalendarEvent) {
  */
 export async function addToCalendar(event: CalendarEvent): Promise<void> {
   if (Platform.OS === 'web') {
-    downloadIcs(event);
+    downloadText(
+      `${event.title.replace(/[^\p{L}\p{N}]+/gu, '-')}-${event.eventDate}.ics`,
+      buildIcs(event),
+      'text/calendar',
+    );
     return;
   }
 

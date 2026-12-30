@@ -324,7 +324,19 @@ export function useCalendarData(): CalendarDataset {
     const base = getCalendarData(locationId);
     if (liveEvents.length === 0) return base;
 
-    const merged = [...base.events, ...liveEvents.map((e) => {
+    // The built-in Canadian pujas are only expected dates. Once the council adds
+    // the real one, it takes over.
+    const replaced = (event: CalendarEvent) =>
+      event.id.startsWith('local:') &&
+      liveEvents.some(
+        (live) =>
+          live.category === 'puja' &&
+          live.title.trim().toLowerCase() === event.title.toLowerCase() &&
+          live.eventDate >= addDays(event.eventDate, -14) &&
+          live.eventDate <= addDays(event.eventDate, 14),
+      );
+
+    const merged = [...base.events.filter((e) => !replaced(e)), ...liveEvents.map((e) => {
       if (e.endDate && e.endDate > e.eventDate) {
         const span = `${shortDate(e.eventDate)} – ${shortDate(e.endDate)}`;
         return {

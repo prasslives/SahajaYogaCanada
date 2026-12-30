@@ -5,9 +5,15 @@ import { PersistQueryClientProvider } from '@tanstack/react-query-persist-client
 import { createAsyncStoragePersister } from '@tanstack/query-async-storage-persister';
 import { isSupabaseConfigured, supabase } from '../lib/supabase';
 import { useAuth } from './auth';
-import type { CalendarEvent, EventCategory, FeedId } from '../domain/types';
+import type {
+  CalendarEvent,
+  CommunityCategory,
+  CommunityEventInput,
+  EventCategory,
+  FeedId,
+} from '../domain/types';
 
-export type CommunityCategory = 'public_program' | 'seminar' | 'workshop' | 'other' | 'puja';
+export type { CommunityCategory, CommunityEventInput };
 
 export interface CommunityEventRow {
   id: string;
@@ -35,29 +41,6 @@ export interface CommunityEventRow {
   created_at: string;
   updated_at: string;
 }
-
-export type CommunityEventInput = {
-  category: CommunityCategory;
-  title: string;
-  subtitle?: string | null;
-  description?: string | null;
-  event_date: string;
-  end_date?: string | null;
-  start_time?: string | null;
-  end_time?: string | null;
-  all_day: boolean;
-  venue_name?: string | null;
-  address?: string | null;
-  map_url?: string | null;
-  city: string;
-  province?: string;
-  contact_name?: string | null;
-  contact_phone?: string | null;
-  contact_email?: string | null;
-  image_url?: string | null;
-  external_url?: string | null;
-  published: boolean;
-};
 
 const CATEGORY_TO_FEED: Record<CommunityCategory, FeedId> = {
   public_program: 'ontario-public',
@@ -214,6 +197,57 @@ export function useDeleteCommunityEvent() {
     mutationFn: async (id: string) => {
       if (!supabase) throw new Error('Supabase is not configured.');
       const { error } = await supabase.from('community_events').delete().eq('id', id);
+      if (error) throw new Error(error.message);
+    },
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: COMMUNITY_QUERY_KEY });
+    },
+  });
+}
+
+/** Saves a whole list in one request, so either every event is added or none is. */
+export function useInsertCommunityEvents() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (inputs: CommunityEventInput[]) => {
+      if (!supabase) throw new Error('Supabase is not configured.');
+      const { data, error } = await supabase.from('community_events').insert(inputs).select();
+      if (error) throw new Error(error.message);
+      return data as CommunityEventRow[];
+    },
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: COMMUNITY_QUERY_KEY });
+    },
+  });
+}
+
+/** Shows or hides events on everyone's calendar. */
+export function usePublishCommunityEvents() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ ids, published }: { ids: string[]; published: boolean }) => {
+      if (!supabase) throw new Error('Supabase is not configured.');
+      const { data, error } = await supabase
+        .from('community_events')
+        .update({ published })
+        .in('id', ids)
+        .select('id');
+      if (error) throw new Error(error.message);
+      // The database quietly skips events this person may not change.
+      if (data.length < ids.length) throw new Error('Some events could not be changed.');
+    },
+    onSettled: () => {
+      void qc.invalidateQueries({ queryKey: COMMUNITY_QUERY_KEY });
+    },
+  });
+}
+
+export function useDeleteCommunityEvents() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (ids: string[]) => {
+      if (!supabase) throw new Error('Supabase is not configured.');
+      const { error } = await supabase.from('community_events').delete().in('id', ids);
       if (error) throw new Error(error.message);
     },
     onSuccess: () => {

@@ -19,6 +19,7 @@ import {
   MastheadThemeToggle,
 } from '../src/components/Masthead';
 import { AppBackdrop, ScreenColumn, useIsDesktop } from '../src/components/ScreenShell';
+import { ImportEvents } from '../src/components/ImportEvents';
 import { TogglePill } from '../src/components/TogglePill';
 import { DatePickerField, TimePickerField } from '../src/components/DateTimePickers';
 import { useAuth, type AdminMember, type AdminRole } from '../src/state/auth';
@@ -26,6 +27,7 @@ import {
   uploadEventFlyer,
   useCommunityEvents,
   useDeleteCommunityEvent,
+  usePublishCommunityEvents,
   useSaveCommunityEvent,
   type CommunityCategory,
   type CommunityEventInput,
@@ -96,6 +98,7 @@ export default function AdminScreen() {
   const { rows, isFetching, refetch } = useCommunityEvents();
   const saveMutation = useSaveCommunityEvent();
   const deleteMutation = useDeleteCommunityEvent();
+  const publishEvents = usePublishCommunityEvents();
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -215,7 +218,9 @@ export default function AdminScreen() {
         kind: 'ok',
         text: form.id
           ? `Updated "${input.title}" on ${input.event_date}.`
-          : `Published "${input.title}" to the calendar (${input.event_date})!`,
+          : !input.published
+            ? `Draft saved: "${input.title}" (${input.event_date}).`
+            : `Published "${input.title}" to the calendar (${input.event_date})!`,
       });
       setForm(emptyForm());
     } catch (err) {
@@ -245,6 +250,24 @@ export default function AdminScreen() {
       published: row.published,
     });
   };
+
+  const setPublished = async (targets: CommunityEventRow[], published: boolean) => {
+    setStatusMessage(null);
+    try {
+      await publishEvents.mutateAsync({ ids: targets.map((row) => row.id), published });
+      const what = targets.length === 1 ? `"${targets[0].title}" is` : `${targets.length} events are`;
+      setStatusMessage({
+        kind: 'ok',
+        text: `${what} now ${published ? 'in the calendar' : 'hidden from the calendar'}.`,
+      });
+    } catch (err) {
+      setStatusMessage({ kind: 'err', text: (err as Error).message });
+    }
+  };
+
+  const canEditRow = (row: CommunityEventRow) =>
+    auth.isCoordinator || row.created_by === auth.user?.id;
+  const drafts = rows.filter((row) => !row.published && canEditRow(row));
 
   const handleDelete = async (row: CommunityEventRow) => {
     setStatusMessage(null);
@@ -462,6 +485,8 @@ export default function AdminScreen() {
                   </Pressable>
                 </View>
               </View>
+
+              <ImportEvents />
 
               {statusMessage ? (
                 <View
@@ -809,7 +834,7 @@ export default function AdminScreen() {
                   >
                     <View style={styles.cardHeader}>
                       <Text style={[type.title, { color: colors.ink }]}>
-                        Published Events ({rows.length})
+                        All Events ({rows.length})
                       </Text>
                       <Pressable onPress={() => void refetch()}>
                         <Text
@@ -820,6 +845,29 @@ export default function AdminScreen() {
                       </Pressable>
                     </View>
 
+                    {drafts.length > 0 ? (
+                      <View style={[styles.draftBar, { backgroundColor: colors.accentSoft }]}>
+                        <Text style={[type.caption, { color: colors.ink, flex: 1 }]}>
+                          {drafts.length} {drafts.length === 1 ? 'draft is' : 'drafts are'} hidden
+                          from the calendar
+                        </Text>
+                        <Pressable
+                          onPress={() => void setPublished(drafts, true)}
+                          disabled={publishEvents.isPending}
+                          accessibilityRole="button"
+                          style={({ pressed }) => [
+                            styles.draftBarButton,
+                            { backgroundColor: colors.pujaGradStart },
+                            (pressed || publishEvents.isPending) && { opacity: 0.6 },
+                          ]}
+                        >
+                          <Text style={[type.caption, { color: '#FFFDF9', fontFamily: font.bold }]}>
+                            {drafts.length === 1 ? 'Publish it' : `Publish all ${drafts.length}`}
+                          </Text>
+                        </Pressable>
+                      </View>
+                    ) : null}
+
                     {rows.length === 0 ? (
                       <Text style={[type.body, { color: colors.inkSoft }]}>
                         No local Ontario events yet. Fill in the title & date on the left and press
@@ -827,7 +875,7 @@ export default function AdminScreen() {
                       </Text>
                     ) : (
                       rows.map((row) => {
-                        const canEdit = auth.isCoordinator || row.created_by === auth.user?.id;
+                        const canEdit = canEditRow(row);
                         return (
                           <View
                             key={row.id}
@@ -864,6 +912,25 @@ export default function AdminScreen() {
                             </View>
                             {canEdit ? (
                               <View style={styles.itemActions}>
+                                <Pressable
+                                  onPress={() => void setPublished([row], !row.published)}
+                                  disabled={publishEvents.isPending}
+                                  accessibilityRole="button"
+                                  accessibilityLabel={`${row.published ? 'Hide' : 'Publish'} ${row.title}`}
+                                  hitSlop={6}
+                                >
+                                  <Text
+                                    style={[
+                                      type.caption,
+                                      {
+                                        color: row.published ? colors.inkSoft : colors.upNextGradEnd,
+                                        fontFamily: font.bold,
+                                      },
+                                    ]}
+                                  >
+                                    {row.published ? 'Hide' : 'Publish'}
+                                  </Text>
+                                </Pressable>
                                 <Pressable onPress={() => handleEdit(row)} hitSlop={6}>
                                   <Text
                                     style={[
@@ -986,7 +1053,9 @@ export default function AdminScreen() {
                     ? 'Saving…'
                     : form.id
                       ? 'Save Changes'
-                      : 'Publish Event'}
+                      : form.published
+                        ? 'Publish Event'
+                        : 'Save Draft'}
                 </Text>
               </LinearGradient>
             </Pressable>
@@ -1147,6 +1216,19 @@ const styles = StyleSheet.create({
     paddingHorizontal: 7,
     paddingVertical: 2,
     borderRadius: radius.pill,
+  },
+  draftBar: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.md,
+    borderRadius: radius.md,
+    padding: space.md,
+  },
+  draftBarButton: {
+    minHeight: 40,
+    justifyContent: 'center',
+    borderRadius: radius.pill,
+    paddingHorizontal: space.lg,
   },
   itemActions: {
     flexDirection: 'row',

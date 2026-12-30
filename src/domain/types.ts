@@ -136,3 +136,29 @@ export interface Eclipse {
    */
   timeZone: string;
 }
+
+export type CommunityCategory = 'public_program' | 'seminar' | 'workshop' | 'other' | 'puja';
+
+/** What an admin saves for one local event. */
+export type CommunityEventInput = {
+  category: CommunityCategory;
+  title: string;
+  subtitle?: string | null;
+  description?: string | null;
+  event_date: string;
+  end_date?: string | null;
+  start_time?: string | null;
+  end_time?: string | null;
+  all_day: boolean;
+  venue_name?: string | null;
+  address?: string | null;
+  map_url?: string | null;
+  city: string;
+  province?: string;
+  contact_name?: string | null;
+  contact_phone?: string | null;
+  contact_email?: string | null;
+  image_url?: string | null;
+  external_url?: string | null;
+  published: boolean;
+};
